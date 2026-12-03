@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Especial Documental — Archivos Bíblicos y Salud Natural</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #f0f2f5;
+      color: #1c1e21;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* CABEÇALHO ESTILO CANAL DOCUMENTÁRIO / EDITORIAL */
+    .doc-navbar {
+      background-color: #0f172a;
+      border-bottom: 3px solid #d97706;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .doc-navbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .doc-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .doc-badge {
+      background-color: #991b1b;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* SECÇÃO ESCURA CINEMA PARA HEADLINE + VSL VERTICAL */
+    .hero-cinema {
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+      color: #ffffff;
+      padding: 18px 14px 26px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .doc-kicker {
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(21px, 5vw, 31px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .headline .gold {
+      color: #fbbf24;
+    }
+    .meta-info {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    /* CONTAINER DO VÍDEO VTURB (400px VERTICAL) */
+    .video-frame {
+      max-width: 404px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.4);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85);
+      background-color: #000000;
+    }
+    .sound-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .live-viewers {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .dot-live {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      margin-right: 5px;
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* BOTÃO E CARD DE OFERTA (COM DELAY) */
+    .offer-container {
+      display: none;
+      max-width: 520px;
+      margin: 22px auto 6px;
+      background: #111827;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      padding: 20px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .offer-title {
+      font-size: 15px;
+      color: #fef08a;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 18px 16px;
+      border-radius: 8px;
+      border-bottom: 4px solid #14532d;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+      text-transform: uppercase;
+      animation: pulseBtn 1.8s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    .offer-badges {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+    /* SECÇÃO DE COMENTÁRIOS ESTILO CONVERSA REAL */
+    .comments-wrapper {
+      max-width: 640px;
+      margin: 20px auto 36px;
+      padding: 0 10px;
+    }
+    .comments-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      padding: 16px;
+    }
+    .comments-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e4e6eb;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #65676b;
+    }
+
+    /* ITEM DE COMENTÁRIO */
+    .comment-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .comment-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e4e6eb;
+      background-color: #cbd5e1;
+    }
+    .comment-body {
+      flex: 1;
+    }
+    .comment-bubble {
+      background-color: #f0f2f5;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: inline-block;
+      position: relative;
+      max-width: 100%;
+    }
+    .comment-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #050505;
+      margin-bottom: 2px;
+      display: block;
+    }
+    .comment-text {
+      font-size: 14px;
+      color: #050505;
+      line-height: 1.4;
+    }
+    .reaction-pill {
+      position: absolute;
+      bottom: -9px;
+      right: 10px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1px 6px;
+      font-size: 11px;
+      color: #65676b;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .comment-actions {
+      font-size: 12px;
+      color: #65676b;
+      margin-top: 6px;
+      padding-left: 10px;
+      display: flex;
+      gap: 12px;
+      font-weight: 600;
+    }
+    .comment-actions span {
+      cursor: pointer;
+    }
+    .comment-actions span:hover {
+      text-decoration: underline;
+    }
+    .comment-time {
+      font-weight: 400;
+    }
+
+    /* RESPOSTAS ANINHADAS (CONVERSA) */
+    .replies-thread {
+      margin-left: 46px;
+      border-left: 2px solid #e4e6eb;
+      padding-left: 12px;
+      margin-top: -4px;
+      margin-bottom: 16px;
+    }
+    .replies-thread .comment-avatar {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* CAIXA PARA ADICIONAR COMENTÁRIO */
+    .add-comment-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e4e6eb;
+      align-items: center;
+    }
+    .add-comment-input {
+      flex: 1;
+      background-color: #f0f2f5;
+      border: 1px solid #ccd0d5;
+      border-radius: 20px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .add-comment-btn {
+      background-color: #1877f2;
+      color: #ffffff;
+      border: none;
+      border-radius: 18px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* RODAPÉ COMPLIANCE */
+    .footer {
+      background-color: #e4e6eb;
+      color: #65676b;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .footer a {
+      color: #4b4f56;
+      text-decoration: none;
+      margin: 0 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA ESTILO DOCUMENTÁRIO -->
+  <header class="doc-navbar">
+    <div class="doc-navbar-inner">
+      <span class="doc-brand">Crónicas & Sabiduría Antigua</span>
+      <span class="doc-badge">Documental Especial</span>
+    </div>
+  </header>
+
+  <!-- SECÇÃO PRINCIPAL DO VÍDEO -->
+  <section class="hero-cinema">
+    <div class="hero-inner">
+      <p class="doc-kicker">INVESTIGACIÓN HISTÓRICA: EL MISTERIO DEL AÑO 333 D.C.</p>
+      
+      <h1 class="headline">
+        El Error de Traducción en <span class="gold">Éxodo 30:22</span> Que Ocultó por 17 Siglos el "Óleo Dorado" Contra el Dolor Articular
+      </h1>
+
+      <p class="meta-info">
+        Por <strong>Pastor Andrés Morales</strong> • Emitido hoy: <span id="current-date"></span>
+      </p>
+
+      <!-- PLAYER VTURB FORNECIDO -->
+      <div class="video-frame">
+        <vturb-smartplayer id="vid-6b11d757dd804a24437c90e1" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;">
+          <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 125% 0 0; z-index: 0; background-color: black;"></div>
+        </vturb-smartplayer>
+        <script type="text/javascript">
+          var s=document.createElement("script");
+          s.src="https://scripts.converteai.net/9f0596ae-2df4-4d35-b169-78bb42ca8fab/players/6b11d757dd804a24437c90e1/v4/player.js",
+          s.async=!0,document.head.appendChild(s);
+        </script>
+      </div>
+
+      <div class="sound-alert">
+        🔊 Toca el video para activar el sonido y escucha hasta el final
+      </div>
+
+      <p class="live-viewers">
+        <span class="dot-live"></span><strong id="viewer-count">342</strong> personas están viendo este documental ahora
+      </p>
+
+      <!-- BOTÃO DE OFERTA COM DELAY -->
+      <div id="offer-box" class="offer-container">
+        <p class="offer-title">✨ Incluye GRATIS: "El Protocolo Lázaro" + "Las 33 Oraciones Ocultas"</p>
+        <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="cta-btn">
+          DESCARGAR EL EFECTO ÉXODO AHORA »
+        </a>
+        <p class="offer-badges">
+          🔒 Acceso digital en 2 minutos • Juramento de Garantía Total por 60 Días
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMENTÁRIOS E CONVERSAS ABAIXO DA VSL -->
+  <section class="comments-wrapper">
+    <div class="comments-card">
+      <div class="comments-header">
+        <span>Mostrando 12 de 184 comentarios</span>
+        <span>Más relevantes ▾</span>
+      </div>
+
+      <div id="user-comments-list"></div>
+
+      <!-- CONVERSA 1: Prova social + Dúvida sobre ingredientes -->
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Marta Elena Gómez">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <span class="comment-name">Marta Elena Gómez</span>
+            <p class="comment-text">Qué bendición tan grande haber encontrado este documental. Mi mamá tiene 78 años y llevaba años sin poder subir las escaleras de su casa ni estar de pie en la iglesia por sus rodillas. Preparamos la proporción 33 en mi cocina el martes pasado y hoy amaneció regando sus plantas sin quejarse. ¡Dios bendiga al pastor Andrés y a doña Elisa! 🙏✨</p>
+            <div class="reaction-pill">👍 ❤️ 47</div>
+          </div>
+          <div class="comment-actions">
+            <span onclick="likeComment(this)">Me gusta</span>
+            <span>Responder</span>
+            <span class="comment-time">Hace 24 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="replies-thread">
+        <div class="comment-item">
+          <img class="comment-avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Roberto Méndez">
+          <div class="comment-body">
+            <div class="comment-bubble">
+              <span class="comment-name">Roberto Méndez</span>
+              <p class="comment-text">Señora Marta, disculpe la molestia, ¿fue difícil conseguir los ingredientes en su ciudad? Mi esposa sufre mucho de la cintura y las manos hinchadas, pero vivimos en un pueblo pequeño.</p>
+              <div class="reaction-pill">👍 6</div>
+            </div>
+            <div class="comment-actions">
+              <span onclick="likeComment(this)">Me gusta</span>
+              <span>Responder</span>
+              <span class="comment-time">Hace 18 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-item">
+          <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Marta Elena Gómez">
+          <div class="comment-body">
+            <div class="comment-bubble">
+              <span class="comment-name">Marta Elena Gómez</span>
+              <p class="comment-text"><strong>Roberto Méndez</strong> ¡Para nada don Roberto! Todo lo conseguí en el mercado y en una tiendita naturista muy barato. Se hace tibio en una ollita normal en menos de 10 minutos, viene todo súper bien explicado con cucharas caseras. ¡Ánimo para usted y su esposa!</p>
+              <div class="reaction-pill">❤️ 14</div>
+            </div>
+            <div class="comment-actions">
+              <span onclick="likeComment(this)">Me gusta</span>
+              <span>Responder</span>
+              <span class="comment-time">Hace 12 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSA 2: Retenção estratégica (Segura curiosos no vídeo!) -->
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rosa María Ortiz">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <span class="comment-name">Rosa María Ortiz</span>
+            <p class="comment-text">Disculpen buenas tardes, llevo 4 minutos viendo el video y me interesa muchísimo por mi nervio ciático, pero no veo dónde descargar el libro con la receta. ¿Alguien me puede orientar?</p>
+            <div class="reaction-pill">👍 9</div>
+          </div>
+          <div class="comment-actions">
+            <span onclick="likeComment(this)">Me gusta</span>
+            <span>Responder</span>
+            <span class="comment-time">Hace 41 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="replies-thread">
+        <div class="comment-item">
+          <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/54.jpg" alt="Teresa Morales">
+          <div class="comment-body">
+            <div class="comment-bubble">
+              <span class="comment-name">Teresa Morales</span>
+              <p class="comment-text"><strong>Rosa María Ortiz</strong> Señora Rosa, tiene que terminar de ver la explicación completa del pastor Andrés. El botón verde aparece justo debajo del video cuando él explica la historia del lote 33 y los dos libros de regalo. ¡No cierre la página, vale cada minuto!</p>
+              <div class="reaction-pill">👍 ❤️ 28</div>
+            </div>
+            <div class="comment-actions">
+              <span onclick="likeComment(this)">Me gusta</span>
+              <span>Responder</span>
+              <span class="comment-time">Hace 35 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-item">
+          <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rosa María Ortiz">
+          <div class="comment-body">
+            <div class="comment-bubble">
+              <span class="comment-name">Rosa María Ortiz</span>
+              <p class="comment-text"><strong>Teresa Morales</strong> ¡Muchísimas gracias doña Teresa! Ya mismo sigo escuchando con atención 🙏</p>
+              <div class="reaction-pill">❤️ 5</div>
+            </div>
+            <div class="comment-actions">
+              <span onclick="likeComment(this)">Me gusta</span>
+              <span>Responder</span>
+              <span class="comment-time">Hace 31 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSA 3: Dor nos dedos + Quebra de objeção sobre estômago -->
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/79.jpg" alt="Carmen Villalba">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <span class="comment-name">Carmen Villalba</span>
+            <p class="comment-text">Se me salieron las lágrimas cuando contó lo del frasco en la cocina porque yo pasaba exactamente por esa humillación con mis manos rígidas. Llevo 11 días poniendo las gotitas en mi té de la mañana y frotando el bálsamo de Galaad antes de dormir. Siento que me quitaron un candado de los dedos y duermo de corrido toda la noche.</p>
+            <div class="reaction-pill">👍 ❤️ 39</div>
+          </div>
+          <div class="comment-actions">
+            <span onclick="likeComment(this)">Me gusta</span>
+            <span>Responder</span>
+            <span class="comment-time">Hace 1 h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="replies-thread">
+        <div class="comment-item">
+          <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Lucía Fernández">
+          <div class="comment-body">
+            <div class="comment-bubble">
+              <span class="comment-name">Lucía Fernández</span>
+              <p class="comment-text">Doña Carmen, ¿no cae pesado al estómago? Las pastillas para el dolor me provocaron gastritis y ya me da miedo tomar cualquier cosa.</p>
+            </div>
+            <div class="comment-actions">
+              <span onclick="likeComment(this)">Me gusta</span>
+              <span>Responder</span>
+              <span class="comment-time">Hace 52 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-item">
+          <img class="comment-avatar" src="https://randomuser.me/api/portraits/women/79.jpg" alt="Carmen Villalba">
+          <div class="comment-body">
+            <div class="comment-bubble">
+              <span class="comment-name">Carmen Villalba</span>
+              <p class="comment-text"><strong>Lucía Fernández</strong> Al contrario mija, como la base es aceite puro de oliva virgen tibio con especias nobles, a mí hasta se me quitó el ardor estomacal que traía por tantos químicos. Además tiene un sabor cálido muy rico en el té.</p>
+              <div class="reaction-pill">👍 ❤️ 19</div>
+            </div>
+            <div class="comment-actions">
+              <span onclick="likeComment(this)">Me gusta</span>
+              <span>Responder</span>
+              <span class="comment-time">Hace 45 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMENTÁRIO 4: Validação masculina / cético convencido -->
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://randomuser.me/api/portraits/men/64.jpg" alt="Jorge Luis Paredes">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <span class="comment-name">Jorge Luis Paredes</span>
+            <p class="comment-text">Yo soy jubilado y siempre fui muy escéptico con las cosas de internet, pero cuando verifiqué en mi propia Biblia Éxodo 30:22 y los estudios sobre la resina Boswellia me quedé frío. Tengo 69 años y volví a caminar mis 4 kilómetros diarios sin ese pinchazo ardiente en la cadera. Todo mi respeto para esta investigación.</p>
+            <div class="reaction-pill">👍 31</div>
+          </div>
+          <div class="comment-actions">
+            <span onclick="likeComment(this)">Me gusta</span>
+            <span>Responder</span>
+            <span class="comment-time">Hace 2 h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMENTÁRIO 5: Facilidade tecnológica no celular -->
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://randomuser.me/api/portraits/men/83.jpg" alt="Héctor Salgado">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <span class="comment-name">Héctor Salgado</span>
+            <p class="comment-text">Acabo de descargarlo para mi señora y para mí. Tenía miedo de no saber abrirlo en el celular porque no soy muy bueno con la tecnología, pero me llegó al correo al instante con letra bien grande y clara. Las 33 oraciones nocturnas de regalo son una joya para dormir en paz.</p>
+            <div class="reaction-pill">👍 ❤️ 22</div>
+          </div>
+          <div class="comment-actions">
+            <span onclick="likeComment(this)">Me gusta</span>
+            <span>Responder</span>
+            <span class="comment-time">Hace 3 h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAIXA INTERATIVA DE NOVO COMENTÁRIO -->
+      <div class="add-comment-box">
+        <input type="text" id="new-comment-input" class="add-comment-input" placeholder="Escribe un comentario...">
+        <button type="button" class="add-comment-btn" onclick="postLocalComment()">Publicar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ DE CONFORMIDADE -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>
+        <a href="#">Términos y Condiciones</a> |
+        <a href="#">Política de Privacidad</a> |
+        <a href="#">Contacto y Soporte</a>
+      </p>
+      <p style="margin-top: 12px;">
+        Este sitio no forma parte del sitio web de Facebook ni de Meta Platforms, Inc. Además, este sitio no está respaldado por Facebook de ninguna manera. FACEBOOK es una marca registrada de META PLATFORMS, INC.
+      </p>
+      <p style="margin-top: 8px;">
+        Descargo de responsabilidad: La información histórica, bíblica y botánica compartida en este documental tiene fines estrictamente educativos e informativos y no pretende sustituir el diagnóstico ni el tratamiento de un médico profesional.
+      </p>
+      <p style="margin-top: 10px;">© 2026 Crónicas & Sabiduría Antigua. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Data automática de hoje em espanhol no cabeçalho do documentário
+    (function() {
+      var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      var hoy = new Date();
+      document.getElementById("current-date").textContent = hoy.getDate() + " de " + meses[hoy.getMonth()] + " de " + hoy.getFullYear();
+    })();
+
+    // 2. Oscilação realista de pessoas assistindo agora
+    setInterval(function() {
+      var el = document.getElementById("viewer-count");
+      var atual = parseInt(el.textContent, 10);
+      var variacao = Math.floor(Math.random() * 7) - 3;
+      el.textContent = Math.max(290, atual + variacao);
+    }, 4500);
+
+    // 3. Delay para exibir o botão de checkout (Altere para o segundo exato do pitch na VSL)
+    var SEGUNDOS_PARA_MOSTRAR_OFERTA = 960; // Ex: 960 = 16 minutos
+    setTimeout(function() {
+      document.getElementById("offer-box").style.display = "block";
+    }, SEGUNDOS_PARA_MOSTRAR_OFERTA * 1000);
+
+    // 4. Interação de curtir e comentar localmente
+    function likeComment(el) {
+      if (el.textContent === "Me gusta") {
+        el.textContent = "Te gusta";
+        el.style.color = "#1877f2";
+      } else {
+        el.textContent = "Me gusta";
+        el.style.color = "#65676b";
+      }
+    }
+
+    function postLocalComment() {
+      var input = document.getElementById("new-comment-input");
+      var texto = input.value.trim();
+      if (!texto) return;
+      var container = document.getElementById("user-comments-list");
+      var div = document.createElement("div");
+      div.className = "comment-item";
+      div.innerHTML =
+        '<div class="comment-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:700;color:#475569;">TÚ</div>' +
+        '<div class="comment-body">' +
+          '<div class="comment-bubble">' +
+            '<span class="comment-name">Visitante</span>' +
+            '<p class="comment-text"></p>' +
+          '</div>' +
+          '<div class="comment-actions"><span>Me gusta</span><span class="comment-time">Justo ahora</span></div>' +
+        '</div>';
+      div.querySelector(".comment-text").textContent = texto;
+      container.prepend(div);
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
