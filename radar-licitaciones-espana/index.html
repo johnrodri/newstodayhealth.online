@@ -1,1 +1,816 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Radar de licitaciones para pymes — España y UE · Pro 49 €/mes</title>
+    <meta name="description" content="Radar de licitaciones públicas de España y la UE (TED + PLACSP) para pequeñas empresas. Consulta gratis con tu NIF. Plan Pro con análisis bid/no-bid con IA por 49 €/mes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-soft: #f1f4f7;
+        --surface: #ffffff;
+        --ink: #0e1c2b;
+        --ink-2: #3d4f61;
+        --ink-3: #63768a;
+        --line: #d8e0e8;
+        --navy: #0b2138;
+        --navy-2: #10304f;
+        --on-navy: #eef4fa;
+        --on-navy-2: #b9cbdd;
+        --amber: #e79b1e;
+        --amber-ink: #8a5a05;
+        --amber-soft: #fdf3e0;
+        --red: #b3261e;
+        --red-soft: #fbeae9;
+        --green: #177245;
+        --green-soft: #e5f4ec;
+        --focus: #1463c3;
+        --shadow: 0 18px 44px rgba(11, 33, 56, .14);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0c141d;
+          --bg-soft: #101c29;
+          --surface: #13222f;
+          --ink: #e9f0f7;
+          --ink-2: #b7c6d4;
+          --ink-3: #8496a8;
+          --line: #26394c;
+          --navy: #081726;
+          --navy-2: #0d2438;
+          --on-navy: #eef4fa;
+          --on-navy-2: #a9bfd2;
+          --amber: #f0aa2e;
+          --amber-ink: #f5c66b;
+          --amber-soft: #2c2310;
+          --red: #ff9d94;
+          --red-soft: #3a1d1a;
+          --green: #6fd598;
+          --green-soft: #14301f;
+          --focus: #7db4f0;
+          --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--focus); }
+      a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+        outline: 3px solid var(--focus); outline-offset: 2px;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
+      /* ---------- source strip ---------- */
+      .src-strip {
+        background: var(--navy); color: var(--on-navy-2);
+        font-size: .8rem; padding: 8px 0;
+      }
+      .src-strip .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+      .src-strip b { color: var(--on-navy); font-weight: 600; }
+      .src-strip .dot { color: var(--amber); }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 78%);
+        color: var(--on-navy);
+        padding: 52px 0 60px;
+      }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: start; }
+      .hero h1 {
+        font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; font-weight: 900;
+        letter-spacing: -.015em; margin: 0 0 18px;
+      }
+      .hero h1 .hl { color: var(--amber); }
+      .hero .sub { font-size: 1.08rem; color: var(--on-navy-2); margin: 0 0 26px; max-width: 34rem; }
+      .hero-points { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+      .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-size: .98rem; }
+      .hero-points .tick {
+        flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
+        background: var(--amber); color: #231a02; display: grid; place-items: center;
+        font-size: .8rem; font-weight: 800;
+      }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 30px; }
+      .hero-stats .stat b { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
+      .hero-stats .stat span { font-size: .8rem; color: var(--on-navy-2); }
+
+      /* ---------- consulta card ---------- */
+      .consulta {
+        background: var(--surface); color: var(--ink);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 24px; border-top: 5px solid var(--amber);
+      }
+      .consulta h2 { font-size: 1.25rem; margin: 0 0 4px; font-weight: 800; letter-spacing: -.01em; }
+      .consulta .lead { color: var(--ink-2); font-size: .92rem; margin: 0 0 16px; }
+      .consulta label { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 6px; }
+      .consulta input, .consulta select {
+        width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px;
+        border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink);
+      }
+      .consulta input::placeholder { color: var(--ink-3); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font: inherit; font-weight: 700; border: 0; cursor: pointer; text-decoration: none;
+        border-radius: 9px; padding: 12px 20px; min-height: 3rem;
+      }
+      .btn-amber { background: var(--amber); color: #231a02; width: 100%; margin-top: 18px; font-size: 1.02rem; }
+      .btn-amber:hover { filter: brightness(1.06); }
+      .btn-ghost { background: transparent; color: var(--on-navy); border: 1.5px solid var(--on-navy-2); }
+      .btn-navy { background: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-navy { background: var(--amber); color: #231a02; } }
+      .consulta .fineprint { font-size: .8rem; color: var(--ink-3); margin: 12px 0 0; text-align: center; }
+      .form-error {
+        display: none; margin-top: 14px; background: var(--red-soft); color: var(--red);
+        border-radius: 9px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
+      }
+      .form-error.show { display: block; }
+      .results { margin-top: 18px; display: none; }
+      .results.show { display: block; }
+      .results-head { font-size: .95rem; margin: 0 0 10px; }
+      .results-head b { color: var(--amber-ink); }
+      .result-item {
+        border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+        background: var(--bg);
+      }
+      .result-item h3 { font-size: .95rem; margin: 0 0 4px; line-height: 1.35; font-weight: 700; }
+      .result-item .meta { font-size: .82rem; color: var(--ink-2); margin: 0; }
+      .result-item .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; }
+      .deadline-chip {
+        font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600;
+        background: var(--red-soft); color: var(--red); border-radius: 999px; padding: 3px 10px;
+      }
+      .deadline-chip.ok { background: var(--green-soft); color: var(--green); }
+      .result-item a.official { font-size: .85rem; font-weight: 700; }
+      .results .more { font-size: .85rem; color: var(--ink-2); margin: 4px 0 0; }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 58px 0; }
+      section.block.alt { background: var(--bg-soft); }
+      .sec-head { max-width: 46rem; margin-bottom: 30px; }
+      .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; margin: 0 0 10px; line-height: 1.15; }
+      .sec-head p { color: var(--ink-2); margin: 0; font-size: 1.02rem; }
+
+      /* tender cards */
+      .tender-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .tender {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .tender .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .sector-tag {
+        font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        background: var(--amber-soft); color: var(--amber-ink); border-radius: 999px; padding: 3px 10px;
+      }
+      .tender .pub { font-size: .75rem; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
+      .tender h3 { font-size: 1rem; line-height: 1.4; margin: 0; font-weight: 700;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .tender .buyer { font-size: .85rem; color: var(--ink-2); margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .tender .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-top: 6px; }
+      .tender a.official { font-size: .85rem; font-weight: 700; margin-left: auto; }
+      .proof-note { margin-top: 18px; font-size: .88rem; color: var(--ink-2); max-width: 52rem; }
+
+      /* steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .num {
+        font-family: "IBM Plex Mono", monospace; font-size: .85rem; font-weight: 600;
+        color: var(--amber-ink); background: var(--amber-soft); border-radius: 8px;
+        display: inline-block; padding: 4px 10px; margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+
+      /* anchor + compare */
+      .anchor-band {
+        background: var(--navy); color: var(--on-navy); border-radius: var(--radius);
+        padding: 28px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+        margin-bottom: 26px;
+      }
+      .anchor-band h3 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+      .anchor-band p { margin: 0; color: var(--on-navy-2); font-size: .95rem; max-width: 38rem; }
+      .anchor-price { text-align: right; }
+      .anchor-price .strike { display: block; font-size: 1rem; color: var(--on-navy-2); }
+      .anchor-price .strike s { text-decoration-thickness: 2px; text-decoration-color: var(--amber); }
+      .anchor-price .big { display: block; font-size: 2.6rem; font-weight: 900; color: var(--amber); line-height: 1; }
+      .anchor-price .per { font-size: .85rem; color: var(--on-navy-2); }
+      .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+      table.compare { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
+      table.compare th, table.compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.compare thead th { background: var(--bg-soft); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+      table.compare thead th.pro-col { color: var(--amber-ink); }
+      table.compare tbody tr:last-child td { border-bottom: 0; }
+      table.compare td.pro { font-weight: 700; }
+      .yes { color: var(--green); font-weight: 700; }
+      .no { color: var(--ink-3); }
+      .compare-note { font-size: .85rem; color: var(--ink-2); margin-top: 12px; max-width: 52rem; }
+
+      /* includes */
+      .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .inc { border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); background: var(--surface); }
+      .inc.in { border-top: 5px solid var(--green); }
+      .inc.out { border-top: 5px solid var(--ink-3); }
+      .inc h3 { margin: 0 0 14px; font-size: 1.1rem; font-weight: 800; }
+      .inc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .inc li { display: flex; gap: 10px; font-size: .95rem; color: var(--ink-2); }
+      .inc li b { color: var(--ink); }
+      .inc .mark { flex: none; font-weight: 800; }
+      .inc.in .mark { color: var(--green); }
+      .inc.out .mark { color: var(--ink-3); }
+
+      /* plans */
+      .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+      .plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+      .plan.featured { border-color: var(--amber); box-shadow: var(--shadow); position: relative; }
+      .plan .badge {
+        position: absolute; top: -13px; left: 24px; background: var(--amber); color: #231a02;
+        font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+        border-radius: 999px; padding: 4px 12px;
+      }
+      .plan h3 { margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-2); }
+      .plan .price { margin: 10px 0 2px; font-size: 2.7rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+      .plan .price small { font-size: 1rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+      .plan .who { color: var(--ink-2); font-size: .92rem; margin: 6px 0 18px; }
+      .plan ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; }
+      .plan li { display: flex; gap: 9px; font-size: .95rem; }
+      .plan li .tick { color: var(--green); font-weight: 800; flex: none; }
+      .plan .btn { margin-top: auto; width: 100%; }
+      .guarantee {
+        margin-top: 20px; background: var(--green-soft); border-radius: var(--radius);
+        padding: 20px 24px; display: flex; gap: 16px; align-items: center;
+      }
+      .guarantee .seal {
+        flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--green);
+        color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; text-align: center; line-height: 1.05;
+      }
+      .guarantee p { margin: 0; font-size: .98rem; }
+      .guarantee p b { font-size: 1.05rem; }
+
+      /* FAQ */
+      .faq { max-width: 52rem; }
+      .faq details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 10px; }
+      .faq summary { cursor: pointer; font-weight: 700; padding: 14px 18px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 1.3rem; font-weight: 800; color: var(--amber-ink); flex: none; }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { margin: 0; padding: 0 18px 16px; color: var(--ink-2); font-size: .95rem; }
+
+      /* final CTA */
+      .final {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 80%);
+        color: var(--on-navy); padding: 58px 0;
+      }
+      .final h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; margin: 0 0 10px; letter-spacing: -.015em; line-height: 1.15; }
+      .final p { color: var(--on-navy-2); margin: 0 0 24px; max-width: 40rem; }
+      .final-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .final .member-note { font-size: .85rem; color: var(--on-navy-2); margin-top: 14px; min-height: 1.2em; }
+
+      footer.site { padding: 30px 0 40px; font-size: .85rem; color: var(--ink-3); }
+      footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+      footer.site b { color: var(--ink-2); }
+
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+        .tender-grid, .steps { grid-template-columns: 1fr 1fr; }
+        .anchor-band { grid-template-columns: 1fr; }
+        .anchor-price { text-align: left; }
+      }
+      @media (max-width: 620px) {
+        .tender-grid, .steps, .inc-grid, .plans { grid-template-columns: 1fr; }
+        section.block { padding: 42px 0; }
+        .hero { padding: 38px 0 44px; }
+        .consulta { padding: 20px 16px; }
+        .guarantee { flex-direction: column; align-items: flex-start; }
+        /* Comparativa apilada: cada fila se lee como una mini-ficha */
+        .table-scroll { overflow-x: visible; }
+        table.compare { min-width: 0; font-size: .92rem; }
+        table.compare thead { display: none; }
+        table.compare, table.compare tbody, table.compare tr, table.compare td { display: block; width: 100%; }
+        table.compare tr { padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+        table.compare tbody tr:last-child { border-bottom: 0; }
+        table.compare td { border-bottom: 0; padding: 2px 16px; }
+        table.compare td:first-child { font-weight: 800; padding-top: 4px; padding-bottom: 4px; }
+        table.compare td.pro::before { content: "Pro · "; color: var(--amber-ink); font-weight: 800; }
+        table.compare td:not(.pro):not(:first-child)::before { content: "Radar · "; color: var(--ink-3); font-weight: 700; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="src-strip">
+      <div class="wrap">
+        <span><b>Fuentes oficiales:</b> TED · Tenders Electronic Daily (Unión Europea)</span>
+        <span class="dot">●</span>
+        <span>PLACSP · Plataforma de Contratación del Sector Público (España)</span>
+        <span class="dot">●</span>
+        <span>Cada ficha enlaza a la publicación oficial</span>
+      </div>
+    </div>
+
+    <!-- ============ HERO + CONSULTA ============ -->
+    <header class="hero" id="consulta">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Las licitaciones públicas no son solo para las grandes. Son para tu empresa — <span class="hl">si las ves a tiempo.</span></h1>
+          <p class="sub">Cada día se publican licitaciones en España y en la UE, y la mayoría de las pymes nunca llega a verlas. Este radar busca por ti, filtra solo las de tu sector y te dice si merece la pena presentarte — antes de que venza el plazo.</p>
+          <ul class="hero-points">
+            <li><span class="tick">✓</span><span>No necesitas conocer a nadie dentro: el procedimiento es público y la oferta se presenta por ordenador.</span></li>
+            <li><span class="tick">✓</span><span>Cada ficha con organismo, plazo y enlace al pliego oficial, donde consta el importe.</span></li>
+            <li><span class="tick">✓</span><span>Con el plan Pro, la IA lee el pliego y te da una recomendación bid/no-bid en minutos.</span></li>
+          </ul>
+          <div class="hero-stats">
+            <div class="stat"><b class="mono">1.269</b><span>avisos activos de licitación en España en la consulta de TED*</span></div>
+            <div class="stat"><b class="mono">1.375</b><span>avisos de adjudicación publicados desde el 20 nov 2026*</span></div>
+            <div class="stat"><b class="mono">2</b><span>fuentes oficiales: TED + PLACSP</span></div>
+          </div>
+        </div>
+
+        <div class="consulta" aria-label="Consulta gratuita por NIF">
+          <h2>Consulta gratis con tu NIF</h2>
+          <p class="lead">Sin registro y sin tarjeta. Escribe el NIF de tu empresa, elige tu sector y mira ahora mismo las licitaciones abiertas que encajan contigo.</p>
+          <form id="nif-form" novalidate>
+            <label for="nif">NIF de tu empresa</label>
+            <input id="nif" name="nif" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+                   placeholder="Ej.: B87654323" maxlength="9" />
+            <label for="sector">Tu sector</label>
+            <select id="sector" name="sector">
+              <option value="construccion">Construcción y obras</option>
+              <option value="sanidad">Sanidad y material médico</option>
+              <option value="limpieza">Limpieza, residuos y mantenimiento</option>
+              <option value="informatica">Informática y tecnología</option>
+              <option value="transporte">Transporte y vehículos</option>
+              <option value="energia">Energía, agua y medio ambiente</option>
+              <option value="profesionales">Servicios profesionales y seguridad</option>
+              <option value="hosteleria">Hostelería y restauración</option>
+              <option value="textil">Textil y vestuario laboral</option>
+              <option value="equipamiento">Equipamiento y mobiliario</option>
+              <option value="todas">Otro sector — muéstrame todas</option>
+            </select>
+            <button class="btn btn-amber" type="submit">Ver mis licitaciones gratis</button>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="fineprint">Tu NIF solo se usa para identificar tu empresa y su sector. Nada se envía ni se guarda al hacer esta consulta.</p>
+          </form>
+          <div class="results" id="results" aria-live="polite"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ PRUEBA: LICITACIONES REALES ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Esto no es una maqueta: son licitaciones reales, abiertas ahora</h2>
+          <p>Publicadas en TED el 4 de diciembre de 2026 por organismos españoles. Pulsa en cualquier ficha y compruébalo en la publicación oficial.</p>
+        </div>
+        <div class="tender-grid">
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Transporte</span><span class="pub">TED · 846555-2026</span></div>
+            <h3>Acuerdo marco de servicios de transporte especial en vehículo de hasta nueve plazas para personas con movilidad reducida del municipio de Barcelona</h3>
+            <p class="buyer">Institut Municipal de Persones amb Discapacitat</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-11">Plazo: 11 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846555-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Limpieza y mantenimiento</span><span class="pub">TED · 844889-2026</span></div>
+            <h3>Contrato de prestación de servicios de mantenimiento multitécnico integral y traslados de la Fundació Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau</h3>
+            <p class="buyer">Fundació Privada Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-11">Plazo: 11 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/844889-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Informática</span><span class="pub">TED · 845330-2026</span></div>
+            <h3>Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)</h3>
+            <p class="buyer">Consejería de Turismo, Justicia, Desregulación y Administración Local</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-14">Plazo: 14 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/845330-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Construcción</span><span class="pub">TED · 845998-2026</span></div>
+            <h3>Contratación conjunta de redacción de proyectos y ejecución de las obras de edificación de 118 viviendas para alquiler asequible en Ceuta</h3>
+            <p class="buyer">Consejo de Administración de la Empresa Municipal de la Vivienda de Ceuta S.A. (EMVICESA)</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-18">Plazo: 18 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/845998-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Sanidad</span><span class="pub">TED · 846582-2026</span></div>
+            <h3>Suministro de guantes de exploración de nitrilo, no estériles y sin polvo para el Consorci Sanitari de Terrassa (CST)</h3>
+            <p class="buyer">Consorci Sanitari de Terrassa</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-21">Plazo: 21 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846582-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Limpieza</span><span class="pub">TED · 846282-2026</span></div>
+            <h3>Limpieza de diferentes inmuebles de la Consejería de Educación, Ciencia y Universidades de la Comunidad de Madrid, dividido en 11 lotes, 2027-2029</h3>
+            <p class="buyer">Consejería de Educación, Ciencia y Universidades (Comunidad de Madrid)</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-28">Plazo: 28 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846282-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          </article>
+        </div>
+        <p class="proof-note">*Cifras de la consulta oficial a TED verificada el 6 de diciembre de 2026: 1.269 avisos de licitación activos y 1.375 avisos de resultado (adjudicaciones) publicados en España desde el 20 de noviembre de 2026. El historial de adjudicaciones del plan Pro enlaza siempre al aviso oficial de resultado: quién ganó y por cuánto se comprueba en la fuente, no en una captura.</p>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Cómo funciona</h2>
+          <p>De saber que existe a decidir si te presentas, en tres pasos.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">PASO 1</span>
+            <h3>Escribe tu NIF</h3>
+            <p>Gratis y sin registro. Tu NIF identifica tu empresa y su actividad, y el radar empieza a trabajar con tu sector, no con todo el boletín.</p>
+          </div>
+          <div class="step">
+            <span class="num">PASO 2</span>
+            <h3>Ve solo lo que encaja contigo</h3>
+            <p>Licitaciones de TED y PLACSP filtradas por tu sector, con organismo, plazo y enlace directo al pliego oficial. Nada de revisar cientos de avisos que no son para ti.</p>
+          </div>
+          <div class="step">
+            <span class="num">PASO 3</span>
+            <h3>Decide con IA</h3>
+            <p>Con el plan Pro, la IA lee el pliego y te entrega el veredicto bid/no-bid: qué piden, qué documentos necesitas, cuánto tiempo tienes y qué se adjudicó en licitaciones parecidas antes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RADAR VS PRO ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Radar o Pro: elige según cómo licitas</h2>
+          <p>Los dos planes cubren el mismo radar de España y la UE. La diferencia está en la decisión: el Pro añade la IA que lee el pliego por ti y el historial de quién ganó antes.</p>
+        </div>
+        <div class="anchor-band">
+          <div>
+            <h3>El Pro: decidir y presentarte, sin perder horas leyendo pliegos</h3>
+            <p>El Pro cubre lo que una pyme española necesita cada semana — radar con matching por sector, análisis bid/no-bid con IA, historial de adjudicaciones y checklist de documentos — para España y la UE, sin funciones de gran empresa que encarecen el precio.</p>
+          </div>
+          <div class="anchor-price">
+            <span class="big">49 €</span>
+            <span class="per">/mes · Pro · sin permanencia</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Qué incluye cada plan</th><th scope="col" class="pro-col">Pro — 49 €/mes</th><th scope="col">Radar — 12 €/mes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mercado cubierto</td><td class="pro">España + Unión Europea</td><td>España + Unión Europea</td></tr>
+              <tr><td>Radar con matching por sector (TED + PLACSP)</td><td class="pro"><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td></tr>
+              <tr><td>Alertas de nuevas licitaciones de tu sector</td><td class="pro"><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td></tr>
+              <tr><td>Enlace al pliego oficial en cada ficha</td><td class="pro"><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td></tr>
+              <tr><td>Análisis bid/no-bid con IA que lee el pliego</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
+              <tr><td>Historial de adjudicaciones (quién ganó antes)</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
+              <tr><td>Checklist de documentos por licitación</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
+              <tr><td>Recordatorios de plazo</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
+              <tr><td>Soporte prioritario</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
+              <tr><td>Precio y compromiso</td><td class="pro">49 €/mes, sin permanencia</td><td>12 €/mes, sin permanencia</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note">¿No sabes cuál elegir? Empieza con el Radar para ver cada día qué se licita en tu sector; cuando quieras que la IA lea los pliegos y te diga dónde tienes opciones reales, sube al Pro. Puedes cambiar o cancelar cuando quieras.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUÉ INCLUYE / QUÉ NO ============ -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Qué entrega el Pro (y qué no, a propósito)</h2>
+          <p>El precio de 49 € es posible porque el Pro se concentra en lo que mueve la aguja para una pyme, y deja fuera lo que solo usa una gran empresa.</p>
+        </div>
+        <div class="inc-grid">
+          <div class="inc in">
+            <h3>Lo que sí incluye</h3>
+            <ul>
+              <li><span class="mark">✓</span><span><b>Radar con matching por sector</b> — TED + PLACSP filtrados por tu actividad, no por palabras sueltas.</span></li>
+              <li><span class="mark">✓</span><span><b>Bid/no-bid con IA</b> — la IA lee el pliego completo y te dice si merece la pena, y por qué.</span></li>
+              <li><span class="mark">✓</span><span><b>Historial de adjudicaciones</b> — quién ganó licitaciones parecidas antes y por cuánto, con enlace al aviso oficial.</span></li>
+              <li><span class="mark">✓</span><span><b>Checklist de documentos</b> — lo que pide cada pliego, ordenado y con su plazo.</span></li>
+              <li><span class="mark">✓</span><span><b>Recordatorios de plazo</b> — para que ninguna fecha límite te pille fuera.</span></li>
+            </ul>
+          </div>
+          <div class="inc out">
+            <h3>Lo que no incluye (y no pagas)</h3>
+            <ul>
+              <li><span class="mark">—</span><span><b>Gestión de captura enterprise</b> — pipelines y equipos comerciales de grandes contratistas.</span></li>
+              <li><span class="mark">—</span><span><b>Teaming y búsqueda de socios</b> — pensado para grandes consorcios que licitan en equipo.</span></li>
+              <li><span class="mark">—</span><span><b>Integraciones CRM</b> — Salesforce y similares: coste de empresa grande, uso de empresa grande.</span></li>
+              <li><span class="mark">—</span><span><b>Mercados fuera de España y la UE</b> — nuestro radar cubre España y la Unión Europea.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANES ============ -->
+    <section class="block" id="planes">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Dos planes, sin permanencia</h2>
+          <p>Empieza con el radar y sube al Pro cuando quieras la IA y el historial. Cancela cuando quieras.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Radar</h3>
+            <p class="price">12 €<small> /mes</small></p>
+            <p class="who">Para ver, cada día, qué se está licitando en tu sector.</p>
+            <ul>
+              <li><span class="tick">✓</span><span>Consulta gratis por NIF</span></li>
+              <li><span class="tick">✓</span><span>Radar completo TED + PLACSP</span></li>
+              <li><span class="tick">✓</span><span>Filtros por sector y plazo</span></li>
+              <li><span class="tick">✓</span><span>Alertas con las nuevas licitaciones de tu sector</span></li>
+              <li><span class="tick">✓</span><span>Enlace al pliego oficial en cada ficha</span></li>
+            </ul>
+            <a class="btn btn-navy" href="#consulta">Empezar con la consulta gratis</a>
+          </div>
+          <div class="plan featured">
+            <span class="badge">El de la IA</span>
+            <h3>Pro</h3>
+            <p class="price">49 €<small> /mes</small></p>
+            <p class="who">Para decidir mejor y presentarte solo donde tienes opciones reales.</p>
+            <ul>
+              <li><span class="tick">✓</span><span>Todo lo del plan Radar</span></li>
+              <li><span class="tick">✓</span><span>Análisis bid/no-bid con IA que lee el pliego</span></li>
+              <li><span class="tick">✓</span><span>Historial de adjudicaciones: quién ganó y por cuánto</span></li>
+              <li><span class="tick">✓</span><span>Checklist de documentos por licitación</span></li>
+              <li><span class="tick">✓</span><span>Recordatorios de plazo</span></li>
+              <li><span class="tick">✓</span><span>Soporte prioritario</span></li>
+            </ul>
+            <a class="btn btn-amber" style="width:100%" href="#consulta">Probar el Pro — consulta gratis primero</a>
+          </div>
+        </div>
+        <div class="guarantee">
+          <div class="seal">14<br />días</div>
+          <p><b>Pruébalo 14 días. Si no es para ti, te devolvemos el dinero.</b><br />
+          Garantía de devolución del primer mes, sin preguntas incómodas y sin permanencia en ningún plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Preguntas frecuentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿De dónde salen los datos?</summary>
+            <p>De las dos fuentes oficiales de contratación pública: TED (Tenders Electronic Daily, el boletín de licitaciones de la Unión Europea) y PLACSP (la Plataforma de Contratación del Sector Público de España). Cada ficha del radar enlaza a la publicación oficial, para que puedas verificarlo todo en la fuente.</p>
+          </details>
+          <details>
+            <summary>¿Necesito conocer a alguien dentro para ganar?</summary>
+            <p>No. Las licitaciones son procedimientos públicos y regulados: el pliego fija las reglas, las ofertas se presentan por vía electrónica y la adjudicación sigue los criterios publicados. Lo que sí necesitas es enterarte a tiempo y presentar una oferta que cumpla el pliego — y para eso está el radar.</p>
+          </details>
+          <details>
+            <summary>¿Cómo presento mi oferta?</summary>
+            <p>Cada ficha lleva el enlace al pliego oficial en PLACSP o TED, donde consta el procedimiento completo. La presentación es electrónica, a través de la plataforma que indique el organismo convocante.</p>
+          </details>
+          <details>
+            <summary>¿Qué documentos voy a necesitar?</summary>
+            <p>Depende de cada pliego, pero lo habitual es acreditar la solvencia económica y técnica de tu empresa y estar al corriente de las obligaciones fiscales y con la Seguridad Social. El checklist del plan Pro extrae la lista exacta de cada pliego y la ordena por plazo.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cancelar cuando quiera?</summary>
+            <p>Sí. Ningún plan tiene permanencia: cancelas en cualquier momento y no se te vuelve a cobrar.</p>
+          </details>
+          <details>
+            <summary>¿Qué garantía tengo?</summary>
+            <p>14 días: si en los primeros 14 días ves que no es para ti, te devolvemos el importe del primer mes.</p>
+          </details>
+          <details>
+            <summary>¿Para qué usáis mi NIF?</summary>
+            <p>Solo para identificar tu empresa y su sector o actividad, y así mostrarte las licitaciones que encajan contigo. La consulta es gratuita, sin registro y sin tarjeta, y tu NIF no se vende ni se comparte con terceros.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si se me pasa el plazo?</summary>
+            <p>Fuera de plazo no se puede presentar la oferta: la fecha límite es estricta. Por eso el radar ordena tus licitaciones por plazo y el plan Pro te envía recordatorios antes de que venza cada una.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final">
+      <div class="wrap">
+        <h2>Tu próximo cliente puede ser un ayuntamiento. Entérate antes que tu competencia.</h2>
+        <p>Haz la consulta gratuita con tu NIF y mira hoy mismo qué licitaciones de tu sector están abiertas. Si ya eres cliente, entra directamente en tu área de miembros.</p>
+        <div class="final-actions">
+          <a class="btn btn-amber" style="width:auto;margin-top:0" href="#consulta">Ver mis licitaciones gratis</a>
+          <button class="btn btn-ghost" type="button" id="member-btn">Entrar en mi área de miembros</button>
+        </div>
+        <p class="member-note" id="member-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><b>Fuentes:</b> TED — ted.europa.eu · PLACSP — Plataforma de Contratación del Sector Público</span>
+        <span>Precios sin IVA.</span>
+        <span>Datos de licitaciones verificados el 6 de diciembre de 2026.</span>
+      </div>
+    </footer>
+
+    <script>
+      // ===== Licitaciones reales de TED (compradores españoles, publicadas el 4 dic 2026) =====
+      var TENDERS = [
+        { n: "846691-2026", s: "limpieza", t: "Servicio de gestión de residuos en el ámbito de la Unidad Territorial Nº 3 (Castilla León, La Rioja, País Vasco y Navarra) de Tragsa", b: "Empresa de Transformación Agraria S.A., S.M.E., M.P. (TRAGSA)", d: null, u: "https://ted.europa.eu/es/notice/-/detail/846691-2026" },
+        { n: "846582-2026", s: "sanidad", t: "Suministro de guantes de exploración de nitrilo, no estériles y sin polvo para el Consorci Sanitari de Terrassa (CST)", b: "Consorci Sanitari de Terrassa", d: "2026-12-21", u: "https://ted.europa.eu/es/notice/-/detail/846582-2026" },
+        { n: "846555-2026", s: "transporte", t: "Acuerdo marco de servicios de transporte especial en vehículo de hasta nueve plazas para personas con movilidad reducida del municipio de Barcelona", b: "Institut Municipal de Persones amb Discapacitat", d: "2026-12-11", u: "https://ted.europa.eu/es/notice/-/detail/846555-2026" },
+        { n: "846525-2026", s: "profesionales", t: "Servicios de vigilancia y seguridad de edificios dependientes del Distrito de Fuencarral-El Pardo", b: "Distrito de Fuencarral-El Pardo", d: "2026-12-21", u: "https://ted.europa.eu/es/notice/-/detail/846525-2026" },
+        { n: "846486-2026", s: "equipamiento", t: "Musealización del Centro de Interpretación de Cantalojas (Guadalajara)", b: "Dirección General de Medio Natural y Biodiversidad de la Junta de Comunidades de Castilla-La Mancha", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/846486-2026" },
+        { n: "846464-2026", s: "construccion", t: "Ejecución de la obra y servicios técnicos para la edificación de una promoción de viviendas protegidas en San Bartolomé de Tirajana (Gran Canaria)", b: "Gerencia de Viviendas Sociales e Infraestructuras de Canarias S.A.U.", d: "2027-01-18", u: "https://ted.europa.eu/es/notice/-/detail/846464-2026" },
+        { n: "846350-2026", s: "transporte", t: "Suministro de 16 vehículos ligeros para el Departamento de Bomberos del Ayuntamiento de Valencia (5 lotes)", b: "Junta de Gobierno del Ajuntament de València", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/846350-2026" },
+        { n: "846320-2026", s: "limpieza", t: "Control de accesos y conserjería Procornellà (Exp. 26-48)", b: "Empresa Municipal de Promoción Social, Urbana y Económica de Cornellá, S.A.", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/846320-2026" },
+        { n: "846315-2026", s: "informatica", t: "Sistema Dinámico de Adquisición para la acreditación de proveedores de equipamiento informático diverso", b: "Consorci de Serveis Universitaris de Catalunya (CSUC)", d: null, u: "https://ted.europa.eu/es/notice/-/detail/846315-2026" },
+        { n: "846282-2026", s: "limpieza", t: "Limpieza de diferentes inmuebles de la Consejería de Educación, Ciencia y Universidades de la Comunidad de Madrid (11 lotes, 2027-2029)", b: "Consejería de Educación, Ciencia y Universidades (Comunidad de Madrid)", d: "2026-12-28", u: "https://ted.europa.eu/es/notice/-/detail/846282-2026" },
+        { n: "846188-2026", s: "energia", t: "Suministro de electricidad en alta y baja tensión del Ayuntamiento de Collado Villalba", b: "Alcaldía del Ayuntamiento de Collado Villalba", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/846188-2026" },
+        { n: "846171-2026", s: "sanidad", t: "Suministro de vendas y vendajes para uso sanitario de MAZ M.C.S.S. Nº 11", b: "Gerencia de MAZ, Mutua Colaboradora con la Seguridad Social nº 11", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/846171-2026" },
+        { n: "846165-2026", s: "informatica", t: "Suministro y gestión integral de medios de impresión y digitalización en la Administración de Justicia en Galicia", b: "Agencia para la Modernización Tecnológica de Galicia", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/846165-2026" },
+        { n: "846147-2026", s: "informatica", t: "Servicio para la gestión de infraestructuras informáticas de operaciones técnicas (OT) y sistemas de información (IT)", b: "Aigües de Barcelona, Empresa Metropolitana de Gestió del Cicle Integral de l'Aigua, S.A.", d: "2027-01-15", u: "https://ted.europa.eu/es/notice/-/detail/846147-2026" },
+        { n: "846111-2026", s: "profesionales", t: "Póliza de seguro de vida para los empleados públicos de la Universidad de Vigo", b: "Rectorado de la Universidad de Vigo", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/846111-2026" },
+        { n: "846044-2026", s: "profesionales", t: "Dirección de las obras de reforma de la EDAR de Banyeres de Mariola (Alicante)", b: "Entidad Pública de Saneamiento de Aguas Residuales de la Comunidad Valenciana", d: "2027-01-25", u: "https://ted.europa.eu/es/notice/-/detail/846044-2026" },
+        { n: "846039-2026", s: "limpieza", t: "Acuerdo marco para la homologación de varias empresas para la gestión de residuos excedentes", b: "Servei d'Incineració de Residus Urbans, SA", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/846039-2026" },
+        { n: "845998-2026", s: "construccion", t: "Redacción de proyectos y ejecución de las obras de edificación de 118 viviendas para alquiler asequible en Ceuta", b: "Empresa Municipal de la Vivienda de Ceuta S.A. (EMVICESA)", d: "2026-12-18", u: "https://ted.europa.eu/es/notice/-/detail/845998-2026" },
+        { n: "845997-2026", s: "transporte", t: "Contratación del servicio de transporte no sanitario de trabajadores protegidos en la provincia de Ourense", b: "Gerencia de Fraternidad Muprespa, Mutua Colaboradora con la Seguridad Social nº 275", d: "2027-01-07", u: "https://ted.europa.eu/es/notice/-/detail/845997-2026" },
+        { n: "845944-2026", s: "sanidad", t: "Suministro de equipos y material para procedimientos de aféresis terapéutica, fotoféresis, plasmaféresis y plaquetoféresis", b: "Banc de Sang i Teixits (BST)", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/845944-2026" },
+        { n: "845942-2026", s: "hosteleria", t: "Servicio de instalación y explotación de máquinas expendedoras de alimentos y bebidas en los edificios de la universidad", b: "Universidade da Coruña", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/845942-2026" },
+        { n: "845884-2026", s: "limpieza", t: "Contrato de servicios de mantenimiento multitécnico del Hospital Clínico Veterinario", b: "Fundació Hospital Clínic Veterinari MP", d: "2027-01-22", u: "https://ted.europa.eu/es/notice/-/detail/845884-2026" },
+        { n: "845878-2026", s: "sanidad", t: "Suministro de estaciones de radiodiagnóstico en centros del Servicio Gallego de Salud", b: "Servicio Gallego de Salud", d: "2026-12-18", u: "https://ted.europa.eu/es/notice/-/detail/845878-2026" },
+        { n: "845877-2026", s: "equipamiento", t: "Suministro e instalación de juegos infantiles y obras de adecuación del área de juego en Sevilla la Nueva", b: "Junta de Gobierno del Ayuntamiento de Sevilla la Nueva", d: "2027-01-07", u: "https://ted.europa.eu/es/notice/-/detail/845877-2026" },
+        { n: "845674-2026", s: "limpieza", t: "Servicio de mantenimiento integral de los centros de salud dependientes de la Gerencia de Asistencia Sanitaria de Segovia", b: "Gerencia de Asistencia Sanitaria de Segovia", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/845674-2026" },
+        { n: "845643-2026", s: "limpieza", t: "Servicio de mantenimiento de instalaciones, recursos paisajísticos y ajardinamiento del complejo PRAE 2027", b: "Fundación del Patrimonio Natural de Castilla y León", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/845643-2026" },
+        { n: "845586-2026", s: "hosteleria", t: "Contrato mixto de concesión de servicios de hostelería y limpieza de la Casa do Pobo de Iñás (Oleiros)", b: "Alcaldía del Ayuntamiento de Oleiros", d: null, u: "https://ted.europa.eu/es/notice/-/detail/845586-2026" },
+        { n: "845574-2026", s: "construccion", t: "Obras de reforma de la EDAR de Banyeres de Mariola (Alicante)", b: "Entidad Pública de Saneamiento de Aguas Residuales de la Comunidad Valenciana", d: "2027-01-25", u: "https://ted.europa.eu/es/notice/-/detail/845574-2026" },
+        { n: "845515-2026", s: "energia", t: "Servicio de explotación, mantenimiento y conservación del sistema de saneamiento de la cuenca del río San Claudio", b: "Consorcio para el Abastecimiento de Agua y Saneamiento en el Principado de Asturias", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/845515-2026" },
+        { n: "845510-2026", s: "sanidad", t: "Suministro de sistemas de infusión elastoméricos", b: "Institut Català d'Oncologia (ICO)", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/845510-2026" },
+        { n: "845380-2026", s: "textil", t: "Suministro de las prendas del vestuario laboral, certificado EPI, para la plantilla de LIPASAM", b: "Limpieza Pública y Protección Ambiental Sociedad Anónima Municipal (LIPASAM)", d: "2027-01-15", u: "https://ted.europa.eu/es/notice/-/detail/845380-2026" },
+        { n: "845360-2026", s: "equipamiento", t: "Suministro y mantenimiento de dispositivos de ajuste, verificación y calibración de los sistemas embarcados de los trenes auscultadores", b: "Administrador de Infraestructuras Ferroviarias (ADIF)", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/845360-2026" },
+        { n: "845330-2026", s: "informatica", t: "Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)", b: "Consejería de Turismo, Justicia, Desregulación y Administración Local", d: "2026-12-14", u: "https://ted.europa.eu/es/notice/-/detail/845330-2026" },
+        { n: "845303-2026", s: "limpieza", t: "Contrato de servicios de conservación y mejora de las infraestructuras verdes de la ciudad de Valladolid", b: "Ayuntamiento de Valladolid — Área de Medio Ambiente y Sostenibilidad", d: "2027-01-07", u: "https://ted.europa.eu/es/notice/-/detail/845303-2026" },
+        { n: "845274-2026", s: "textil", t: "Suministro de vestuario de trabajo para el personal de las Escalas de Agentes Medioambientales y de Guardería", b: "Consejería de Medio Ambiente y Energía de la Junta de Castilla y León", d: "2027-01-15", u: "https://ted.europa.eu/es/notice/-/detail/845274-2026" },
+        { n: "845232-2026", s: "sanidad", t: "Suministro de medios para procedimientos de extracción de dispositivos intravasculares en el Servicio de Cirugía Cardíaca", b: "Hospital General Universitario Gregorio Marañón", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/845232-2026" },
+        { n: "845229-2026", s: "profesionales", t: "Acuerdo marco de servicios de creatividad para la edición y el diseño gráfico del Ayuntamiento de Madrid y sus organismos", b: "Área de Gobierno de Vicealcaldía, Portavoz, Seguridad y Emergencias del Ayuntamiento de Madrid", d: "2027-01-07", u: "https://ted.europa.eu/es/notice/-/detail/845229-2026" },
+        { n: "845212-2026", s: "transporte", t: "Adquisición de vehículo de recogida de residuos sólidos urbanos para Santa María de la Alameda y Valdemaqueda", b: "Junta de la Mancomunidad de Servicios Río Cofio", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/845212-2026" },
+        { n: "845207-2026", s: "sanidad", t: "Acuerdo marco para el suministro de reguladores de vacío y caudalímetros para centros asistenciales del SISCAT", b: "Servei Català de la Salut (CatSalut)", d: "2027-01-20", u: "https://ted.europa.eu/es/notice/-/detail/845207-2026" },
+        { n: "845176-2026", s: "profesionales", t: "Contratación de organizador profesional de congresos para el 14.º Congreso Mundial de Educación Ambiental WEEC 2028", b: "Gobierno Vasco — Industria, Transición Energética y Sostenibilidad", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/845176-2026" },
+        { n: "845134-2026", s: "profesionales", t: "Acuerdo marco para la homologación de proveedores de servicios de secuenciación masiva para proyectos de investigación", b: "Institut de Recerca i Tecnologia Agroalimentàries (IRTA)", d: "2027-01-22", u: "https://ted.europa.eu/es/notice/-/detail/845134-2026" },
+        { n: "845116-2026", s: "limpieza", t: "Servicios de mantenimiento correctivo y urgencias de las instalaciones eléctricas de Aguas de Burgos (ETAP de Arlanzón)", b: "Sociedad Municipal Aguas de Burgos, S.A.", d: "2027-01-05", u: "https://ted.europa.eu/es/notice/-/detail/845116-2026" },
+        { n: "845020-2026", s: "profesionales", t: "Servicio de apoyo a colaboradores de la red de ventajas de la tarjeta de discapacidad", b: "Departament de Drets Socials i Inclusió", d: "2026-12-18", u: "https://ted.europa.eu/es/notice/-/detail/845020-2026" },
+        { n: "845013-2026", s: "sanidad", t: "Suministro de material consumible de fisioterapia para centros asistenciales y hospitales de ASEPEYO", b: "ASEPEYO, Mutua Colaboradora con la Seguridad Social nº 151", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/845013-2026" },
+        { n: "844937-2026", s: "sanidad", t: "Servicio de reposición y reparación de instrumental quirúrgico y médico del Hospital Universitari Germans Trias i Pujol", b: "ICS — Gerència de compres", d: "2027-01-22", u: "https://ted.europa.eu/es/notice/-/detail/844937-2026" },
+        { n: "844930-2026", s: "informatica", t: "Actualización y mejora de la infraestructura IT y VMS de los sistemas de seguridad del Puerto de Tarragona", b: "Presidencia de la Autoridad Portuaria de Tarragona", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/844930-2026" },
+        { n: "844894-2026", s: "profesionales", t: "Servicios de arquitecto/a para asistencia técnica urbanística en los ayuntamientos de Ribera Alta y Valdegovía", b: "Cuadrilla de Añana", d: "2027-03-15", u: "https://ted.europa.eu/es/notice/-/detail/844894-2026" },
+        { n: "844889-2026", s: "limpieza", t: "Contrato de servicios de mantenimiento multitécnico integral y traslados del Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau", b: "Fundació Privada Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau", d: "2026-12-11", u: "https://ted.europa.eu/es/notice/-/detail/844889-2026" },
+        { n: "844868-2026", s: "sanidad", t: "Contrato acuerdo marco de servicios ginecológicos u obstétricos (CONTR 2026 0000209461)", b: "Servicio Andaluz de Salud — Servicios Centrales", d: "2027-01-08", u: "https://ted.europa.eu/es/notice/-/detail/844868-2026" },
+        { n: "844823-2026", s: "informatica", t: "Servicio de mantenimiento y evolución de la solución software del SIGRCC con desarrollo de nuevos módulos", b: "Consejería de Bienestar Social, Igualdad, Juventud, Infancia y Familias", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/844823-2026" },
+        { n: "844761-2026", s: "profesionales", t: "Servicios de asesoramiento jurídico especializado en procesos de inversión de capital riesgo", b: "Barcelona Activa SAU SPM", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/844761-2026" },
+        { n: "844748-2026", s: "limpieza", t: "Servicio de mantenimiento de jardinería", b: "Ciudad del Motor de Aragón S.A.", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/844748-2026" },
+        { n: "844747-2026", s: "profesionales", t: "Asistencia técnica para desarrollar las bases del Consorcio de tratamiento de residuos municipales de Cataluña", b: "Agència de Residus de Catalunya", d: "2027-01-11", u: "https://ted.europa.eu/es/notice/-/detail/844747-2026" },
+        { n: "844735-2026", s: "sanidad", t: "Suministro de material sanitario para fecundación in vitro del Hospital Universitario Miguel Servet de Zaragoza", b: "Gerencia Sector Sanitario de Zaragoza 2", d: "2027-01-04", u: "https://ted.europa.eu/es/notice/-/detail/844735-2026" }
+      ];
+      var SECTOR_NAMES = {
+        construccion: "Construcción y obras", sanidad: "Sanidad y material médico",
+        limpieza: "Limpieza, residuos y mantenimiento", informatica: "Informática y tecnología",
+        transporte: "Transporte y vehículos", energia: "Energía, agua y medio ambiente",
+        profesionales: "Servicios profesionales y seguridad", hosteleria: "Hostelería y restauración",
+        textil: "Textil y vestuario laboral", equipamiento: "Equipamiento y mobiliario", todas: "todos los sectores"
+      };
+      var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+      function fmtDate(iso) {
+        var p = iso.split("-");
+        return parseInt(p[2], 10) + " " + MESES[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+      function daysLeft(iso) {
+        var now = new Date(); now.setHours(0, 0, 0, 0);
+        var p = iso.split("-");
+        var dl = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+        return Math.round((dl - now) / 86400000);
+      }
+      function chipFor(iso) {
+        if (!iso) return '<span class="deadline-chip ok">Plazo: ver pliego oficial</span>';
+        var d = daysLeft(iso);
+        var txt;
+        if (d < 0) txt = "Plazo vencido el " + fmtDate(iso);
+        else if (d === 0) txt = "Vence hoy · " + fmtDate(iso);
+        else if (d === 1) txt = "Queda 1 día · " + fmtDate(iso);
+        else txt = "Quedan " + d + " días · " + fmtDate(iso);
+        return '<span class="deadline-chip' + (d > 20 ? " ok" : "") + '">' + txt + "</span>";
+      }
+
+      // Chips de plazo de las tarjetas estáticas: añadir cuenta atrás
+      (function () {
+        var chips = document.querySelectorAll(".deadline-chip[data-deadline]");
+        for (var i = 0; i < chips.length; i++) {
+          var iso = chips[i].getAttribute("data-deadline");
+          var d = daysLeft(iso);
+          if (d >= 0) {
+            chips[i].textContent = (d === 0 ? "Vence hoy" : d === 1 ? "Queda 1 día" : "Quedan " + d + " días") + " · " + fmtDate(iso);
+            if (d > 20) chips[i].classList.add("ok");
+          }
+        }
+      })();
+
+      // ===== Validación de NIF / CIF / NIE español =====
+      function validNIF(raw) {
+        var v = (raw || "").toUpperCase().replace(/[\s-]/g, "");
+        if (!v) return { ok: false, msg: "Escribe el NIF de tu empresa para ver tus licitaciones." };
+        var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+        var m;
+        // NIF persona física: 8 dígitos + letra
+        if ((m = v.match(/^(\d{8})([A-Z])$/))) {
+          return letras[parseInt(m[1], 10) % 23] === m[2]
+            ? { ok: true, v: v }
+            : { ok: false, msg: "Ese NIF no supera la comprobación de la letra de control. Revísalo y vuelve a intentarlo." };
+        }
+        // NIE: X/Y/Z + 7 dígitos + letra
+        if ((m = v.match(/^([XYZ])(\d{7})([A-Z])$/))) {
+          var num = ({ X: "0", Y: "1", Z: "2" })[m[1]] + m[2];
+          return letras[parseInt(num, 10) % 23] === m[3]
+            ? { ok: true, v: v }
+            : { ok: false, msg: "Ese NIE no supera la comprobación de la letra de control. Revísalo y vuelve a intentarlo." };
+        }
+        // CIF empresa: letra + 7 dígitos + control (dígito o letra)
+        if ((m = v.match(/^([ABCDEFGHJKLMNPQRSUVW])(\d{7})([0-9A-J])$/))) {
+          var pares = 0, impares = 0, digs = m[2];
+          for (var i = 0; i < 7; i++) {
+            var d = parseInt(digs[i], 10);
+            if (i % 2 === 0) { var dob = d * 2; impares += dob > 9 ? dob - 9 : dob; }
+            else pares += d;
+          }
+          var ctrl = (10 - ((pares + impares) % 10)) % 10;
+          var ctrlLetra = "JABCDEFGHI"[ctrl];
+          var okCtrl = m[3] === String(ctrl) || m[3] === ctrlLetra;
+          return okCtrl
+            ? { ok: true, v: v }
+            : { ok: false, msg: "Ese NIF de empresa no supera la comprobación del dígito de control. Revísalo y vuelve a intentarlo." };
+        }
+        return { ok: false, msg: "Formato de NIF no reconocido. Ejemplos válidos: B87654323 (empresa) o 12345678Z (autónomo)." };
+      }
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      document.getElementById("nif-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var err = document.getElementById("form-error");
+        var box = document.getElementById("results");
+        var check = validNIF(document.getElementById("nif").value);
+        if (!check.ok) {
+          err.textContent = check.msg;
+          err.classList.add("show");
+          box.classList.remove("show");
+          box.innerHTML = "";
+          return;
+        }
+        err.classList.remove("show");
+        var sector = document.getElementById("sector").value;
+        var list = TENDERS.filter(function (t) { return sector === "todas" || t.s === sector; });
+        list.sort(function (a, b) {
+          if (!a.d && !b.d) return 0;
+          if (!a.d) return 1;
+          if (!b.d) return -1;
+          return a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+        });
+        var shown = list.slice(0, 5);
+        var html = '<p class="results-head">Para el NIF <b class="mono">' + esc(check.v) + "</b> · sector <b>" +
+          esc(SECTOR_NAMES[sector]) + "</b>: <b>" + list.length + "</b> licitaciones abiertas en la muestra de TED del 4 dic 2026. Estas son las de plazo más cercano:</p>";
+        for (var i = 0; i < shown.length; i++) {
+          var t = shown[i];
+          html += '<div class="result-item"><h3>' + esc(t.t) + '</h3><p class="meta">' + esc(t.b) +
+            ' · TED ' + t.n + '</p><div class="row">' + chipFor(t.d) +
+            '<a class="official" href="' + t.u + '" target="_blank" rel="noopener">Ver aviso y pliego oficial →</a></div></div>';
+        }
+        html += '<p class="more">Esto es una muestra de un solo día de publicación. El radar completo vigila TED y PLACSP a diario: 1.269 avisos activos en la última consulta verificada (6 dic 2026).</p>';
+        box.innerHTML = html;
+        box.classList.add("show");
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("member-btn").addEventListener("click", function () {
+        document.getElementById("member-note").textContent =
+          "El área de miembros se abre con el correo y la contraseña que recibes al contratar tu plan. Si acabas de contratar y no te ha llegado, revisa la carpeta de spam.";
+      });
+    </script>
+  </body>
+</html>
