@@ -1,0 +1,2273 @@
+{
+  "generatedAt": "2026-12-07T02:50:17.272Z",
+  "feedUpdated": "2026-11-30",
+  "pagesFetched": 2,
+  "tenders": [
+    {
+      "id": "PLACSP-20887418",
+      "source": "PLACSP",
+      "title": "Obras del Proyecto de rehabilitación parcial de la capilla del Convento de las Capuchinas.",
+      "buyer": "Alcaldia del Ayuntamiento de San Fernando",
+      "city": "San Fernando",
+      "region": "Andalucía",
+      "valueEur": 393727.91,
+      "deadline": "2026-12-01",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45212350"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=O89lSqTldAN70UvEyYJSGw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20906300",
+      "source": "PLACSP",
+      "title": "Servicios para el rediseño de la estructura organizativa y la elaboración de la relación de los puestos de trabajo y su valoración.&#xD;",
+      "buyer": "Alcaldia del Ayuntamiento de San Fernando",
+      "city": "San Fernando",
+      "region": "Andalucía",
+      "valueEur": 85432.65,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79414000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=zveYIkRNADp70UvEyYJSGw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026789",
+      "source": "PLACSP",
+      "title": "La presente licitación tiene por objeto la contratación con una Empresa externa en los diferentes lotes en los que se divide el contrato para ejecutar varios mantenimientos en las instalaciones del CRMF Imserso San Fernando, de acuerdo con el Pliego de Prescripciones Técnicas.",
+      "buyer": "Dirección Gerente del Centro de Recuperación de Personas con Discapacidad Física (IMSERSO) Cádiz",
+      "city": "San Fernando",
+      "region": "Sin datos",
+      "valueEur": 139302.52,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=GDVhNnSNI%2FGGCFcHcNGIlQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026792",
+      "source": "PLACSP",
+      "title": "UT3 Servicio de control de calidad del montaje de tubería de acero helicosoldada y piezas, en la modernización del Regadío Tradicional de Ribaforada II - Aguas Rodadas (Navarra) a adjudicar por procedimiento abierto simplificado.",
+      "buyer": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "city": "Madrid",
+      "region": "Navarra",
+      "valueEur": 91850,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71731000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=SwILhU3QbCPE6P%2FuLemXRw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026793",
+      "source": "PLACSP",
+      "title": "Con el presente concurso se quiere licitar el contrato de servicio de gestión de un centro de creación de Teatro dividido en tres LOTES. La finalidad de estos centros de creación y residencia es que deben ser espacios donde los artistas lleven a cabo sus proyectos, en diferentes momentos del trabajo, y que, de forma conjunta con la FTPP, permitan la organización de actividades.",
+      "buyer": "Presidencia de la Fundació Teatre Principal de Palma",
+      "city": "Palma de Mallorca",
+      "region": "Illes Balears",
+      "valueEur": 97389.67,
+      "deadline": "2026-12-13",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "92000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=pWXxz3%2FRs9%2B2gkLQ8TeYKA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026795",
+      "source": "PLACSP",
+      "title": "Renovacion de pavimentos interiores y exteriores en el Colegio Universitario de Zamora",
+      "buyer": "Diputación Provincial de Zamora",
+      "city": "Zamora",
+      "region": "Castilla y León",
+      "valueEur": 322961.64,
+      "deadline": "2026-12-20",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=5RgERMa%2BLLWzz8fXU2i3eQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20983233",
+      "source": "PLACSP",
+      "title": "Asistencia técnica para la realización de un diagnóstico por país de los marcos jurídicos, políticos e institucionales sobre violencia de género facilitada por la tecnología (VBG-FT) en Colombia, Chile y Filipinas",
+      "buyer": "Dirección de la Fundación para la Internacionalización de las Administraciones Públicas",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 95625,
+      "deadline": "2026-12-08",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79411000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=tBiU7BFx%2FkZ4zIRvjBVCSw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026796",
+      "source": "PLACSP",
+      "title": "gestión bar municipal y bar municipal piscinas",
+      "buyer": "Alcaldía del Ayuntamiento de Hervías",
+      "city": "Hervías",
+      "region": "La Rioja",
+      "valueEur": 18720,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "55410000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=qgj7jEvJdN8kJPJS%2BPS9vg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026797",
+      "source": "PLACSP",
+      "title": "Reforma da contorna do Museo Provincial do Mar",
+      "buyer": "Alcaldía del Ayuntamiento de Cervo",
+      "city": "Cervo",
+      "region": "Galicia",
+      "valueEur": 304298.45,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233252"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=RyStABnhfuvCfVQHDepjGQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026799",
+      "source": "PLACSP",
+      "title": "Actuaciones necesarias para mejora de la accesibilidad en el entorno de la calle Salamanca y la calle Salesianos, incluido en la senda financiera del PAI ALGECIRAS CONECTA cofinanciado por el Fondo Europeo de Desarrollo Regional (FEDER) en el periodo de programación 2021-2027.",
+      "buyer": "Alcaldía del Ayuntamiento de Algeciras",
+      "city": "Algeciras",
+      "region": "Andalucía",
+      "valueEur": 444766.69,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233140"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=IL1DZ3ouKfG2gkLQ8TeYKA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026800",
+      "source": "PLACSP",
+      "title": "Mellora da rede viaria en lugar do Seixo, en Castelo.",
+      "buyer": "Alcaldía del Ayuntamiento de Cervo",
+      "city": "Cervo",
+      "region": "Galicia",
+      "valueEur": 186860.82,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233222"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=V870HyriTXC2gkLQ8TeYKA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026801",
+      "source": "PLACSP",
+      "title": "Suministro de equipos de climatización portátiles para centros educativos del Municipio de Alcobendas",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Alcobendas",
+      "city": "Alcobendas",
+      "region": "Comunidad de Madrid",
+      "valueEur": 165289.26,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39717000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=JyT7num5EANrSd8H4b2soA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026804",
+      "source": "PLACSP",
+      "title": "Suministro de 17 licencias de software de análisis de datos científicos y representación gráfica financiados por MCIN/AEI/10.13039/501100011033/ FEDER, UE para el Instituto de Biología Molecular de Barcelona (IBMB)",
+      "buyer": "Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 4550,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "48000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ab7gWDhWw4xSYrkJkLlFdw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026805",
+      "source": "PLACSP",
+      "title": "Subministro de material necesario para a construcción de 30 sepulturas para o futuro cemiterio que se pretende construír en Lg. Añobre na Pq. San Pedro de Añobre.",
+      "buyer": "Junta de Gobierno del Concello de Vila de Cruces",
+      "city": "Vila de Cruces",
+      "region": "Galicia",
+      "valueEur": 43086.71,
+      "deadline": "2026-12-07",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "44114210"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=L2WLhm54Bt8l5NjlNci%2BtA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026808",
+      "source": "PLACSP",
+      "title": "Obra de peatonalización parte norte de la Plaza Mayor en La Vid,",
+      "buyer": "Pleno del Ayuntamiento de La Vid y Barrios",
+      "city": "La Vid y Barrios",
+      "region": "Castilla y León",
+      "valueEur": 62523.98,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=zfY7SgYIxj8S7pcxhTeWOg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026810",
+      "source": "PLACSP",
+      "title": "Servicio de gestión de Aula de Intervención Socioeducativa para 2027 (de enero a mayo y de octubre a diciembre)",
+      "buyer": "Concejalía de Hacienda del Ayuntamiento de Benalmádena",
+      "city": "Benalmádena",
+      "region": "Andalucía",
+      "valueEur": 47450,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "85310000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=U4EceOfcZObs%2BnLj3vAg5A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026811",
+      "source": "PLACSP",
+      "title": "Servicio de mantenimiento preventivo y correctivo de los vehículos oficiales del CRMF-SAN FERNANDO",
+      "buyer": "Dirección Gerente del Centro de Recuperación de Personas con Discapacidad Física (IMSERSO) Cádiz",
+      "city": "San Fernando",
+      "region": "Sin datos",
+      "valueEur": 6500,
+      "deadline": "2026-12-10",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50112000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=VVGZoaFVmYKGCFcHcNGIlQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026814",
+      "source": "PLACSP",
+      "title": "Servicios de seguro de Responsabilidad Civil derivada de la explotación de sus instalaciones y del desarrollo de las actividades propias de la Fundación Parque Científico de Madrid, en adelante FPCM, con especial atención a la aplicación de reducción de franquicias, incrementos de límites asegurados y ampliación de coberturas",
+      "buyer": "Comisión Ejecutiva de la Fundación Parque Científico de Madrid",
+      "city": "Madrid",
+      "region": "Comunidad de Madrid",
+      "valueEur": 21400,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "66516000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=jk5qzEd93cWTylGzYmBF9Q%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026816",
+      "source": "PLACSP",
+      "title": "Servicio de Agencia de Viajes para la Fundación de la Clínica Universitaria de la Universidad Rey Juan Carlos.",
+      "buyer": "Presidencia del Patronato de la Fundación Clínica Universitaria de la Universidad Rey Juan Carlos",
+      "city": "Alcorcón",
+      "region": "Comunidad de Madrid",
+      "valueEur": 21650.16,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "63500000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=NOC9sZfWVxLIGlsa0Wad%2Bw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026817",
+      "source": "PLACSP",
+      "title": "El presente pliego tiene por objeto la contratación del servicio de montaje y desmontaje de la exposición Una cuestión de valor que que se inaugurará el jueves 25 de febrero a las 18:00 h. y se clausurará el martes 9 de mayo de 2027 a las 20:00 h.",
+      "buyer": "Dirección de la Fundación ICO",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 50000,
+      "deadline": "2026-12-14",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "92521000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=28n8rM8F%2F9l6nTs9LZ9RhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026820",
+      "source": "PLACSP",
+      "title": "Contratación del servicio de auditoría y consultoría SEO y GEO para el sitio web y app móvil de Paradores de Turismo de España, S.M.E., S.A.",
+      "buyer": "Paradores de Turismo de España, S.M.E., S.A.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 109200,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79413000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ChOR6CknvKyS81gZFETWmA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21008655",
+      "source": "PLACSP",
+      "title": "Suministro e instalación de carpinterías metálicas para el Hospital Universitario de Melilla. Plan de Recuperación, Transformación y Resiliencia financiado por la Unión Europea-NEXGENERATION EU",
+      "buyer": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "city": "Madrid",
+      "region": "Melilla",
+      "valueEur": 139651.43,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45421160"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Mn34gV88BRaGCFcHcNGIlQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026823",
+      "source": "PLACSP",
+      "title": "[UT1] Búsqueda y reparación de fugas y restitución de la estanqueidad en tuberías de pead, prfv y pvc-o de la red de riego a consecuencia de las pruebas de presión, en el marco del proyecto de mejora de regadío en A Limia (Ourense), con cargo al Plan de Recuperación, Transformación y Resiliencia (PRTR), financiado por la Unión Europea - nextgenerationEU.",
+      "buyer": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 386275.25,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45232150"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ZxSyICHUUHu5HQrHoP3G5A%3D%3D"
+    },
+    {
+      "id": "PLACSP-20957850",
+      "source": "PLACSP",
+      "title": "Servicio de transporte alternativo de viajeros por carretera entre las estaciones de zaragoza y guadalajara por corte de via debido a obras en la infraestructura",
+      "buyer": "Dirección General de Renfe Viajeros Sociedad Mercantil Estatal, S.A.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 1242551.87,
+      "deadline": "2026-12-02",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "60170000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=jqAQxIj9GCgwYTJJ03sHog%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026824",
+      "source": "PLACSP",
+      "title": "El objeto del presente contrato es la prestación de un servicio externo de auditoria de los encargos a medio propio que recibe la Empresa Insular de Servicios El Meridiano, S.A.U.",
+      "buyer": "Presidencia de la Empresa Insular de Servicios El Meridiano S.A.U.",
+      "city": "Valverde",
+      "region": "Canarias",
+      "valueEur": 4900,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79200000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Ccm328aZ24Z6nTs9LZ9RhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026825",
+      "source": "PLACSP",
+      "title": "El contrato tiene por objeto la ejecución de las obras definidas en el proyecto Consolidación Talud Calle Castillo promovido por el Ayuntamiento de Monda, en el entorno de la calle Castillo de Monda, Málaga",
+      "buyer": "Alcaldía del Ayuntamiento de Monda",
+      "city": "Monda",
+      "region": "Andalucía",
+      "valueEur": 52469.95,
+      "deadline": "2026-12-20",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45262620"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=vxRAmXV81tD9pbnDwlaUlg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026826",
+      "source": "PLACSP",
+      "title": "Contrato marco para el mantenimiento de la red de saneamiento en la ZAL Port",
+      "buyer": "Consejo de Administración del Centro Intermodal de Logística S.A., S.M.E.",
+      "city": "Barcelona",
+      "region": "Sin datos",
+      "valueEur": 800000,
+      "deadline": "2026-12-14",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90400000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=rMGO0JjsvBKcCF8sV%2BqtYA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026827",
+      "source": "PLACSP",
+      "title": "Suministro, instalación y puesta en marcha de decantador centrifugo para la deshidratación de fangos",
+      "buyer": "Junta de Gobierno de la Mancomunidad de Aguas del Sorbe",
+      "city": "Guadalajara",
+      "region": "Sin datos",
+      "valueEur": 80000,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "42930000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=RHmWVCD0Gkvs%2BnLj3vAg5A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21018050",
+      "source": "PLACSP",
+      "title": "Obras de Mejora, Renovación y Adecuación Integral del Parque Dolores Ibárruri en San Fernando de Henares (Madrid)",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de San Fernando de Henares",
+      "city": "San Fernando de Henares",
+      "region": "Comunidad de Madrid",
+      "valueEur": 3295266.74,
+      "deadline": "2026-12-23",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45112711"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=QkFQhSf1sS2FlFRHfEzEaw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026828",
+      "source": "PLACSP",
+      "title": "Suministro de un vehículo turismo tipo SUV de gran tamaño, nuevo y sin uso previo, con destino al Parque Móvil Regional de la Comunidad Autónoma de la Región de Murcia, para la prestación de los servicios automovilísticos que tiene atribuidos.",
+      "buyer": "Consejería de Economía, Hacienda, Portavocía, Fondos Europeos y Transformación Digital de la Región de Murcia",
+      "city": "Murcia",
+      "region": "Región de Murcia",
+      "valueEur": 49504.13,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34110000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ArMwCmwqFkp6nTs9LZ9RhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026836",
+      "source": "PLACSP",
+      "title": "Servicio de datos y acceso a internet",
+      "buyer": "Aena. Presidencia. Consejero Delegado",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 6949996.5,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "64200000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=J4ZNW23AAypLAIVZdUs8KA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026838",
+      "source": "PLACSP",
+      "title": "Contratación del servicio de prevención de riesgos laborales ajenos para Enisa",
+      "buyer": "Consejo de Administración de Empresa Nacional de Innovación S.M.E., S.A. (ENISA)",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 43500.14,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71317000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=l1%2F1wgd%2BGAs%2Bk2oCbDosIw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026840",
+      "source": "PLACSP",
+      "title": "Suministro, instalación y puesta en servicio de tres estaciones anemométricas en el puerto de gijón",
+      "buyer": "Presidencia de la Autoridad Portuaria de Gijón",
+      "city": "Gijón",
+      "region": "Sin datos",
+      "valueEur": 39700,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "38120000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=YtNYZofpvXpVYjgxA4nMUw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026846",
+      "source": "PLACSP",
+      "title": "Servicio para la realización de los eventos del Programa de Navidad 2026/2027 pertenecientes a enero de 2027.",
+      "buyer": "Alcaldia del Ayuntamiento de Mogán",
+      "city": "Mogán",
+      "region": "Canarias",
+      "valueEur": 98467.48,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79952100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=PnM4Fj91FdWAAM7L03kM8A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026847",
+      "source": "PLACSP",
+      "title": "Ejecución de las obras definidas en el «Proyecto de ejecución de un paso elevado en el Camino de Santiago a su paso por la carretera N-643 en la parroquia de Santiago del Monte».",
+      "buyer": "Alcaldia del Ayuntamiento de Castrillón",
+      "city": "Castrillón",
+      "region": "Asturias",
+      "valueEur": 269416.07,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45221113"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=jnHj7oJaM41rSd8H4b2soA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026848",
+      "source": "PLACSP",
+      "title": "Suministro de licencias para la ampliación de la plataforma corporativa de Contact Center de la Conselleria de Sanidad.",
+      "buyer": "Dirección General de Gestión Económica, Contratación e Infraestructuras de la Conselleria de Sanidad",
+      "city": "Valencia",
+      "region": "Comunitat Valenciana",
+      "valueEur": 1857844.8,
+      "deadline": "2026-12-29",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "30200000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=6ozYDkdWN1hQFSeKCRun4Q%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026849",
+      "source": "PLACSP",
+      "title": "Contratación del servicio integral de agencia de propiedad industrial para la protección internacional de las marcas de Turismo y Planificación Costa del Sol, S.L.U. (marcas \"Costa del Sol\" y \"Costa del Golf\")",
+      "buyer": "Gerencia de Turismo y Planificación Costa del Sol S.L.U.",
+      "city": "Málaga",
+      "region": "Andalucía",
+      "valueEur": 41500,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79112000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=TSY3HhIuCimAAM7L03kM8A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026850",
+      "source": "PLACSP",
+      "title": "Suministro en régimen de arrendamiento con mantenimiento integral, en modalidad de renting, de una plataforma elevadora para el Centro Ambiental del Málaga (CAM).",
+      "buyer": "Dirección Gerencia de Limpieza de Málaga Sociedad Anónima Municipal",
+      "city": "Málaga",
+      "region": "Andalucía",
+      "valueEur": 72000,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "42410000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=d6ZpRL%2FEWpmP66GS%2BONYvQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026851",
+      "source": "PLACSP",
+      "title": "Servicio de asistencia técnica para la realización y dirección facultativa del proyecto de reforma del centro asistencial y administrativo de Mutua Universal en Arrecife.",
+      "buyer": "Mutua Universal Mugenat, Mutua Colaboradora con la Seguridad Social nº 10",
+      "city": "Barcelona",
+      "region": "Sin datos",
+      "valueEur": 12117.88,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71240000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=YAdR3T7PF%2ByOUi78BmzhOQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026852",
+      "source": "PLACSP",
+      "title": "ORM:2018AYM2033S - Limpieza de sentinas en los Buques de Acción Marítima del Mando Naval de Canarias",
+      "buyer": "Intendente de las Palmas",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 25000,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50640000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=3Cdmm33xUss36J9Lctlsuw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20935228",
+      "source": "PLACSP",
+      "title": "Suministro de calzado técnico para el personal de transporte sanitario no urgente de GSAIB",
+      "buyer": "Presidencia de la Entidad Pública Empresarial Gestión Sanitaria y Asistencial de las Illes Balears (GSAIB)",
+      "city": "Palma",
+      "region": "Illes Balears",
+      "valueEur": 45000,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "18800000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=sJTYydeLVFGP%2Bo96UAV7cQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026855",
+      "source": "PLACSP",
+      "title": "Servicio de dinamización en domicilios y actividades socioculturales de prevención e inserción social. Tiene por finalidad la prestación especializada de servicios sociales y comunitarios. Se divide en lote n. 1. Servicio de dinamización incorporado al Programa Integral de Atención a las Personas Mayores; y n. 2. Servicio de actividades socioculturales de prevención e inserción social",
+      "buyer": "Pleno del Ayuntamiento de Agulo",
+      "city": "Agulo-La Gomera",
+      "region": "Canarias",
+      "valueEur": 101292.93,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "85320000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=%2B2gDQRUIKaHyoM4us5k4vw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20905902",
+      "source": "PLACSP",
+      "title": "Suministro, renovación, instalación y puesta en servicio de la defensa perimetral del Ayuntamiento de Algemesí",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Algemesí",
+      "city": "Algemesí",
+      "region": "Comunitat Valenciana",
+      "valueEur": 34985.71,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "32420000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=GAv1FGt4%2BC%2F10HRJw8TEnQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026860",
+      "source": "PLACSP",
+      "title": "La renovación del mobiliario existente en el centro, debido al desgaste derivado de su uso continuado, con el fin de mejorar las condiciones de confort, funcionalidad y seguridad de las personas usuarias.",
+      "buyer": "Gerencia Territorial de Servicios Sociales de Segovia",
+      "city": "Segovia",
+      "region": "Castilla y León",
+      "valueEur": 26570,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=feR5hLYRrU56nTs9LZ9RhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026861",
+      "source": "PLACSP",
+      "title": "Servicio de limpieza de las instalaciones de CEE Ponce de León de Plasencia",
+      "buyer": "Consejería de Educación, Ciencia y Formación Profesional",
+      "city": "Mérida",
+      "region": "Extremadura",
+      "valueEur": 27752.73,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90911200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=AfnFRA6nrvgl5NjlNci%2BtA%3D%3D"
+    },
+    {
+      "id": "PLACSP-20935173",
+      "source": "PLACSP",
+      "title": "Servicios de mensajería nacional.",
+      "buyer": "Ineco-Comité de Dirección",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 223317.05,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "64113000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=%2BuOgLBNun87pxJFXpLZ%2B2A%3D%3D"
+    },
+    {
+      "id": "PLACSP-20982931",
+      "source": "PLACSP",
+      "title": "Contrato de servicios profesionales para la redacción del proyecto de ejecución, estudio de seguridad y salud, dirección facultativa, coordinación de seguridad y salud, para la obra de Reurbanización del Paseo del Cidacos de Autol (La Rioja)",
+      "buyer": "Alcaldía del Ayuntamiento de Autol",
+      "city": "Autol",
+      "region": "La Rioja",
+      "valueEur": 80500,
+      "deadline": "2026-12-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71242000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=jDIZCTD0%2FRcQyBAnWzHfCg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026862",
+      "source": "PLACSP",
+      "title": "Concesión del servicio de bar del Centro Sociocultural de Marne",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de Villaturiel",
+      "city": "Villaturiel",
+      "region": "Castilla y León",
+      "valueEur": 1200,
+      "deadline": "2026-12-28",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "55410000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=6USUycSI5Jpt5r0ngvMetA%3D%3D"
+    },
+    {
+      "id": "PLACSP-20897028",
+      "source": "PLACSP",
+      "title": "contratación por lotes de la rehabilitación de la cubierta del edificio de pretratamiento de la EDAR cerro del águila",
+      "buyer": "Consejería delegada de ACOSOL, S.A.U.",
+      "city": "Marbella",
+      "region": "Andalucía",
+      "valueEur": 477621.16,
+      "deadline": "2027-01-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=A7diS9HE4dlrSd8H4b2soA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026867",
+      "source": "PLACSP",
+      "title": "Ejecución de las obras de instalación de un sistema de comunicaciones subterráneas y control ambiental en las galerías visitables de la mina.",
+      "buyer": "Dirección General de la Fundación Santa Bárbara",
+      "city": "La Ribera de Folgoso",
+      "region": "Castilla y León",
+      "valueEur": 109367.77,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45314000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=mNNlNbVupWQwYTJJ03sHog%3D%3D"
+    },
+    {
+      "id": "PLACSP-20957106",
+      "source": "PLACSP",
+      "title": "Ejecución de las obras definidas en el correspondiente proyecto Rehabilitación de la piscina olímpica del complejo municipal de piscinas de Pedrola, Zaragoza.",
+      "buyer": "Alcaldía del Ayuntamiento de Pedrola",
+      "city": "Pedrola",
+      "region": "Aragón",
+      "valueEur": 660225.62,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45212212"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=%2BL5Npyn7TAuIzo3LHNPGcQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026868",
+      "source": "PLACSP",
+      "title": "Contratación del servicio de transporte no sanitario de trabajadores protegidos de FRATERNIDAD-MUPRESPA en la provincia de Cuenca",
+      "buyer": "Gerencia de Fraternidad Muprespa - Mútua Colaboradora con la Seguridad Social nº 275",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 85200,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "60120000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=a7kyMV%2B5EVg%2FbjW6njtWLw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026869",
+      "source": "PLACSP",
+      "title": "Obras de mejora de la seguridad vial P.K. 1+000 - 5+000 en la CV-723 Denia a Avesana (Alicante)",
+      "buyer": "Presidencia de la Diputación Provincial de Alicante",
+      "city": "Alicante",
+      "region": "Comunitat Valenciana",
+      "valueEur": 591533.14,
+      "deadline": "2026-12-22",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233140"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=j3hDCOv78P9Whbmkna2nXQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026870",
+      "source": "PLACSP",
+      "title": "Servicio de ampliación y mantenimiento del módulo de asimilación de datos JEDI (VIND) para las aplicaciones del BSC-CNS.",
+      "buyer": "Dirección de Barcelona Supercomputing Center - Centro Nacional de Supercomputación (BSC-CNS)",
+      "city": "Barcelona",
+      "region": "Sin datos",
+      "valueEur": 90909.09,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "72262000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Nn3pAlyOgfdJ8Trn0ZPzLw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026871",
+      "source": "PLACSP",
+      "title": "El presente contrato tiene por objeto la contratación del suministro de los siguientes elementos: Suministro e instalación de 3 unidades de punto limpio de proximidad compuesto de 3 módulos. Suministro e instalación de 4 unidades de punto limpio de proximidad compuesto de 1 módulo.",
+      "buyer": "Alcaldía del Ayuntamiento de Navacerrada",
+      "city": "Navacerrada",
+      "region": "Comunidad de Madrid",
+      "valueEur": 31000,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "44613700"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=iDOjnggNao0eC9GJQOEBkQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026872",
+      "source": "PLACSP",
+      "title": "Alquitranado del camino de acceso norte al núcleo de Corumbela",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de Sayalonga",
+      "city": "Sayalonga",
+      "region": "Andalucía",
+      "valueEur": 125619.82,
+      "deadline": "2026-12-22",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233222"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=pCw3qFaJ4fJVkTabT%2FRM8A%3D%3D"
+    },
+    {
+      "id": "PLACSP-20934308",
+      "source": "PLACSP",
+      "title": "Contratación de suministro de elementos decorativos de iluminación exterior en la vía pública&#xD;",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Torrevieja",
+      "city": "Torrevieja",
+      "region": "Comunitat Valenciana",
+      "valueEur": 55291,
+      "deadline": "2026-12-01",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34928500"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=PoWEOnzeH0ZrSd8H4b2soA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21025361",
+      "source": "PLACSP",
+      "title": "Suministro, puesta en marcha y mantenimiento, durante el periodo de garantia, de tres enfriadoras con destino al Hospital Generalde Fuerteventura",
+      "buyer": "Dirección del Servicio Canario de Salud",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 700934.58,
+      "deadline": "2027-01-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "31141000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=BskQLKKaqCLua%2Fi14w%2FPLA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026873",
+      "source": "PLACSP",
+      "title": "La creación, suministro e instalación de tres esculturas conmemorativas destinadas al Parque del Toril de Galapagar, cada una constitutiva de una obra de arte única,.",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Galapagar",
+      "city": "Galapagar",
+      "region": "Comunidad de Madrid",
+      "valueEur": 190541.32,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "92312000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=kQN70k4SA7zkY6rls5tG9A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026874",
+      "source": "PLACSP",
+      "title": "Servicio de limpieza de las dependencias adscritas a la Secretaria General Tecnica de la Consejeria de Hacienda y Relaciones conla Union Europea en la provincia de Santa Cruz de Tenerife",
+      "buyer": "Secretaría General Técnica de Hacienda y Relaciones con la Unión Europea de la Comunidad Autónoma de Canarias",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 62150.4,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90911200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=HBU5p1d8M%2BiExvMJXBMHHQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026875",
+      "source": "PLACSP",
+      "title": "Suministro con instalacion, puesta en funcionamiento y mantenimiento en periodo de garantia, de dos 2 incubadoras neonatalesavanzadas hibridas y una 1 incubadora neonatal con sistema de pesaje integrado, para el Servicio de Pediatria del HospitalUniversitario de La Palma, Centro dependiente de la Gerencia de los Servicios Sanitarios del Area de Salud de La Palma.",
+      "buyer": "Gerencia de los servicios Sanitarios del Area de Salud de La Palma",
+      "city": "Breña Alta",
+      "region": "Canarias",
+      "valueEur": 97000,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "33152000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=QdaRrx%2BkA7Ls%2BnLj3vAg5A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026876",
+      "source": "PLACSP",
+      "title": "Servicios de alquiler de maquinaria de obra pública con conductor para los programas mixtos de empleo y formación",
+      "buyer": "Teniente de Alcalde de Contratación Pública del Ayuntamiento de Elche",
+      "city": "Elche",
+      "region": "Comunitat Valenciana",
+      "valueEur": 16528.93,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "60181000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=klU2Q8ZjokWFQ%2FlhRK79lA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026877",
+      "source": "PLACSP",
+      "title": "Suministro de material para jardinería",
+      "buyer": "Presidencia del Centro Especial de Empleo Municipal Jardines y Naturaleza",
+      "city": "Jaén",
+      "region": "Andalucía",
+      "valueEur": 153000,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "03452000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=rcogEf35yuV70UvEyYJSGw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20957958",
+      "source": "PLACSP",
+      "title": "Ejecución de las obras necesarias para la renovación de la carpintería exterior de 31 viviendas situadas en la avenida del Parque, bloques 1, 2 y 3 en Manzanares (Ciudad Real), propiedad de la Junta de Comunidades de Castilla-la Mancha",
+      "buyer": "Secretaría General de la Consejería de Fomento de la Junta de Comunidades de Castilla-La Mancha",
+      "city": "Toledo",
+      "region": "Castilla-La Mancha",
+      "valueEur": 386057.39,
+      "deadline": "2026-12-10",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45421132"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ljYdpkuj773ua%2Fi14w%2FPLA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026878",
+      "source": "PLACSP",
+      "title": "Adquisición de repuestos para el mantenimiento de equipos en estaciones de anclaje y red terrena de la I3D",
+      "buyer": "Subdirección General de Contratación de Tecnologías de la Información y de las Comunicaciones (TIC)",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 115702.48,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "32500000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=7N5JqQPaClEkJPJS%2BPS9vg%3D%3D"
+    },
+    {
+      "id": "PLACSP-20982914",
+      "source": "PLACSP",
+      "title": "Servicios de geolocalización y gestión de la flota de vehículos del Parque Móvil de la Diputación Provincial de A Coruña",
+      "buyer": "Presidencia de la Diputación Provincial de A Coruña",
+      "city": "A Coruña",
+      "region": "Galicia",
+      "valueEur": 51013.07,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50111100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=8y%2B%2FRNhCBBzi0Kd8%2Brcp6w%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026879",
+      "source": "PLACSP",
+      "title": "Ejecución de un sendero peatonal de comunicación que permitirá facilitar el acceso a los núcleos de población de Melegís y Restábal",
+      "buyer": "Pleno del Ayuntamiento de El Valle",
+      "city": "El Valle",
+      "region": "Andalucía",
+      "valueEur": 179325.07,
+      "deadline": "2026-12-31",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233161"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=L2ulScd%2BtyucTfjQf3USOg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026880",
+      "source": "PLACSP",
+      "title": "Rehabilitación de cuatro viviendas municipales en Farasdués",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Ejea de Los Caballeros",
+      "city": "Ejea De Los Caballeros",
+      "region": "Aragón",
+      "valueEur": 239669.42,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45211000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=P%2BJfNK%2FKP09%2FR5QFTlaM4A%3D%3D"
+    },
+    {
+      "id": "PLACSP-20593747",
+      "source": "PLACSP",
+      "title": "Concurso de proyectos: Rehabilitación integral del edificio municipal Avda. Reino de Aragón n.º 2",
+      "buyer": "Alcaldía del Ayuntamiento de La Yesa",
+      "city": "La Yesa (Valencia)",
+      "region": "Aragón",
+      "valueEur": 70000,
+      "deadline": "2027-01-20",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71221000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=hUSIAC3lmnOsNfRW6APEDw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21008063",
+      "source": "PLACSP",
+      "title": "Suministro e instalación de mobiliario de laboratorio para los laboratorios de virus, genómica, de secuenciación y de bacterias del Área de Microbiología de la Universidad de Valladolid",
+      "buyer": "Rectorado de la Universidad de Valladolid",
+      "city": "Valladolid",
+      "region": "Castilla y León",
+      "valueEur": 84452.38,
+      "deadline": "2026-12-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39180000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=N%2Bs7%2BdLX2qeopEMYCmrbmw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026882",
+      "source": "PLACSP",
+      "title": "Suministro de mobiliario destinado a la Escuela Municipal de Música y Danza (EMMD).",
+      "buyer": "Junta de Gobierno del Ayuntamiento de San Sebastián de los Reyes",
+      "city": "San Sebastián de los Reyes",
+      "region": "Comunidad de Madrid",
+      "valueEur": 13348.3,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39160000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=G%2BPMdP26QrNrSd8H4b2soA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026883",
+      "source": "PLACSP",
+      "title": "Suministro y transporte de traviesas de madera para la implantación del ancho estándar en el trayecto entre Astigarraga-Irún y la autopista ferroviaria Algeciras – Zaragoza. Túneles de Venta de Cárdenas 1, 2, 3 y 4; Las Correderas 1, 2 y 3; Santa Elena; Calancha; Vilches; Espeluy; Andújar; y Montoro",
+      "buyer": "ADIF Alta Velocidad - Presidencia",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 524286.73,
+      "deadline": "2027-01-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34947100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Xa1Mbm%2Fuqhp4zIRvjBVCSw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20906571",
+      "source": "PLACSP",
+      "title": "El contrato que en base al presente Pliego se formalice tendrá por objeto la realización del suministro,&#xD; instalación y puesta en marcha de la ampliación del Videowall para la sala de control de la Policía Local, en los&#xD; términos que se concretan en el presente pliego y en el Pliego de Prescripciones Técnicas.",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de El Ejido",
+      "city": "El Ejido (Almería)",
+      "region": "Andalucía",
+      "valueEur": 40248.17,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "30231310"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=52jHhKSOdMEtm4eBPtV6eQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20957851",
+      "source": "PLACSP",
+      "title": "Suministro e instalación de una ampliación del sistema de videocámaras para la gestión y control del tráfico en Azuqueca de Henares de conformidad con el pliego de prescripciones técnicas",
+      "buyer": "Alcaldía del Ayuntamiento de Azuqueca de Henares",
+      "city": "Azuqueca de Henares",
+      "region": "Sin datos",
+      "valueEur": 70165.29,
+      "deadline": "2026-12-03",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34923000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=fRt%2B5xX8UPiP%2Bo96UAV7cQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026885",
+      "source": "PLACSP",
+      "title": "Ejecución del proyecto dènou Alcoi. Fàbrica de Disseny Setmana del disseny i la innovació d'Alcoi, que incluye en su programa charlas, exposiciones, talleres y presentaciones. &#xD;",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Alcoy",
+      "city": "Alcoy",
+      "region": "Comunitat Valenciana",
+      "valueEur": 20000,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79340000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=tmadoaIui52AAM7L03kM8A%3D%3D"
+    },
+    {
+      "id": "PLACSP-20957045",
+      "source": "PLACSP",
+      "title": "Suministro de contenedores para la recogida de papel-cartón y envases 2026",
+      "buyer": "Presidencia del Consorcio Provincial de Medio Ambiente de Valladolid",
+      "city": "Valladolid",
+      "region": "Castilla y León",
+      "valueEur": 308920,
+      "deadline": "2026-12-18",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "44613800"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=PkfjbwkefsNq1DdmE7eaXg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026886",
+      "source": "PLACSP",
+      "title": "[UT4 ]Suministro de estructura metálica para la ejecución del proyecto \"Adecuación y equipamiento de emplazamientos de vigilancia forestal para el despliegue del sistema de vigilancia forestal (SIVIFOR)\" en El Gaitero y Arguazo, en Tenerife",
+      "buyer": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 65600,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "44210000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=jEcJCRAdKuDIGlsa0Wad%2Bw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026887",
+      "source": "PLACSP",
+      "title": "UT3 Servicio reparación, mantenimiento y suministro de repuestos originales Liebherr en el ámbito de la UT 3 (Castilla y León, País Vasco, Navarra y La Rioja), a adjudicar por procedimiento abierto.",
+      "buyer": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "city": "Madrid",
+      "region": "País Vasco",
+      "valueEur": 133710,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50531000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=PjCdAEKfG5cadbH3CysQuQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026889",
+      "source": "PLACSP",
+      "title": "Suministro de material de obra para el Proyecto de Mejora de Movilidad Urbana en C/ General Margallo (desde c/ Seis de Junio a C/ Virgen), Programa de apoyo activo al Empleo.&#xD; &#xD;",
+      "buyer": "Alcaldía del Ayuntamiento de Valdepeñas",
+      "city": "Valdepeñas",
+      "region": "Sin datos",
+      "valueEur": 54563,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "44113130"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=qvQkvjB%2Fb1ZJ8Trn0ZPzLw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026890",
+      "source": "PLACSP",
+      "title": "Servicio integral de creatividad, comunicación y publicidad para el juego denominado Lotería Nacional, excepto los Sorteos de Navidad y El Niño.&#xD; El detalle y especificaciones de los Servicios se encuentran incluidos en las Prescripciones Técnicas.&#xD;",
+      "buyer": "Consejo de Administración de la Sociedad Estatal Loterías y Apuestas del ESTADO, S.M.E., S.A.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 1200000,
+      "deadline": "2027-01-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79341000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=u465%2BhY3CLwQyBAnWzHfCg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21008239",
+      "source": "PLACSP",
+      "title": "Renovación de los cables de media tensión en el túnel de Abdalajís mediante instalación perchada en hastial y configuración en doble acometida en la LAV Córdoba-Málaga.",
+      "buyer": "ADIF Alta Velocidad - Presidencia",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 3903038.52,
+      "deadline": "2027-01-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "31300000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=KE93rXfpI6zmnwcj%2BxbdTg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026892",
+      "source": "PLACSP",
+      "title": "Suministro e instalación de sistemas de fertirrigación de precisión y mezcla automática de agua para el Centro Experimental de TECNOVA.",
+      "buyer": "Gerencia de la Fundación para las Tecnologías Auxiliares de la Agricultura (TECNOVA)",
+      "city": "Almería",
+      "region": "Andalucía",
+      "valueEur": 109917.36,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "43323000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=nf7a65W2tXjVGIpKDxgsAQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026893",
+      "source": "PLACSP",
+      "title": "Realización de las obras del Proyecto constructivo del Punto Limpio de la Villa de Moya.",
+      "buyer": "Pleno del Ayuntamiento de Moya",
+      "city": "Moya",
+      "region": "Canarias",
+      "valueEur": 1556347.82,
+      "deadline": "2027-01-04",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45220000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=9uRGNuqL33c36J9Lctlsuw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026894",
+      "source": "PLACSP",
+      "title": "Suministro plataforma online de publicación y difusión ofertas empleo, para Enwesa Operaciones, S.A., S.M.E.",
+      "buyer": "Comité de Dirección de Enwesa Operaciones, S.A., S.M.E.",
+      "city": "Heras (Medio Cudeyo)",
+      "region": "Sin datos",
+      "valueEur": 11000,
+      "deadline": "2026-12-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "48450000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=9L1yoLYygQg%2Bk2oCbDosIw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20896706",
+      "source": "PLACSP",
+      "title": "Gestión Servicio Publico de atención especializada a personas mayores \"Residencia de personas mayores Berzosa del Lozoya\"",
+      "buyer": "Pleno del Ayuntamiento de Berzosa de Lozoya",
+      "city": "Berzosa de Lozoya",
+      "region": "Comunidad de Madrid",
+      "valueEur": 526288.24,
+      "deadline": "2026-12-01",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "85311100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=9OwKrAX5E3eS81gZFETWmA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21017956",
+      "source": "PLACSP",
+      "title": "Obras de construcción y rehabilitación de 10 viviendas de promoción pública energéticamente eficientes destinadas al alquiler asequible con espacios comunitarios compartidos, en 2 lotes en el entorno de Zamoray-Pignatelli de Zaragoza.&#xD; .",
+      "buyer": "Consejo de Administración de la Sociedad Municipal Zaragoza Vivienda, S.L.U. (Medio Propio)",
+      "city": "Zaragoza",
+      "region": "Aragón",
+      "valueEur": 1450121.87,
+      "deadline": "2026-12-28",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45211100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=cvdE9IMLBBnIGlsa0Wad%2Bw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21025383",
+      "source": "PLACSP",
+      "title": "Suministro de vehículos y maquinaria para el área de Obras y Servicios del Ayuntamiento de Azuqueca de Henares",
+      "buyer": "Alcaldía del Ayuntamiento de Azuqueca de Henares",
+      "city": "Azuqueca de Henares",
+      "region": "Sin datos",
+      "valueEur": 304497.45,
+      "deadline": "2026-12-14",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34144431"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=uk1OLxV471d4zIRvjBVCSw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026897",
+      "source": "PLACSP",
+      "title": "Servicio de monitores para diversas actividades y programas deportivos en el Pabellón municipal de deportes",
+      "buyer": "Alcaldía del Ayuntamiento de Begíjar",
+      "city": "Begíjar",
+      "region": "Andalucía",
+      "valueEur": 57323.6,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "92600000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=xvSi48dyPGbLIx6q1oPaMg%3D%3D"
+    },
+    {
+      "id": "PLACSP-20329356",
+      "source": "PLACSP",
+      "title": "Acuerdo marco de obras en las edificaciones de centros educativos, edificios municipales, polideportivos e instalaciones deportivas elementales, así como en los espacios libres de parcela.",
+      "buyer": "Distrito de Barajas",
+      "city": "Madrid",
+      "region": "Comunidad de Madrid",
+      "valueEur": 16555000,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=%2FYYM%2BxHaGKjVGIpKDxgsAQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026899",
+      "source": "PLACSP",
+      "title": "Suministro en régimen de adquisición y entrega de equipamiento técnico especializado para actividades de investigación, vigilancia, seguimiento, observación, captura y tratamiento de información, destinado al apoyo operativo de las actuaciones desarrolladas en el marco del proyecto EMPACT OP IBÉRICO 214 GÓTICO.",
+      "buyer": "Dirección de la Fundación para la Internacionalización de las Administraciones Públicas",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 46851.32,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "31158000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=nHW51lpDQd%2F%2Fa9DgO%2BoYKQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026901",
+      "source": "PLACSP",
+      "title": "Modificado proxecto de obra de mejora pavimentación en las parroquias de Santa Xiá, Val Xestoso y Alto Xestoso (Agader)",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de Monfero",
+      "city": "Monfero",
+      "region": "Galicia",
+      "valueEur": 82686,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233142"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=s6ngPXNVLMIIYE3ZiZ%2BxmQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026903",
+      "source": "PLACSP",
+      "title": "Contrato de las obras por lotes de los proyectos Rehabilitación y ampliación de&#xD; edificio de uso cultural denominado Chalet del Inglés, Reforma de acerado en Plaza de la Encina,&#xD; Reposición de muros de contención en Pasaje Los Naranjos y Reparación de aceras y mejora de la&#xD; accesibilidad en el municipio de Los Barrios",
+      "buyer": "Alcaldía del Ayuntamiento de Los Barrios (Cádiz)",
+      "city": "Los Barrios",
+      "region": "Andalucía",
+      "valueEur": 1136197.8,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45453100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=AOpZXtQqwGGIzo3LHNPGcQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21009307",
+      "source": "PLACSP",
+      "title": "Redacción del proyecto básico y de ejecución, dirección de obra y coordinación de seguridad y salud para las obras de conservación, restauración y puesta en valor de el Castillo de Mula- Fase 1",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Mula",
+      "city": "Mula",
+      "region": "Región de Murcia",
+      "valueEur": 119000,
+      "deadline": "2026-12-10",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71250000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=%2FJEe%2BowEoLxWhbmkna2nXQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026907",
+      "source": "PLACSP",
+      "title": "Servicio de limpieza en el Centro de Educación de Personas Adultas \"CELTIBERIA\". en Calle Manuel Blasco, 1, de Soria en los años 2027/2028",
+      "buyer": "Dirección Provincial de Educación en Soria",
+      "city": "SORIA",
+      "region": "Castilla y León",
+      "valueEur": 51969.7,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90919300"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=UnlAGaJiZo%2BOUi78BmzhOQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026912",
+      "source": "PLACSP",
+      "title": "Contrato de suministro de vehículos mediante la modalidad de renting para uso discrecional del personal de la empresa Mercamadrid, S.A.",
+      "buyer": "Dirección General de Mercados Centrales de Abastecimiento de Madrid S.A. (MERCAMADRID S.A.)",
+      "city": "Madrid",
+      "region": "Comunidad de Madrid",
+      "valueEur": 144000,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34111200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=hweL1cn22el4zIRvjBVCSw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026913",
+      "source": "PLACSP",
+      "title": "Suministro material eléctrico general de la máquina SPPS (OT838), para Enwesa Operaciones, S.A., S.M.E.",
+      "buyer": "Comité de Dirección de Enwesa Operaciones, S.A., S.M.E.",
+      "city": "Heras (Medio Cudeyo)",
+      "region": "Sin datos",
+      "valueEur": 23502.5,
+      "deadline": "2026-12-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "31680000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=kbqHtEx44%2BgeIBJRHQiPkQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026914",
+      "source": "PLACSP",
+      "title": "Suministro de proyectores led para la iluminación de los campos de fútbol municipales (Tuilla y Ganzábal)",
+      "buyer": "Alcaldía del Ayuntamiento de Langreo",
+      "city": "Langreo",
+      "region": "Asturias",
+      "valueEur": 56300,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "31527200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=DqeKMIUeb2KTylGzYmBF9Q%3D%3D"
+    },
+    {
+      "id": "PLACSP-20897113",
+      "source": "PLACSP",
+      "title": "Suministro de equipos y materiales de seguridad y rescate",
+      "buyer": "Dirección de Gestión Económica de la Jefatura de Apoyo Logístico de la Armada",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 948035,
+      "deadline": "2027-01-29",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "35110000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=k%2F%2B3eWVZjlZWhbmkna2nXQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20863999",
+      "source": "PLACSP",
+      "title": "Suministro de Biometano para el período 2027-2029 (2 Lotes)",
+      "buyer": "Empresa Municipal de Transportes de Madrid, S.A.",
+      "city": "Madrid",
+      "region": "Comunidad de Madrid",
+      "valueEur": 84043680,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "09123000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=bIv354qbTX7s%2BnLj3vAg5A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026919",
+      "source": "PLACSP",
+      "title": "servicio de renovación y mantenimiento de soporte técnico, alojamiento en la nube y renovación de licencias del sistema de señalética digital accesible basado en marcadores visuales de largo alcance y alta densidad&#xD; &#xD; &#xD;",
+      "buyer": "Consejo de Administración de Empresa Municipal de Infraestructuras y Servicios de Albacete S.A.",
+      "city": "Albacete",
+      "region": "Castilla-La Mancha",
+      "valueEur": 24793.39,
+      "deadline": "2026-12-07",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "72260000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=kPLhbapxip1q1DdmE7eaXg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026920",
+      "source": "PLACSP",
+      "title": "Seguros de cobertura de riesgos de la flota de vehículos de la Autoridad Portuaria de la Bahía de Algeciras",
+      "buyer": "Presidencia de la Autoridad Portuaria de la Bahía de Algeciras",
+      "city": "Algeciras",
+      "region": "Sin datos",
+      "valueEur": 100000,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "66514110"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ilHBhLUfk%2FF%2FP7lJ7Fu0SA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026922",
+      "source": "PLACSP",
+      "title": "Servicio de limpieza en el Centro Docente Escuela de Arte y Superior de Diseño \"Virgen del Mirón\", sito en C/ Tirso de Molina, 5 de Soria",
+      "buyer": "Dirección Provincial de Educación en Soria",
+      "city": "SORIA",
+      "region": "Castilla y León",
+      "valueEur": 47135,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90919300"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ux%2BLjh6ApePpxJFXpLZ%2B2A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026924",
+      "source": "PLACSP",
+      "title": "Servei automatitzat de gestió de cites telefòniques de persones que han de ser valorades en el procediment de reconeixement de grau de dependència o per a l'elaboració del pla individual d'atenció mitjançant un programari basat en tecnologia voicebot i intel·ligència artificial",
+      "buyer": "Consejería de Familias, Bienestar Social y Atención a la Dependencia de las Illes Balears",
+      "city": "Palma",
+      "region": "Illes Balears",
+      "valueEur": 21600,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79512000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=g4Ek8pqzm7p6nTs9LZ9RhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026925",
+      "source": "PLACSP",
+      "title": "Servicio de limpieza en el C.E.P.A. \"Doña Jimena\" de San Esteban de Gormaz, (Soria), sito en C/ Isaac García Alonso, 29 - 1º bajo, durante el periodo comprendido entre el 1 de enero de 2027 a 31 de diciembre de 2028.",
+      "buyer": "Dirección Provincial de Educación en Soria",
+      "city": "SORIA",
+      "region": "Castilla y León",
+      "valueEur": 36450.8,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90919300"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=FPCqLDeXCSNSYrkJkLlFdw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21008292",
+      "source": "PLACSP",
+      "title": "Suministro e instalación de los cuadros eléctricos en la EDAR Mancomunada (Sineu-Ariany-Maria de la Salut-Petra) y en la EDAR de Algaida-Montuïri-Pina",
+      "buyer": "Agencia Balear del Agua y de la Calidad Ambiental",
+      "city": "Palma",
+      "region": "Illes Balears",
+      "valueEur": 137094.91,
+      "deadline": "2026-12-10",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39350000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=6Y1HK345L5udkQsA7ROvsg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026926",
+      "source": "PLACSP",
+      "title": "Solucionar los problemas actuales de funcionamiento que presentan las redes de abastecimiento y saneamiento del núcleo de Los Mocanes del término municipal de La Frontera.",
+      "buyer": "Alcaldia del Ayuntamiento de la Frontera",
+      "city": "La Frontera",
+      "region": "Canarias",
+      "valueEur": 543777.29,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45232410"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=KBOgJp4F7XiAAM7L03kM8A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026927",
+      "source": "PLACSP",
+      "title": "Control poblacional de determinadas aves en el término municipal de Málaga",
+      "buyer": "Concejala Delegada de Sostenibilidad Medioambiental del Excmo. Ayuntamiento de Málaga",
+      "city": "Málaga",
+      "region": "Andalucía",
+      "valueEur": 59999.99,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90922000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=UVeHx3JrNdoS7pcxhTeWOg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026928",
+      "source": "PLACSP",
+      "title": "Servicio de limpieza en los Equipos de Orientación Educativa y Psicopedagógica de El Burgo de Osma (Soria). Ejercicios 2027/2028",
+      "buyer": "Dirección Provincial de Educación en Soria",
+      "city": "SORIA",
+      "region": "Castilla y León",
+      "valueEur": 7158.84,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90919300"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=IQqPeu8Fvc6P%2Bo96UAV7cQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026930",
+      "source": "PLACSP",
+      "title": "Contratación del servicio de suscripción a planes microsoft 365, en Paradores de Turismo de España, S.M.E., S.A.",
+      "buyer": "Paradores de Turismo de España, S.M.E., S.A.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 401723.64,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "72500000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=mRmmRw1X7JdxseVhcqrkhw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026932",
+      "source": "PLACSP",
+      "title": "Alquiler de un sistema de video-vigilancia como herramienta de apoyo a la toma de decisiones del Centro de Control de Policía Local durante la Semana Santa y Feria de Abril de 2027.",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Sevilla",
+      "city": "Sevilla",
+      "region": "Andalucía",
+      "valueEur": 98600,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "35125300"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=CDIer9BOyRi2gkLQ8TeYKA%3D%3D"
+    },
+    {
+      "id": "PLACSP-14905679",
+      "source": "PLACSP",
+      "title": "Sistema dinámico de adquisición para la contratación de servicios de transporte por carretera en el ámbito nacional.",
+      "buyer": "Consejo de Administración-Comité de Inversiones de la Sociedad Estatal Correos y Telégrafos S.A",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 690000000,
+      "deadline": "2028-05-13",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "60100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=%2BpHbrRJtS3HkY6rls5tG9A%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026936",
+      "source": "PLACSP",
+      "title": "Mantenimiento integral de las oficinas y del Museo Interactivo de The Ocean Race en el Puerto de Alicante",
+      "buyer": "Dirección General de la Sociedad de Proyectos para la Transformación Digital, SAU",
+      "city": "Alicante",
+      "region": "Comunitat Valenciana",
+      "valueEur": 70969,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50532000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=kntYPMIUb%2FdPpzdqOdhuWg%3D%3D"
+    },
+    {
+      "id": "PLACSP-20934640",
+      "source": "PLACSP",
+      "title": "Suministro de productos de alimentación, higiene, juguetes y material de entrenamiento para los canes adscritos a la unidad canina de la Policía Municipal.",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Pozuelo de Alarcón",
+      "city": "Pozuelo de Alarcón",
+      "region": "Comunidad de Madrid",
+      "valueEur": 14834.71,
+      "deadline": "2026-12-01",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "15713000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=XQOZ%2BMQplH%2B2gkLQ8TeYKA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026937",
+      "source": "PLACSP",
+      "title": "Obras en VIA SE-226, mejora de drenaje y firme en varios tramos.",
+      "buyer": "Presidencia de la Diputación Provincial de Sevilla",
+      "city": "Sevilla",
+      "region": "Andalucía",
+      "valueEur": 1201814.78,
+      "deadline": "2026-12-23",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45233142"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=zxpo74RJoqEtm4eBPtV6eQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026938",
+      "source": "PLACSP",
+      "title": "Suministro de electricidad en alta y baja tención basado en el Acuerdo Marco suscrito a través de la Central de Contratación de la FEMP",
+      "buyer": "Presidencia del Cabildo Insular de La Gomera",
+      "city": "San Sebastián de La Gomera",
+      "region": "Canarias",
+      "valueEur": 1272255.91,
+      "deadline": "2026-12-04",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "09310000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=5a8WzRY712aP%2Bo96UAV7cQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20934317",
+      "source": "PLACSP",
+      "title": "Expediente de contratación del servicio del transporte de las obras de la exposición Zinaida Serebriakova en la Colección del Museo Ruso, gestionado por la Agencia Pública para la Gestión de la Casa Natal de Pablo Ruiz Picasso y otros Equipamientos Museísticos y Culturales.",
+      "buyer": "Director de la Agencia Pública para la Gestión de la Casa Natal de Pablo Ruiz Picasso y otros Equipamientos Museístico y Culturales",
+      "city": "Málaga",
+      "region": "Andalucía",
+      "valueEur": 49100,
+      "deadline": "2026-12-01",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "60100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=LSVKgsRFm2Nq1DdmE7eaXg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026941",
+      "source": "PLACSP",
+      "title": "Suministro de un vehículo turismo de 9 plazas de propulsión eléctrica.",
+      "buyer": "Alcaldía del Ayuntamiento de Villena",
+      "city": "Villena",
+      "region": "Comunitat Valenciana",
+      "valueEur": 44540,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34111200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=UHJWWxc36l310HRJw8TEnQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20935467",
+      "source": "PLACSP",
+      "title": "Servicio de mantenimiento, limpieza, suministro e instalación de papeleras en las vías públicas",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Pozuelo de Alarcón",
+      "city": "Pozuelo de Alarcón",
+      "region": "Comunidad de Madrid",
+      "valueEur": 98692.49,
+      "deadline": "2026-12-01",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "90918000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=K9cxMWkm6sSLAncw3qdZkA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026944",
+      "source": "PLACSP",
+      "title": "Auditoria técnica, resolución de alegaciones, adaptación a la normativa vigente y tramitación hasta la aprobación definitiva del plan General de Ordenación Municipal (PXOM) del Ayuntamiento de Portomarin&#xD;",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Portomarín",
+      "city": "Portomarín",
+      "region": "Galicia",
+      "valueEur": 81296.78,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71410000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=LzLxzyFrdo2cTfjQf3USOg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026945",
+      "source": "PLACSP",
+      "title": "Suministro de una maquina minicargadora para el Ayuntamiento de Navacerrada (Madrid), en los términos y condiciones especificados en la Memoria Justificativa, en el Pliego de Condiciones Administrativas Particulares y en el Pliego de Prescripciones Técnicas.",
+      "buyer": "Alcaldía del Ayuntamiento de Navacerrada",
+      "city": "Navacerrada",
+      "region": "Comunidad de Madrid",
+      "valueEur": 54362.75,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=d7%2BRXn9VdvvXOjazN1Dw9Q%3D%3D"
+    },
+    {
+      "id": "PLACSP-20983265",
+      "source": "PLACSP",
+      "title": "Suministro de un Tótem interactivo, la adaptación de otro existente y servicio de mantenimiento de un total de cinco unidades, para el servicio de estadística y empadronamiento del Excmo. Ayuntamiento de Huelva",
+      "buyer": "Concejal Responsable del Área de Régimen Interior, Recursos Humanos y Modernización Digital del Ayuntamiento de Huelva",
+      "city": "Huelva",
+      "region": "Andalucía",
+      "valueEur": 42981.82,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "72267100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=6m349gTkiKLIGlsa0Wad%2Bw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21009124",
+      "source": "PLACSP",
+      "title": "Ejecución de las obras correspondientes al proyecto denominado Renovación del Alumbrado de los Espacios Deportivos para la Mejora de su Eficiencia Energética y Adecuación de los Niveles Lumínicos, junto con Trabajos de Adecuación de Accesibilidad",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de Maracena",
+      "city": "Maracena",
+      "region": "Andalucía",
+      "valueEur": 445528.97,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45310000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Xq0GiRcu%2Btk%2B1TMyIiZmzw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21008910",
+      "source": "PLACSP",
+      "title": "Contrato de obras de demolición de los edificios colindantes de la prisión de Palma situada en c/Alfons El Magnànim n 85 de Palma.",
+      "buyer": "Junta de Gobierno del Ayuntamiento de Palma de Mallorca",
+      "city": "Palma de Mallorca",
+      "region": "Illes Balears",
+      "valueEur": 355722.17,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45111000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=XmnopcH2I%2Fl4zIRvjBVCSw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20897036",
+      "source": "PLACSP",
+      "title": "Contrato de la concesión del servicio público de inspección técnica de vehículos (ITV) en la isla de Menorca.",
+      "buyer": "Consejo Ejecutivo del Consell Insular de Menorca (CIM)",
+      "city": "Maó",
+      "region": "Illes Balears",
+      "valueEur": 1536934.4,
+      "deadline": "2026-12-23",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71631200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=RioTqvv%2Fi2ZJ8Trn0ZPzLw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20958287",
+      "source": "PLACSP",
+      "title": "Servicio de Mantenimiento de fotocopiadoras multifunción e impresoras y Suministro de equipos de multifunción en renting de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo en Ciudad Real",
+      "buyer": "Secretaría General de la Consejería de Economía, Empresas y Empleo de la Junta de Comunidades de Castilla-La Mancha",
+      "city": "Toledo",
+      "region": "Castilla-La Mancha",
+      "valueEur": 50260.81,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "50313000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=LDaLj54o7Pxt5r0ngvMetA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026952",
+      "source": "PLACSP",
+      "title": "Obra de reforma de cubierta de lucernarios ubicados en la cubierta del Módulo D del Edificio Morerías y reparación de falsos techos interiores, sito en Paseo de Roma, s/n de Mérida",
+      "buyer": "Consejería de Economía, Empleo y Transformación Digital",
+      "city": "Mérida",
+      "region": "Extremadura",
+      "valueEur": 193099.17,
+      "deadline": "2026-12-28",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45261213"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=r7r60EzLOKRPpzdqOdhuWg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21009515",
+      "source": "PLACSP",
+      "title": "Suministro e instalación de mobiliario, electrodomésticos y mobiliario metálico para los centros de formación de Avilés, Gijón, Langreo, Oviedo y oficina de servicios centrales del SEPEPA en Oviedo",
+      "buyer": "Servicio Público de Empleo del Principado de Asturias",
+      "city": "Oviedo",
+      "region": "Asturias",
+      "valueEur": 30552.66,
+      "deadline": "2026-12-11",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=F3YfmwImtAl70UvEyYJSGw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21025099",
+      "source": "PLACSP",
+      "title": "Concurso de proyectos, con intervención de jurado, para la contratación de los servicios de redacción del proyecto de edificación y dirección de obra de una promoción de 37 viviendas protegidas en régimen de alquiler asequible y garajes, en La Revilla (San Vicente de la Barquera).",
+      "buyer": "Consejo de Administración de Gestión de Viviendas e Infraestructuras en Cantabria S.L. (GESVICAN, S.L.)",
+      "city": "Santander",
+      "region": "Cantabria",
+      "valueEur": 288920.71,
+      "deadline": "2027-01-07",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=YfINFNO6R0s4NavIWzMcHA%3D%3D"
+    },
+    {
+      "id": "PLACSP-20823677",
+      "source": "PLACSP",
+      "title": "Contrato de servicios de consultoría para la gestión, seguimiento y justificación de la subvención de la Resolución de 31 de marzo de 2026, de la Secretaría de Estado de Política Territorial. Contrato sujeto a regulación armonizada.",
+      "buyer": "Alcaldía del Ayuntamiento de La Algaba",
+      "city": "La Algaba",
+      "region": "Andalucía",
+      "valueEur": 265027.78,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "79421000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=mBiiW3FVjhMZDGvgaZEVxQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026955",
+      "source": "PLACSP",
+      "title": "Contrato de servicios para la gestión y seguimiento de los consumos y facturación de todos los contratos de suministro de energía eléctrica y de gas del Ayuntamiento de Valladolid.",
+      "buyer": "Concejalía Delegada del Área de Medio Ambiente y Sostenibilidad del Ayuntamiento de Valladolid",
+      "city": "Valladolid",
+      "region": "Castilla y León",
+      "valueEur": 71452.35,
+      "deadline": "2026-12-20",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "72200000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=GNplwq135DCcCF8sV%2BqtYA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026956",
+      "source": "PLACSP",
+      "title": "Suministro de extintores portátiles para el programa F110",
+      "buyer": "Comité de Dirección Corporativo de Navantia S.A., S.M.E.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 180000,
+      "deadline": "2026-12-10",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "35111000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=rhbp7OgbXSeHCIsjvJ3rhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20906278",
+      "source": "PLACSP",
+      "title": "Contratación del servicio de cirugía ortopédica y traumatología, especialista en cirugía de plexo braquial en Barcelona",
+      "buyer": "Dirección Gerencia de Unión de Mutuas, Mutua Colaboradora con la Seguridad Social Nº 267",
+      "city": "Castellón",
+      "region": "Sin datos",
+      "valueEur": 45092.06,
+      "deadline": "2026-12-02",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "85100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=1wCWYMzrOdAXhk1FZxEyvw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026960",
+      "source": "PLACSP",
+      "title": "Adquisición onerosa del pleno dominio de un terreno situado en la Vila de Muro para la futura implantación de un aparcamiento público",
+      "buyer": "Junta de Gobierno Local del Ayuntamiento de Muro",
+      "city": "Muro",
+      "region": "Illes Balears",
+      "valueEur": 140000,
+      "deadline": "2027-01-05",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "70122200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Uu0kAeo8OtuOUi78BmzhOQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026962",
+      "source": "PLACSP",
+      "title": "Contratación de los servicios técnicos para la redacción del proyecto del Plan Director del Polideportivo Municipal de Montroi/Montroy, incluyendo estudio geotécnico, proyecto básico y de ejecución, dirección de obra, dirección de ejecución de obra, estudio y coordinación de seguridad y salud, programación y seguimiento del control de calidad.",
+      "buyer": "Alcaldía del Ayuntamiento de Montroy",
+      "city": "Montroi",
+      "region": "Comunitat Valenciana",
+      "valueEur": 51442.84,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71242000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=aFaUlqHE7aycTfjQf3USOg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21009834",
+      "source": "PLACSP",
+      "title": "Suministro de grupos electrógenos y sistemas de abastecimiento de combustible para dotar de autonomía de suministro eléctrico a los Centros de Salud del Departamento de Salud de la Ribera, perteneciente a la Consellería de Sanitat de la Generalitat Valenciana.",
+      "buyer": "Dirección Gerencia del Departamento de Salud de la Ribera de la Conselleria de Sanidad de la Generalitat Valenciana",
+      "city": "Alzira",
+      "region": "Comunitat Valenciana",
+      "valueEur": 326446.28,
+      "deadline": "2026-12-28",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "31121000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=G4vyWCD3f5z10HRJw8TEnQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-20815871",
+      "source": "PLACSP",
+      "title": "Redacción del proyecto de ejecución y dirección facultativa de la urbanización del recinto ferial de la institución ferial de canarias, INFECAR",
+      "buyer": "Vicepresidencia 2ª del Consejo Directivo de Institución Ferial de Canarias (INFECAR)",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 906301.27,
+      "deadline": "2026-12-19",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=smfJG7Yz7NDgL1BHd3qjQA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026966",
+      "source": "PLACSP",
+      "title": "Suministro (en régimen de alquiler), de un camión recolector de RSU de carga trasera de 18 m3 sin conductor.",
+      "buyer": "Consejería Delegada de Gestión y Planeamiento Territorial y Medioambiental, S.A.",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 21889.56,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "34144512"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=fbag%2Bm1J1Um7JOCXkOhcDg%3D%3D"
+    },
+    {
+      "id": "PLACSP-20897073",
+      "source": "PLACSP",
+      "title": "Suministro para la implantación de un sistema de gestión centralizada de puntos de acceso wifi.",
+      "buyer": "Consejería de Gobierno de Presidencia y Movilidad Sostenible del Cabildo de Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 100000,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "32420000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=K9iLNk4Npb5Whbmkna2nXQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026968",
+      "source": "PLACSP",
+      "title": "suministro de respuestos para la flota de maquinaria especial, de obra publica, agricola del cabildo de fuerteventura",
+      "buyer": "Consejero de Área Insular de Infraestructuras, Carreteras, Planificación y Cooperación Municipal del Cabildo Insular de Fuerteventura",
+      "city": "Puerto del Rosario",
+      "region": "Canarias",
+      "valueEur": 53500,
+      "deadline": "2026-12-16",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "16810000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=VrrYT53SQ29VYjgxA4nMUw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026969",
+      "source": "PLACSP",
+      "title": "Ampliación sistema de refrigeración del CPD de Pignatelli",
+      "buyer": "Entidad Pública Aragonesa de Servicios Telemáticos",
+      "city": "Zaragoza",
+      "region": "Aragón",
+      "valueEur": 79694.3,
+      "deadline": "2026-12-17",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45330000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=xf3L5Fo%2FNBidkQsA7ROvsg%3D%3D"
+    },
+    {
+      "id": "PLACSP-20886810",
+      "source": "PLACSP",
+      "title": "[UT1] Servicio de evaluación de la capacidad infectiva de madera muerta de aliso colonizada por Phytophthora Alni, en el marco de los trabajos para el estudio de la enfermedad del Decaimiento del Aliso en la Demarcación Hidrográfica Miño-Sil.",
+      "buyer": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 36654.37,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "73100000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=ZlB420w0wrgQyBAnWzHfCg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026970",
+      "source": "PLACSP",
+      "title": "La presente licitación tiene por objeto la contratación del suministro, transporte, entrega, puesta en servicio y garantía de una máquina para la clasificación y manipulación de materiales metálicos, equipada con sistema de elevación electromagnética.",
+      "buyer": "Comité Central de Compras de Navantia S.A., S.M.E.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 550000,
+      "deadline": null,
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "42414100"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=rJ9t2AG%2B0glrhBlEHQFSKA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026972",
+      "source": "PLACSP",
+      "title": "Ejecución de las obras comprendidas en el Proyecto de Ejecución de Oficina de Información Turística de Fañabé, Costa Adeje, término municipal de Adeje.",
+      "buyer": "Consejería Insular de Turismo, Acción Exterior y Relaciones Institucionales del Cabildo Insular de Tenerife",
+      "city": "Santa Cruz de Tenerife",
+      "region": "Canarias",
+      "valueEur": 578485.93,
+      "deadline": "2026-12-28",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=7z%2BAkqVeJ2o4NavIWzMcHA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026973",
+      "source": "PLACSP",
+      "title": "Contrato privado de seguro de ciberriesgos",
+      "buyer": "Alcaldía del Ayuntamiento de Aldaia",
+      "city": "Aldaia",
+      "region": "Comunitat Valenciana",
+      "valueEur": 15000,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "66510000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=UH0C6mtSSO2HCIsjvJ3rhQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026974",
+      "source": "PLACSP",
+      "title": "Servicio de redacción y asistencia técnica a la tramitación del Plan General Municipal de Almoharin (Cáceres).",
+      "buyer": "Alcaldia del Ayuntamiento de Almoharín",
+      "city": "Almoharín",
+      "region": "Extremadura",
+      "valueEur": 41500,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "71400000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=0WyXuEM2mSt70UvEyYJSGw%3D%3D"
+    },
+    {
+      "id": "PLACSP-21008440",
+      "source": "PLACSP",
+      "title": "Contratación de suministro e instalación de estores manuales en edificios municipales del Ayuntamiento de Armilla.",
+      "buyer": "Alcaldía del Ayuntamiento de Armilla",
+      "city": "Armilla",
+      "region": "Andalucía",
+      "valueEur": 5000,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "39515400"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=pehWDmlMcsUQyBAnWzHfCg%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026975",
+      "source": "PLACSP",
+      "title": "Rehabilitación y mejora de la eficiencia energética de la instalación de climatización del edificio U.R.M.E. del Hospital Psiquiátrico Román Alberca, susceptible de ser cofinanciado por el programa FEDER 2021-2027",
+      "buyer": "Servicio Murciano de Salud - Gerencia",
+      "city": "Espinardo",
+      "region": "Región de Murcia",
+      "valueEur": 288664.34,
+      "deadline": "2026-12-21",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45331200"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=q%2BdK0zse5jd70UvEyYJSGw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20958163",
+      "source": "PLACSP",
+      "title": "Suministro de Tubo Insuflador de CO2 para el Hospital Universitario Miguel Servet de Zaragoza",
+      "buyer": "Gerencia Sector Sanitario de Zaragoza 2",
+      "city": "Zaragoza",
+      "region": "Aragón",
+      "valueEur": 115200,
+      "deadline": "2026-12-09",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "33140000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=M2GlBLSLXRr10HRJw8TEnQ%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026976",
+      "source": "PLACSP",
+      "title": "Servei d organitzacio execucio i realitzacio d activitats d oci familiar emmarcades dins del projecte PLA CORRESPONSABLES de l Ajuntament de Castello",
+      "buyer": "Alcaldía del Ayuntamiento de Castelló",
+      "city": "Castelló",
+      "region": "Comunitat Valenciana",
+      "valueEur": 35464.55,
+      "deadline": "2026-12-15",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "92331210"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=BCNpQ5BVfN4aF6cS8TCh%2FA%3D%3D"
+    },
+    {
+      "id": "PLACSP-21026977",
+      "source": "PLACSP",
+      "title": "Suministro de una cubierta para instalación VLS",
+      "buyer": "Comité de Dirección Corporativo de Navantia S.A., S.M.E.",
+      "city": "Madrid",
+      "region": "Sin datos",
+      "valueEur": 47000,
+      "deadline": "2026-12-10",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "44000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=NGjWMOOsIzEmMOlAXxDEjw%3D%3D"
+    },
+    {
+      "id": "PLACSP-20292351",
+      "source": "PLACSP",
+      "title": "Ejecución de Reforma y Acondicionamiento del Restaurante-Mirador La Cilla",
+      "buyer": "Consejería de Gobierno de Presidencia y Movilidad Sostenible del Cabildo de Gran Canaria",
+      "city": "Las Palmas de Gran Canaria",
+      "region": "Canarias",
+      "valueEur": 982058.75,
+      "deadline": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "cpv": [
+        "45000000"
+      ],
+      "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=cOu73SU37iEQyBAnWzHfCg%3D%3D"
+    }
+  ],
+  "note": "Cobertura parcial: solo las licitaciones publicadas (PUB) de las primeras páginas del feed PLACSP. El feed es una cadena cronológica pesada y su propia fecha se detuvo el 30/11/2026. Nunca se afirma aquí el total de licitaciones abiertas."
+}
