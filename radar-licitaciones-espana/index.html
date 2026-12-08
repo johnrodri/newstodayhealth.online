@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Radar de licitaciones para pymes — España y UE · Pro 49 €/mes</title>
-    <meta name="description" content="Radar de licitaciones públicas de España y la UE (TED + PLACSP) para pequeñas empresas. Consulta gratis con tu NIF. Plan Pro con análisis bid/no-bid con IA por 49 €/mes." />
+    <title>Radar de licitaciones España — Vende al gobierno sin buscar pliegos · Pro 49 €/mes</title>
+    <meta name="description" content="Radar de licitaciones públicas de España y la UE (TED + PLACSP). Consulta gratis con tu NIF y mira las licitaciones abiertas para tu empresa. Radar 12 €/mes y Pro 49 €/mes con análisis bid/no-bid." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -288,6 +288,57 @@
       footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; }
       footer.site b { color: var(--ink-2); }
 
+
+      /* ---------- estructura LicitaCerta: contador, pasos, casos, cuenta ---------- */
+      .counter-line { font-size: 1.02rem; color: var(--on-navy-2); margin: 0 0 16px; }
+      .counter-num { font-size: 2.1rem; font-weight: 700; color: var(--amber); vertical-align: -5px; margin-right: 8px; line-height: 1; }
+      .counter-note { font-size: .78rem; color: var(--on-navy-2); margin: 14px 0 0; }
+      .hero-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; }
+      .hero-badges li { border: 1.5px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: .88rem; }
+      .hero-note { font-size: .88rem; color: var(--on-navy); margin: 14px 0 0; font-weight: 600; }
+      .status-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 22px; padding: 0; }
+      .status-steps li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+      .status-steps .st-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-soft); color: var(--ink-2); display: grid; place-items: center; font-weight: 800; font-size: .85rem; border: 1.5px solid var(--line); }
+      .status-steps li.done { border-color: var(--green); }
+      .status-steps li.done .st-mark { background: var(--green); border-color: var(--green); color: #fff; }
+      .status-steps b { display: block; font-size: .95rem; line-height: 1.25; }
+      .status-steps small { color: var(--ink-2); font-size: .8rem; line-height: 1.35; display: block; margin-top: 2px; }
+      .loss-line { font-size: 1.18rem; margin: 0 0 14px; }
+      .loss-points { margin: 0; padding-left: 1.25em; color: var(--ink-2); display: grid; gap: 6px; max-width: 52rem; }
+      .pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 52rem; }
+      .pain-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 1.02rem; font-weight: 600; }
+      .pain-list .x { color: var(--red); font-weight: 900; flex: none; }
+      .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .case { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .case-place { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--amber-ink); margin: 0 0 8px; }
+      .case h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.3; font-weight: 800; }
+      .case-amount { font-size: 1.7rem; font-weight: 700; margin: 0 0 10px; line-height: 1.1; }
+      .case-amount span { font-size: .85rem; color: var(--ink-2); font-family: "Archivo", sans-serif; font-weight: 600; }
+      .case p { color: var(--ink-2); margin: 0; font-size: .95rem; }
+      .case p.case-place, .case p.case-amount { color: inherit; }
+      .case p.case-place { color: var(--amber-ink); }
+      .dato-band { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 30px; }
+      .dato-band h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.015em; }
+      .dato-band p { margin: 0; color: var(--on-navy-2); max-width: 46rem; font-size: 1.02rem; }
+      .math-band { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 28px 30px; }
+      .math-band h3 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+      .math-band p { margin: 0; color: var(--on-navy-2); font-size: 1rem; max-width: 44rem; }
+      .math-band p b { color: var(--amber); }
+      .math-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
+      .math-flow > span b { display: block; font-size: 1.45rem; font-weight: 700; color: var(--amber); line-height: 1.1; }
+      .math-flow > span small { color: var(--on-navy-2); font-size: .82rem; display: block; }
+      .math-flow .arrow { color: var(--amber); font-size: 1.3rem; font-weight: 800; }
+      .tender.featured { border: 1.5px solid var(--amber); }
+      .tender .value-line { font-size: .88rem; color: var(--ink-2); margin: 0; }
+      .locked { margin-top: 6px; background: var(--amber-soft); border-radius: 10px; padding: 14px; }
+      .locked p { margin: 0 0 12px; font-size: .9rem; }
+      .locked .btn { width: 100%; }
+      @media (max-width: 900px) { .status-steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 620px) {
+        .status-steps, .case-grid { grid-template-columns: 1fr; }
+        .dato-band, .math-band { padding: 22px; }
+      }
+
       /* ---------- checkout Whop (modal) ---------- */
       body.modal-open { overflow: hidden; }
       .checkout-overlay {
@@ -367,23 +418,21 @@
     <header class="hero" id="consulta">
       <div class="wrap hero-grid">
         <div>
-          <h1>Las licitaciones públicas no son solo para las grandes. Son para tu empresa — <span class="hl">si las ves a tiempo.</span></h1>
-          <p class="sub">Cada día se publican licitaciones en España y en la UE, y la mayoría de las pymes nunca llega a verlas. Este radar busca por ti, filtra solo las de tu sector y te dice si merece la pena presentarte — antes de que venza el plazo.</p>
-          <ul class="hero-points">
-            <li><span class="tick">✓</span><span>No necesitas conocer a nadie dentro: el procedimiento es público y la oferta se presenta por ordenador.</span></li>
-            <li><span class="tick">✓</span><span>Cada ficha con organismo, plazo y enlace al pliego oficial, donde consta el importe.</span></li>
-            <li><span class="tick">✓</span><span>Con el plan Pro, la IA lee el pliego y te da una recomendación bid/no-bid en minutos.</span></li>
+          <p class="counter-line"><span class="counter-num mono">1.269</span> licitaciones abiertas ahora en España*</p>
+          <h1>Vende al gobierno sin buscar pliegos: <span class="hl">las licitaciones de tu empresa llegan cada día</span></h1>
+          <p class="sub">Escribe tu NIF y mira ahora, gratis, las que están abiertas para ti.</p>
+          <ul class="hero-badges">
+            <li>Gratis</li>
+            <li>Sin registro</li>
+            <li>Resultado al instante</li>
           </ul>
-          <div class="hero-stats">
-            <div class="stat"><b class="mono">1.269</b><span>avisos activos de licitación en España en la consulta de TED*</span></div>
-            <div class="stat"><b class="mono">1.375</b><span>avisos de adjudicación publicados desde el 20 nov 2026*</span></div>
-            <div class="stat"><b class="mono">2</b><span>fuentes oficiales: TED + PLACSP</span></div>
-          </div>
+          <p class="hero-note">Datos públicos: tu NIF no se convierte en registro.</p>
+          <p class="counter-note">*1.269 avisos activos de licitación en España en la consulta oficial a TED, verificada el 6 de diciembre de 2026.</p>
         </div>
 
         <div class="consulta" aria-label="Consulta gratuita por NIF">
           <h2>Consulta gratis con tu NIF</h2>
-          <p class="lead">Sin registro y sin tarjeta. Escribe el NIF de tu empresa, elige tu sector y mira ahora mismo las licitaciones abiertas que encajan contigo.</p>
+          <p class="lead">Elige tu sector y mira ahora mismo cuántas licitaciones abiertas encajan con tu empresa — con una muestra gratuita.</p>
           <form id="nif-form" novalidate>
             <label for="nif">NIF de tu empresa</label>
             <input id="nif" name="nif" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
@@ -404,7 +453,7 @@
             </select>
             <button class="btn btn-amber" type="submit">Ver mis licitaciones gratis</button>
             <p class="form-error" id="form-error" role="alert"></p>
-            <p class="fineprint">Tu NIF solo se usa para identificar tu empresa y su sector. Nada se envía ni se guarda al hacer esta consulta.</p>
+            <p class="fineprint">Datos públicos: tu NIF no se convierte en registro. Nada se envía ni se guarda al hacer esta consulta.</p>
           </form>
           <div class="results" id="results" aria-live="polite"></div>
         </div>
@@ -415,15 +464,16 @@
     <section class="block">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Esto no es una maqueta: son licitaciones reales, abiertas ahora</h2>
-          <p>Publicadas en TED el 4 de diciembre de 2026 por organismos españoles. Pulsa en cualquier ficha y compruébalo en la publicación oficial.</p>
+          <h2>Tu entrega de hoy</h2>
+          <p>Así llega el radar cada día: licitaciones nuevas, con su organismo y su plazo. Esta es una muestra real, publicada en TED el 4 de diciembre de 2026 por organismos españoles. La primera va con su importe y su plazo destacados; el importe de cada una consta en su aviso oficial — pulsa y compruébalo.</p>
         </div>
         <div class="tender-grid">
-          <article class="tender">
-            <div class="top"><span class="sector-tag">Transporte</span><span class="pub">TED · 846555-2026</span></div>
-            <h3>Acuerdo marco de servicios de transporte especial en vehículo de hasta nueve plazas para personas con movilidad reducida del municipio de Barcelona</h3>
-            <p class="buyer">Institut Municipal de Persones amb Discapacitat</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-11">Plazo: 11 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846555-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+          <article class="tender featured">
+            <div class="top"><span class="sector-tag">Limpieza</span><span class="pub">TED · 846282-2026</span></div>
+            <h3>Limpieza de diferentes inmuebles de la Consejería de Educación, Ciencia y Universidades de la Comunidad de Madrid, dividido en 11 lotes, 2027-2029</h3>
+            <p class="buyer">Consejería de Educación, Ciencia y Universidades (Comunidad de Madrid)</p>
+            <p class="value-line"><b>Importe estimado:</b> 37.947.021,11 €</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-28">Plazo: 28 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846282-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
           </article>
           <article class="tender">
             <div class="top"><span class="sector-tag">Limpieza y mantenimiento</span><span class="pub">TED · 844889-2026</span></div>
@@ -441,6 +491,7 @@
             <div class="top"><span class="sector-tag">Construcción</span><span class="pub">TED · 845998-2026</span></div>
             <h3>Contratación conjunta de redacción de proyectos y ejecución de las obras de edificación de 118 viviendas para alquiler asequible en Ceuta</h3>
             <p class="buyer">Consejo de Administración de la Empresa Municipal de la Vivienda de Ceuta S.A. (EMVICESA)</p>
+            <p class="value-line"><b>Importe estimado:</b> 19.965.355,09 €</p>
             <div class="foot"><span class="deadline-chip" data-deadline="2026-12-18">Plazo: 18 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/845998-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
           </article>
           <article class="tender">
@@ -450,13 +501,113 @@
             <div class="foot"><span class="deadline-chip" data-deadline="2026-12-21">Plazo: 21 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846582-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
           </article>
           <article class="tender">
-            <div class="top"><span class="sector-tag">Limpieza</span><span class="pub">TED · 846282-2026</span></div>
-            <h3>Limpieza de diferentes inmuebles de la Consejería de Educación, Ciencia y Universidades de la Comunidad de Madrid, dividido en 11 lotes, 2027-2029</h3>
-            <p class="buyer">Consejería de Educación, Ciencia y Universidades (Comunidad de Madrid)</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-28">Plazo: 28 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846282-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
+            <div class="top"><span class="sector-tag">Transporte</span><span class="pub">TED · 846555-2026</span></div>
+            <h3>Acuerdo marco de servicios de transporte especial en vehículo de hasta nueve plazas para personas con movilidad reducida del municipio de Barcelona</h3>
+            <p class="buyer">Institut Municipal de Persones amb Discapacitat</p>
+            <p class="value-line"><b>Importe:</b> publicado en el aviso oficial de TED</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-11">Plazo: 11 dic 2026</span><a class="official" href="https://ted.europa.eu/es/notice/-/detail/846555-2026" target="_blank" rel="noopener">Aviso oficial en TED →</a></div>
           </article>
         </div>
         <p class="proof-note">*Cifras de la consulta oficial a TED verificada el 6 de diciembre de 2026: 1.269 avisos de licitación activos y 1.375 avisos de resultado (adjudicaciones) publicados en España desde el 20 de noviembre de 2026. El historial de adjudicaciones del plan Pro enlaza siempre al aviso oficial de resultado: quién ganó y por cuánto se comprueba en la fuente, no en una captura.</p>
+      </div>
+    </section>
+
+    <!-- ============ PASARON SIN TI ============ -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Pasaron sin ti</h2>
+          <p>Desde el 20 de noviembre de 2026, TED ha publicado <b>1.375 avisos de adjudicación</b> en España: contratos que ya tienen ganador. La mayoría de las empresas de esos sectores ni siquiera supo que existían mientras el plazo estaba abierto.</p>
+        </div>
+        <ol class="status-steps">
+          <li class="done"><span class="st-mark">✓</span><span><b>Consulta gratis</b><small>Tu NIF y tu sector, arriba — ya está hecha</small></span></li>
+          <li><span class="st-mark">2</span><span><b>Alertas</b><small>Cada día, las nuevas licitaciones de tu sector</small></span></li>
+          <li><span class="st-mark">3</span><span><b>Pago</b><small>Radar 12 €/mes o Pro 49 €/mes, sin permanencia</small></span></li>
+          <li><span class="st-mark">4</span><span><b>Radar activado</b><small>Las próximas ya no pasan sin ti</small></span></li>
+        </ol>
+        <p class="loss-line"><b>Esto ya pasó. El radar se encarga de las próximas.</b></p>
+        <ul class="loss-points">
+          <li>Nuevas licitaciones cada día, no solo cuando te acuerdas de mirar.</li>
+          <li>Cada aviso llega con el motivo: por qué encaja con lo que tu empresa vende.</li>
+          <li>El plazo siempre visible, con recordatorio la víspera del cierre.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONOCE EL RADAR ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Conoce el radar</h2>
+          <p>Trabaja cada día mientras tú estás en lo tuyo.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">TED + PLACSP</span>
+            <h3>Lee las dos fuentes, cada día</h3>
+            <p>El boletín europeo TED y la Plataforma de Contratación del Sector Público, revisados a diario, aviso a aviso.</p>
+          </div>
+          <div class="step">
+            <span class="num">TU NIF</span>
+            <h3>Filtra por lo que tu empresa vende</h3>
+            <p>A partir de tu NIF, el radar trabaja con la actividad de tu empresa y descarta todo lo que no es de tu sector.</p>
+          </div>
+          <div class="step">
+            <span class="num">ANTES DEL PLAZO</span>
+            <h3>Te avisa a tiempo</h3>
+            <p>Cada licitación que encaja llega con su organismo, su plazo y el enlace al pliego oficial — antes de que venza.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BASTA DE… ============ -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Basta de…</h2>
+        </div>
+        <ul class="pain-list">
+          <li><span class="x">✕</span><span>Enterarte de una licitación cuando el plazo ya cerró.</span></li>
+          <li><span class="x">✕</span><span>Buscar portal por portal y boletín por boletín, a mano.</span></li>
+          <li><span class="x">✕</span><span>Alertas por palabra clave que te mandan licitaciones que no tienen nada que ver con lo tuyo.</span></li>
+          <li><span class="x">✕</span><span>Perder un plazo porque nadie lo tenía controlado.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CASOS REALES ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Empresas de fuera ganan contratos en tu zona</h2>
+          <p>No es teoría: son adjudicaciones reales publicadas en la PLACSP. El procedimiento es público — gana quien se entera a tiempo y presenta su oferta.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case">
+            <p class="case-place">Aldeanueva de Ebro · La Rioja</p>
+            <h3>La limpieza de los edificios públicos la ganó una empresa de Málaga</h3>
+            <p class="case-amount mono">52.442,88 € <span>sin IVA</span></p>
+            <p>Adjudicada el 19 de febrero de 2026. La empresa ganadora no era de La Rioja: era de Málaga. Se enteró, se presentó y ganó.</p>
+          </article>
+          <article class="case">
+            <p class="case-place">Ayamonte · Huelva</p>
+            <h3>La limpieza viaria y de playas, para una empresa de Ceuta</h3>
+            <p class="case-amount mono">17.103.931,57 € <span>sin IVA</span></p>
+            <p>Adjudicada el 26 de febrero de 2026. La empresa ganadora es de Ceuta, hoy en El Ejido (Almería).</p>
+          </article>
+        </div>
+        <p class="proof-note">Verifícalo en la fuente oficial: <a href="https://contrataciondelestado.es" target="_blank" rel="noopener">Plataforma de Contratación del Sector Público (PLACSP) →</a></p>
+      </div>
+    </section>
+
+    <!-- ============ EL DATO ES PÚBLICO ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="dato-band">
+          <h2>El dato es público. Tu tiempo no.</h2>
+          <p>TED publica en su boletín europeo y la PLACSP en su plataforma: cada fuente en su rincón, con su buscador y sus cientos de avisos. El radar los lee todos, cada día, y te entrega solo los de tu sector — con valor, plazo y el motivo por el que encajan con tu empresa.</p>
+        </div>
       </div>
     </section>
 
@@ -465,101 +616,73 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Cómo funciona</h2>
-          <p>De saber que existe a decidir si te presentas, en tres pasos.</p>
+          <p>Tres pasos y dejas de buscar pliegos a mano.</p>
         </div>
         <div class="steps">
           <div class="step">
             <span class="num">PASO 1</span>
             <h3>Escribe tu NIF</h3>
-            <p>Gratis y sin registro. Tu NIF identifica tu empresa y su actividad, y el radar empieza a trabajar con tu sector, no con todo el boletín.</p>
+            <p>Gratis y sin registro. Mira en el momento cuántas licitaciones abiertas encajan con tu empresa y su sector.</p>
           </div>
           <div class="step">
             <span class="num">PASO 2</span>
-            <h3>Ve solo lo que encaja contigo</h3>
-            <p>Licitaciones de TED y PLACSP filtradas por tu sector, con organismo, plazo y enlace directo al pliego oficial. Nada de revisar cientos de avisos que no son para ti.</p>
+            <h3>Activa el radar</h3>
+            <p>Elige Radar (12 €/mes) o Pro (49 €/mes), sin permanencia y con 14 días de garantía. Desde ese momento, el radar vigila TED y PLACSP por ti.</p>
           </div>
           <div class="step">
             <span class="num">PASO 3</span>
-            <h3>Decide con IA</h3>
-            <p>Con el plan Pro, la IA lee el pliego y te entrega el veredicto bid/no-bid: qué piden, qué documentos necesitas, cuánto tiempo tienes y qué se adjudicó en licitaciones parecidas antes.</p>
+            <h3>Recibe antes del plazo</h3>
+            <p>Cada día, las nuevas licitaciones de tu sector llegan con su plazo y el motivo por el que encajan contigo. Tú decides a cuáles presentarte — y con el Pro, la IA te ayuda con el bid/no-bid.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ RADAR VS PRO ============ -->
-    <section class="block">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Radar o Pro: elige según cómo licitas</h2>
-          <p>Los dos planes cubren el mismo radar de España y la UE. La diferencia está en la decisión: el Pro añade la IA que lee el pliego por ti y el historial de quién ganó antes.</p>
-        </div>
-        <div class="anchor-band">
-          <div>
-            <h3>El Pro: decidir y presentarte, sin perder horas leyendo pliegos</h3>
-            <p>El Pro cubre lo que una pyme española necesita cada semana — radar con matching por sector, análisis bid/no-bid con IA, historial de adjudicaciones y checklist de documentos — para España y la UE, sin funciones de gran empresa que encarecen el precio.</p>
-          </div>
-          <div class="anchor-price">
-            <span class="big">49 €</span>
-            <span class="per">/mes · Pro · sin permanencia</span>
-          </div>
-        </div>
-        <div class="table-scroll">
-          <table class="compare">
-            <thead>
-              <tr><th scope="col">Qué incluye cada plan</th><th scope="col" class="pro-col">Pro — 49 €/mes</th><th scope="col">Radar — 12 €/mes</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Mercado cubierto</td><td class="pro">España + Unión Europea</td><td>España + Unión Europea</td></tr>
-              <tr><td>Radar con matching por sector (TED + PLACSP)</td><td class="pro"><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td></tr>
-              <tr><td>Alertas de nuevas licitaciones de tu sector</td><td class="pro"><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td></tr>
-              <tr><td>Enlace al pliego oficial en cada ficha</td><td class="pro"><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td></tr>
-              <tr><td>Análisis bid/no-bid con IA que lee el pliego</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
-              <tr><td>Historial de adjudicaciones (quién ganó antes)</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
-              <tr><td>Checklist de documentos por licitación</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
-              <tr><td>Recordatorios de plazo</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
-              <tr><td>Soporte prioritario</td><td class="pro"><span class="yes">Sí</span></td><td><span class="no">No</span></td></tr>
-              <tr><td>Precio y compromiso</td><td class="pro">49 €/mes, sin permanencia</td><td>12 €/mes, sin permanencia</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="compare-note">¿No sabes cuál elegir? Empieza con el Radar para ver cada día qué se licita en tu sector; cuando quieras que la IA lea los pliegos y te diga dónde tienes opciones reales, sube al Pro. Puedes cambiar o cancelar cuando quieras.</p>
-      </div>
-    </section>
-
-    <!-- ============ QUÉ INCLUYE / QUÉ NO ============ -->
+    <!-- ============ LO QUE VAS A CONSEGUIR ============ -->
     <section class="block alt">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Qué entrega el Pro (y qué no, a propósito)</h2>
-          <p>El precio de 49 € es posible porque el Pro se concentra en lo que mueve la aguja para una pyme, y deja fuera lo que solo usa una gran empresa.</p>
+          <h2>Lo que vas a conseguir con el radar</h2>
         </div>
-        <div class="inc-grid">
-          <div class="inc in">
-            <h3>Lo que sí incluye</h3>
-            <ul>
-              <li><span class="mark">✓</span><span><b>Radar con matching por sector</b> — TED + PLACSP filtrados por tu actividad, no por palabras sueltas.</span></li>
-              <li><span class="mark">✓</span><span><b>Bid/no-bid con IA</b> — la IA lee el pliego completo y te dice si merece la pena, y por qué.</span></li>
-              <li><span class="mark">✓</span><span><b>Historial de adjudicaciones</b> — quién ganó licitaciones parecidas antes y por cuánto, con enlace al aviso oficial.</span></li>
-              <li><span class="mark">✓</span><span><b>Checklist de documentos</b> — lo que pide cada pliego, ordenado y con su plazo.</span></li>
-              <li><span class="mark">✓</span><span><b>Recordatorios de plazo</b> — para que ninguna fecha límite te pille fuera.</span></li>
-            </ul>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <h3>Dejar de perder ventas por no enterarte</h3>
+            <p>Si se publica una licitación de tu sector, la ves. Ya no depende de que alguien te lo cuente ni de que ese día miraras el boletín.</p>
           </div>
-          <div class="inc out">
-            <h3>Lo que no incluye (y no pagas)</h3>
-            <ul>
-              <li><span class="mark">—</span><span><b>Gestión de captura enterprise</b> — pipelines y equipos comerciales de grandes contratistas.</span></li>
-              <li><span class="mark">—</span><span><b>Teaming y búsqueda de socios</b> — pensado para grandes consorcios que licitan en equipo.</span></li>
-              <li><span class="mark">—</span><span><b>Integraciones CRM</b> — Salesforce y similares: coste de empresa grande, uso de empresa grande.</span></li>
-              <li><span class="mark">—</span><span><b>Mercados fuera de España y la UE</b> — nuestro radar cubre España y la Unión Europea.</span></li>
-            </ul>
+          <div class="step">
+            <span class="num">2</span>
+            <h3>Ganar tiempo</h3>
+            <p>Nada de revisar portales y boletines uno a uno: el radar lee TED y PLACSP por ti y te entrega solo lo que es de tu sector.</p>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <h3>Presentarte a más, con el plazo en la mano</h3>
+            <p>Con el plazo visible desde el primer día, decides con calma a qué licitaciones ir — en vez de correr cuando ya es tarde.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA CUENTA DEL PRECIO ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="math-band">
+          <h3>Haz la cuenta con una sola licitación</h3>
+          <p>Gana una licitación de 20.000 € y, con un margen del 10 %, te quedan 2.000 €. A 49 €/mes, eso paga <b>40 meses de Pro</b> — más de 3 años de radar, cubiertos por un solo contrato.</p>
+          <div class="math-flow">
+            <span><b class="mono">20.000 €</b><small>una licitación que ganas</small></span>
+            <span class="arrow">→</span>
+            <span><b class="mono">2.000 €</b><small>margen del 10 %</small></span>
+            <span class="arrow">→</span>
+            <span><b class="mono">40 meses</b><small>de Pro a 49 €/mes</small></span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ PLANES ============ -->
-    <section class="block" id="planes">
+    <section class="block alt" id="planes">
       <div class="wrap">
         <div class="sec-head">
           <h2>Dos planes, sin permanencia</h2>
@@ -604,12 +727,16 @@
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="block alt">
+    <section class="block">
       <div class="wrap">
         <div class="sec-head">
           <h2>Preguntas frecuentes</h2>
         </div>
         <div class="faq">
+          <details>
+            <summary>TED y PLACSP son públicos y gratis. ¿Por qué pagar?</summary>
+            <p>Porque en TED y en la PLACSP buscas tú: portal por portal, entre cientos de avisos que no son de lo tuyo, y con suerte llegas antes de que cierre el plazo. El radar lee las dos fuentes por ti, cada día, y te entrega solo las licitaciones de tu sector, con su plazo y el motivo por el que encajan con tu empresa — antes de que cierren. No pagas por el dato, que es público: pagas por no tener que buscarlo.</p>
+          </details>
           <details>
             <summary>¿De dónde salen los datos?</summary>
             <p>De las dos fuentes oficiales de contratación pública: TED (Tenders Electronic Daily, el boletín de licitaciones de la Unión Europea) y PLACSP (la Plataforma de Contratación del Sector Público de España). Cada ficha del radar enlaza a la publicación oficial, para que puedas verificarlo todo en la fuente.</p>
@@ -847,16 +974,16 @@
           if (!b.d) return -1;
           return a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
         });
-        var shown = list.slice(0, 5);
+        var shown = list.slice(0, 2);
         var html = '<p class="results-head">Para el NIF <b class="mono">' + esc(check.v) + "</b> · sector <b>" +
-          esc(SECTOR_NAMES[sector]) + "</b>: <b>" + list.length + "</b> licitaciones abiertas en la muestra de TED del 4 dic 2026. Estas son las de plazo más cercano:</p>";
+          esc(SECTOR_NAMES[sector]) + "</b>: <b>" + list.length + "</b> licitaciones abiertas coinciden con tu sector en la muestra de TED del 4 dic 2026. Tu muestra gratuita, por plazo más cercano:</p>";
         for (var i = 0; i < shown.length; i++) {
           var t = shown[i];
           html += '<div class="result-item"><h3>' + esc(t.t) + '</h3><p class="meta">' + esc(t.b) +
             ' · TED ' + t.n + '</p><div class="row">' + chipFor(t.d) +
             '<a class="official" href="' + t.u + '" target="_blank" rel="noopener">Ver aviso y pliego oficial →</a></div></div>';
         }
-        html += '<p class="more">Esto es una muestra de un solo día de publicación. El radar completo vigila TED y PLACSP a diario: 1.269 avisos activos en la última consulta verificada (6 dic 2026).</p>';
+        html += '<div class="locked"><p><b>Esto es la muestra gratuita</b>, de un solo día de publicación. La lista completa de tu sector, las alertas diarias, el análisis bid/no-bid y el historial de quién ganó antes son para suscriptores.</p><a class="btn btn-navy" href="#planes">Ver los planes — desde 12 €/mes</a></div>';
         box.innerHTML = html;
         box.classList.add("show");
         box.scrollIntoView({ behavior: "smooth", block: "nearest" });
