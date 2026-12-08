@@ -13,51 +13,56 @@
     <style>
       :root {
         color-scheme: light;
-        --bg: #ffffff;
-        --bg-soft: #f1f4f7;
+        --bg: #edf1f3;
+        --section: #ffffff;
         --surface: #ffffff;
-        --ink: #0e1c2b;
-        --ink-2: #3d4f61;
-        --ink-3: #63768a;
-        --line: #d8e0e8;
+        --ink: #0c1f33;
+        --ink-2: #43596d;
+        --ink-3: #6d8296;
+        --line: #d6dfe6;
+        --input-line: #93a9bc;
         --navy: #0b2138;
         --navy-2: #10304f;
         --on-navy: #eef4fa;
         --on-navy-2: #b9cbdd;
         --amber: #e79b1e;
-        --amber-ink: #8a5a05;
+        --amber-ink: #96650a;
         --amber-soft: #fdf3e0;
-        --red: #b3261e;
+        --red: #c22f27;
         --red-soft: #fbeae9;
-        --green: #177245;
-        --green-soft: #e5f4ec;
+        --green: #1a7a4a;
+        --green-solid: #177245;
+        --green-soft: #e4f3ea;
         --focus: #1463c3;
-        --shadow: 0 18px 44px rgba(11, 33, 56, .14);
+        --shadow: 0 16px 40px rgba(11, 33, 56, .13);
         --radius: 14px;
+        --hero-bg: #edf1f3;
+        --hero-ink: #0c1f33;
+        --hero-sub: #43596d;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           color-scheme: dark;
-          --bg: #0c141d;
-          --bg-soft: #101c29;
+          --bg: #0a141e;
+          --section: #0e1c29;
           --surface: #13222f;
           --ink: #e9f0f7;
           --ink-2: #b7c6d4;
           --ink-3: #8496a8;
           --line: #26394c;
+          --input-line: #3d5a75;
           --navy: #081726;
           --navy-2: #0d2438;
-          --on-navy: #eef4fa;
-          --on-navy-2: #a9bfd2;
-          --amber: #f0aa2e;
           --amber-ink: #f5c66b;
           --amber-soft: #2c2310;
-          --red: #ff9d94;
           --red-soft: #3a1d1a;
           --green: #6fd598;
           --green-soft: #14301f;
           --focus: #7db4f0;
-          --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+          --shadow: 0 16px 40px rgba(0, 0, 0, .45);
+          --hero-bg: #081726;
+          --hero-ink: #eef4fa;
+          --hero-sub: #a9bfd2;
         }
       }
       * { box-sizing: border-box; }
@@ -81,99 +86,126 @@
 
       /* ---------- source strip ---------- */
       .src-strip {
-        background: var(--navy); color: var(--on-navy-2);
-        font-size: .8rem; padding: 8px 0;
+        background: var(--section); color: var(--ink-2);
+        font-size: .8rem; padding: 8px 0; border-bottom: 1px solid var(--line);
       }
       .src-strip .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
-      .src-strip b { color: var(--on-navy); font-weight: 600; }
+      .src-strip b { color: var(--ink); font-weight: 600; }
       .src-strip .dot { color: var(--amber); }
 
       /* ---------- hero ---------- */
-      .hero {
-        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 78%);
-        color: var(--on-navy);
-        padding: 52px 0 60px;
+      .hero { background: var(--hero-bg); color: var(--hero-ink); padding: 26px 0 64px; }
+      .brand { display: flex; align-items: center; gap: 9px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; margin: 0 0 40px; }
+      .brand .brand-dot {
+        width: 15px; height: 15px; border-radius: 50%; flex: none;
+        border: 4px solid var(--amber); background: transparent;
       }
-      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: start; }
+      .brand .brand-amber { color: var(--amber-ink); }
+      .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: start; }
+      .counter-line { display: flex; align-items: center; gap: 9px; font-size: 1rem; font-weight: 700; margin: 0 0 18px; }
+      .counter-line .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green-solid); flex: none; }
       .hero h1 {
-        font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; font-weight: 900;
-        letter-spacing: -.015em; margin: 0 0 18px;
+        font-size: clamp(2.15rem, 4.8vw, 3.35rem); line-height: 1.07; font-weight: 900;
+        letter-spacing: -.02em; margin: 0 0 18px;
       }
-      .hero h1 .hl { color: var(--amber); }
-      .hero .sub { font-size: 1.08rem; color: var(--on-navy-2); margin: 0 0 26px; max-width: 34rem; }
-      .hero-points { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
-      .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-size: .98rem; }
-      .hero-points .tick {
-        flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
-        background: var(--amber); color: #231a02; display: grid; place-items: center;
-        font-size: .8rem; font-weight: 800;
-      }
-      .hero-stats { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 30px; }
-      .hero-stats .stat b { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
-      .hero-stats .stat span { font-size: .8rem; color: var(--on-navy-2); }
+      .hero h1 .hl { color: var(--amber-ink); }
+      @media (prefers-color-scheme: light) { .hero h1 .hl { color: #d97e06; } }
+      .hero .sub { font-size: 1.13rem; color: var(--hero-sub); margin: 0 0 26px; max-width: 32rem; }
 
-      /* ---------- consulta card ---------- */
-      .consulta {
-        background: var(--surface); color: var(--ink);
-        border-radius: var(--radius); box-shadow: var(--shadow);
-        padding: 24px; border-top: 5px solid var(--amber);
+      /* form inline, como en la referencia */
+      .hero-form .form-title { font-size: 1.02rem; font-weight: 800; margin: 0 0 4px; }
+      .hero-form .lead { color: var(--hero-sub); font-size: .93rem; margin: 0 0 16px; max-width: 32rem; }
+      .hero-form label { display: block; font-size: .88rem; font-weight: 700; color: var(--hero-ink); margin: 14px 0 6px; }
+      .hero-form input, .hero-form select {
+        width: 100%; font: inherit; font-size: 1.05rem; padding: 13px 14px;
+        border: 1.5px solid var(--input-line); border-radius: 10px; background: var(--surface); color: var(--ink);
       }
-      .consulta h2 { font-size: 1.25rem; margin: 0 0 4px; font-weight: 800; letter-spacing: -.01em; }
-      .consulta .lead { color: var(--ink-2); font-size: .92rem; margin: 0 0 16px; }
-      .consulta label { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 6px; }
-      .consulta input, .consulta select {
-        width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px;
-        border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink);
-      }
-      .consulta input::placeholder { color: var(--ink-3); }
+      .hero-form input::placeholder { color: var(--ink-3); }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         font: inherit; font-weight: 700; border: 0; cursor: pointer; text-decoration: none;
-        border-radius: 9px; padding: 12px 20px; min-height: 3rem;
+        border-radius: 10px; padding: 13px 22px; min-height: 3.1rem;
       }
-      .btn-amber { background: var(--amber); color: #231a02; width: 100%; margin-top: 18px; font-size: 1.02rem; }
+      .btn-amber { background: var(--amber); color: #231a02; }
       .btn-amber:hover { filter: brightness(1.06); }
-      .btn-ghost { background: transparent; color: var(--on-navy); border: 1.5px solid var(--on-navy-2); }
+      .btn-form { width: 100%; margin-top: 18px; font-size: 1.05rem; }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink-3); }
       .btn-navy { background: var(--navy); color: #fff; }
       @media (prefers-color-scheme: dark) { .btn-navy { background: var(--amber); color: #231a02; } }
-      .consulta .fineprint { font-size: .8rem; color: var(--ink-3); margin: 12px 0 0; text-align: center; }
+      .check-row { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; }
+      .check-row li { font-weight: 700; font-size: .95rem; display: flex; gap: 7px; align-items: center; }
+      .check-row .ck { color: var(--green); font-weight: 900; }
+      .hero-note { font-size: .88rem; color: var(--hero-sub); margin: 14px 0 0; }
+      .counter-note { font-size: .78rem; color: var(--hero-sub); margin: 6px 0 0; }
       .form-error {
         display: none; margin-top: 14px; background: var(--red-soft); color: var(--red);
         border-radius: 9px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
       }
+      @media (prefers-color-scheme: dark) { .form-error { color: #ff9d94; } }
       .form-error.show { display: block; }
-      .results { margin-top: 18px; display: none; }
+      .results { margin-top: 20px; display: none; }
       .results.show { display: block; }
       .results-head { font-size: .95rem; margin: 0 0 10px; }
       .results-head b { color: var(--amber-ink); }
       .result-item {
         border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
-        background: var(--bg);
+        background: var(--surface);
       }
       .result-item h3 { font-size: .95rem; margin: 0 0 4px; line-height: 1.35; font-weight: 700; }
       .result-item .meta { font-size: .82rem; color: var(--ink-2); margin: 0; }
       .result-item .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; }
       .deadline-chip {
         font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600;
-        background: var(--red-soft); color: var(--red); border-radius: 999px; padding: 3px 10px;
+        background: var(--red); color: #fff; border-radius: 999px; padding: 3px 10px;
       }
-      .deadline-chip.ok { background: var(--green-soft); color: var(--green); }
+      .deadline-chip.ok { background: var(--green-solid); }
       .result-item a.official { font-size: .85rem; font-weight: 700; }
       .results .more { font-size: .85rem; color: var(--ink-2); margin: 4px 0 0; }
+      .locked { margin-top: 6px; background: var(--amber-soft); border-radius: 10px; padding: 14px; }
+      .locked p { margin: 0 0 12px; font-size: .9rem; }
+      .locked .btn { width: 100%; }
+
+      /* teléfono de la entrega diaria */
+      .phone-col { display: flex; flex-direction: column; align-items: center; }
+      .phone {
+        width: min(330px, 92%); background: #0a0e13; border-radius: 46px; padding: 11px;
+        box-shadow: 0 24px 50px rgba(11, 33, 56, .28);
+      }
+      .phone-screen { background: #ece8dc; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; min-height: 500px; }
+      .phone-head { background: var(--navy); color: #fff; padding: 18px 18px 13px; display: flex; gap: 11px; align-items: center; }
+      .phone-head .avatar {
+        width: 36px; height: 36px; border-radius: 50%; background: var(--amber); color: #231a02;
+        display: grid; place-items: center; font-weight: 900; font-size: 1rem; flex: none;
+      }
+      .phone-head b { font-size: .95rem; display: block; line-height: 1.2; }
+      .phone-head small { color: #b9cbdd; font-size: .74rem; }
+      .phone-body { padding: 16px 14px; display: grid; gap: 10px; align-content: start; flex: 1; }
+      .bubble {
+        background: #fff; border-radius: 10px; padding: 10px 12px; font-size: .85rem;
+        color: #22303c; line-height: 1.45; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); max-width: 94%;
+      }
+      .bubble.hl { background: #fdf3e0; }
+      .phone-cta {
+        margin: 0 14px 16px; background: #fff; border-radius: 10px; text-align: center;
+        padding: 11px; color: var(--focus); font-weight: 700; font-size: .9rem;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, .08);
+      }
+      .phone-caption { text-align: center; font-size: .8rem; color: var(--hero-sub); margin: 12px 0 0; }
 
       /* ---------- sections ---------- */
-      section.block { padding: 58px 0; }
-      section.block.alt { background: var(--bg-soft); }
-      .sec-head { max-width: 46rem; margin-bottom: 30px; }
-      .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; margin: 0 0 10px; line-height: 1.15; }
-      .sec-head p { color: var(--ink-2); margin: 0; font-size: 1.02rem; }
+      section.block { padding: 64px 0; }
+      section.block.white { background: var(--section); }
+      .sec-head { max-width: 46rem; margin-bottom: 32px; }
+      .sec-head h2 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); font-weight: 900; letter-spacing: -.02em; margin: 0 0 12px; line-height: 1.12; }
+      .sec-head p { color: var(--ink-2); margin: 0; font-size: 1.05rem; }
 
       /* tender cards */
       .tender-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .tender {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 18px; display: flex; flex-direction: column; gap: 8px;
+        padding: 20px; display: flex; flex-direction: column; gap: 8px;
       }
+      .tender.featured { border: 1.5px solid var(--amber); }
       .tender .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
       .sector-tag {
         font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
@@ -184,183 +216,171 @@
         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .tender .buyer { font-size: .85rem; color: var(--ink-2); margin: 0;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .tender .value-line { font-size: .88rem; color: var(--ink-2); margin: 0; }
       .tender .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-top: 6px; }
       .tender a.official { font-size: .85rem; font-weight: 700; margin-left: auto; }
       .proof-note { margin-top: 18px; font-size: .88rem; color: var(--ink-2); max-width: 52rem; }
 
-      /* steps */
-      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-      .step .num {
-        font-family: "IBM Plex Mono", monospace; font-size: .85rem; font-weight: 600;
-        color: var(--amber-ink); background: var(--amber-soft); border-radius: 8px;
-        display: inline-block; padding: 4px 10px; margin-bottom: 12px;
+      /* pasos de estado (Pasaron sin ti) */
+      .status-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 22px; padding: 0; }
+      .status-steps li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+      .status-steps .st-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); color: var(--ink-2); display: grid; place-items: center; font-weight: 800; font-size: .85rem; border: 1.5px solid var(--line); }
+      .status-steps li.done { border-color: var(--green); }
+      .status-steps li.done .st-mark { background: var(--green-solid); border-color: var(--green-solid); color: #fff; }
+      .status-steps b { display: block; font-size: .95rem; line-height: 1.25; }
+      .status-steps small { color: var(--ink-2); font-size: .8rem; line-height: 1.35; display: block; margin-top: 2px; }
+      .loss-line { font-size: 1.18rem; margin: 0 0 14px; }
+      .loss-points { margin: 0; padding-left: 1.25em; color: var(--ink-2); display: grid; gap: 6px; max-width: 52rem; }
+
+      /* lista con checks (Conoce el radar / beneficios) */
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; max-width: 62rem; }
+      .check-list li { display: flex; gap: 12px; align-items: flex-start; }
+      .check-list .ck {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 2px;
+        background: var(--green-soft); color: var(--green); display: grid; place-items: center;
+        font-weight: 900; font-size: .9rem;
       }
+      .check-list h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+      .check-list p { margin: 0; color: var(--ink-2); font-size: .97rem; }
+      .check-list .tag {
+        font-family: "IBM Plex Mono", monospace; font-size: .72rem; font-weight: 600;
+        color: var(--amber-ink); letter-spacing: .05em; display: block; margin-bottom: 3px;
+      }
+      .benefit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 56rem; }
+      .benefit-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.03rem; }
+      .benefit-list .ck { color: var(--green); font-weight: 900; flex: none; font-size: 1.1rem; line-height: 1.4; }
+      .benefit-list b.lead { color: var(--amber-ink); }
+      .benefit-list span.txt { color: var(--ink-2); }
+
+      /* Basta de… : tarjetas 2×2 con ✕ roja */
+      .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 62rem; }
+      .pain-card {
+        display: flex; gap: 13px; align-items: flex-start; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+        font-size: 1.02rem; font-weight: 700; line-height: 1.4;
+      }
+      .pain-card .x {
+        flex: none; width: 27px; height: 27px; border-radius: 50%; background: var(--red);
+        color: #fff; display: grid; place-items: center; font-weight: 900; font-size: .92rem; margin-top: 1px;
+      }
+
+      /* casos reales */
+      .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .case { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .case-place { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--amber-ink); margin: 0 0 8px; }
+      .case h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.3; font-weight: 800; }
+      .case-amount { font-size: 1.85rem; font-weight: 700; margin: 0 0 10px; line-height: 1.1; color: var(--amber-ink); }
+      .case-amount span { font-size: .85rem; color: var(--ink-2); font-family: "Archivo", sans-serif; font-weight: 600; }
+      .case p { color: var(--ink-2); margin: 0; font-size: .95rem; }
+      .case p.case-place { color: var(--amber-ink); }
+      .case p.case-amount { color: var(--amber-ink); }
+
+      /* El dato es público: dos tarjetas de cifra */
+      .dato-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 62rem; }
+      .stat-card { border-radius: var(--radius); padding: 26px; background: var(--surface); border: 1px solid var(--line); }
+      .stat-card .s-label { font-family: "IBM Plex Mono", monospace; font-size: .74rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+      .stat-card .s-num { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; color: var(--ink-3); }
+      .stat-card p.s-text { margin: 0; color: var(--ink-2); font-size: .98rem; }
+      .stat-card.navy { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+      .stat-card.navy .s-label { color: var(--on-navy-2); }
+      .stat-card.navy .s-num { color: #fff; }
+      .stat-card.navy p.s-text { color: var(--on-navy-2); }
+
+      /* Cómo funciona: tarjetas con número */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .step .num {
+        width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff;
+        display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; margin-bottom: 14px;
+      }
+      @media (prefers-color-scheme: dark) { .step .num { background: var(--amber); color: #231a02; } }
       .step h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; }
       .step p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+      .steps-cta { margin-top: 22px; }
 
-      /* anchor + compare */
-      .anchor-band {
-        background: var(--navy); color: var(--on-navy); border-radius: var(--radius);
-        padding: 28px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
-        margin-bottom: 26px;
+      /* garantía */
+      .guarantee-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px; display: flex; gap: 26px; align-items: center; max-width: 62rem;
       }
-      .anchor-band h3 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
-      .anchor-band p { margin: 0; color: var(--on-navy-2); font-size: .95rem; max-width: 38rem; }
-      .anchor-price { text-align: right; }
-      .anchor-price .strike { display: block; font-size: 1rem; color: var(--on-navy-2); }
-      .anchor-price .strike s { text-decoration-thickness: 2px; text-decoration-color: var(--amber); }
-      .anchor-price .big { display: block; font-size: 2.6rem; font-weight: 900; color: var(--amber); line-height: 1; }
-      .anchor-price .per { font-size: .85rem; color: var(--on-navy-2); }
-      .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-      table.compare { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
-      table.compare th, table.compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-      table.compare thead th { background: var(--bg-soft); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
-      table.compare thead th.pro-col { color: var(--amber-ink); }
-      table.compare tbody tr:last-child td { border-bottom: 0; }
-      table.compare td.pro { font-weight: 700; }
-      .yes { color: var(--green); font-weight: 700; }
-      .no { color: var(--ink-3); }
-      .compare-note { font-size: .85rem; color: var(--ink-2); margin-top: 12px; max-width: 52rem; }
+      .guarantee-card .seal {
+        flex: none; width: 104px; height: 104px; border-radius: 50%;
+        border: 2.5px solid var(--green); color: var(--green);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      }
+      .guarantee-card .seal b { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+      .guarantee-card .seal span { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-top: 3px; }
+      .guarantee-card p { margin: 0; font-size: 1rem; color: var(--ink-2); }
+      .guarantee-card p b { color: var(--ink); font-size: 1.06rem; }
 
-      /* includes */
-      .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .inc { border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); background: var(--surface); }
-      .inc.in { border-top: 5px solid var(--green); }
-      .inc.out { border-top: 5px solid var(--ink-3); }
-      .inc h3 { margin: 0 0 14px; font-size: 1.1rem; font-weight: 800; }
-      .inc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-      .inc li { display: flex; gap: 10px; font-size: .95rem; color: var(--ink-2); }
-      .inc li b { color: var(--ink); }
-      .inc .mark { flex: none; font-weight: 800; }
-      .inc.in .mark { color: var(--green); }
-      .inc.out .mark { color: var(--ink-3); }
-
-      /* plans */
-      .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
-      .plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
-      .plan.featured { border-color: var(--amber); box-shadow: var(--shadow); position: relative; }
+      /* precios: cuenta a la izquierda, planes a la derecha */
+      .price-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: start; }
+      .price-left h2 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); font-weight: 900; letter-spacing: -.02em; margin: 0 0 12px; line-height: 1.12; }
+      .price-left .sub { color: var(--ink-2); margin: 0 0 28px; font-size: 1.05rem; }
+      .price-left h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 14px; }
+      .math-rows { border-top: 1px solid var(--line); }
+      .mrow {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding: 13px 0; border-bottom: 1px dotted var(--ink-3); font-size: 1rem; color: var(--ink-2);
+      }
+      .mrow b { font-size: 1.2rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+      .mrow.total { border-bottom: 0; border-top: 4px double var(--ink); margin-top: -1px; color: var(--ink); font-weight: 700; }
+      .mrow.total b { color: var(--amber-ink); font-size: 1.35rem; }
+      .math-note { color: var(--ink-2); font-size: .98rem; margin: 14px 0 0; }
+      .math-note b { color: var(--amber-ink); }
+      .plans-col { display: grid; gap: 18px; }
+      .plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
+      .plan.featured { border: 2px solid var(--navy); position: relative; }
+      @media (prefers-color-scheme: dark) { .plan.featured { border-color: var(--amber); } }
       .plan .badge {
         position: absolute; top: -13px; left: 24px; background: var(--amber); color: #231a02;
         font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
         border-radius: 999px; padding: 4px 12px;
       }
-      .plan h3 { margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-2); }
+      .plan h3 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); }
       .plan .price { margin: 10px 0 2px; font-size: 2.7rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
       .plan .price small { font-size: 1rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
-      .plan .who { color: var(--ink-2); font-size: .92rem; margin: 6px 0 18px; }
-      .plan ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; }
-      .plan li { display: flex; gap: 9px; font-size: .95rem; }
-      .plan li .tick { color: var(--green); font-weight: 800; flex: none; }
+      .plan .who { color: var(--ink-2); font-size: .92rem; margin: 6px 0 8px; }
+      .plan ul { list-style: none; margin: 6px 0 20px; padding: 0; }
+      .plan li { display: flex; gap: 9px; font-size: .95rem; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .plan li:last-child { border-bottom: 0; }
+      .plan li .tick { color: var(--green); font-weight: 900; flex: none; }
       .plan .btn { margin-top: auto; width: 100%; }
-      .guarantee {
-        margin-top: 20px; background: var(--green-soft); border-radius: var(--radius);
-        padding: 20px 24px; display: flex; gap: 16px; align-items: center;
-      }
-      .guarantee .seal {
-        flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--green);
-        color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; text-align: center; line-height: 1.05;
-      }
-      .guarantee p { margin: 0; font-size: .98rem; }
-      .guarantee p b { font-size: 1.05rem; }
 
       /* FAQ */
-      .faq { max-width: 52rem; }
-      .faq details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 10px; }
-      .faq summary { cursor: pointer; font-weight: 700; padding: 14px 18px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+      .faq-wrap { max-width: 760px; margin: 0 auto; }
+      .faq-wrap .sec-head { margin-bottom: 26px; }
+      .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
+      .faq summary { cursor: pointer; font-weight: 700; padding: 15px 18px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
       .faq summary::-webkit-details-marker { display: none; }
       .faq summary::after { content: "+"; font-size: 1.3rem; font-weight: 800; color: var(--amber-ink); flex: none; }
       .faq details[open ] summary::after { content: "–"; }
       .faq details p { margin: 0; padding: 0 18px 16px; color: var(--ink-2); font-size: .95rem; }
 
       /* final CTA */
-      .final {
-        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 80%);
-        color: var(--on-navy); padding: 58px 0;
-      }
-      .final h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; margin: 0 0 10px; letter-spacing: -.015em; line-height: 1.15; }
-      .final p { color: var(--on-navy-2); margin: 0 0 24px; max-width: 40rem; }
+      .final { padding: 64px 0; }
+      .final h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 900; margin: 0 0 12px; letter-spacing: -.02em; line-height: 1.14; max-width: 46rem; }
+      .final p { color: var(--ink-2); margin: 0 0 24px; max-width: 40rem; font-size: 1.03rem; }
       .final-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-      .final .member-note { font-size: .85rem; color: var(--on-navy-2); margin-top: 14px; min-height: 1.2em; }
+      .final .member-note { font-size: .88rem; color: var(--ink-2); margin-top: 14px; min-height: 1.2em; }
 
-      footer.site { padding: 30px 0 40px; font-size: .85rem; color: var(--ink-3); }
+      footer.site { padding: 30px 0 40px; font-size: .85rem; color: var(--ink-3); border-top: 1px solid var(--line); }
       footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; }
       footer.site b { color: var(--ink-2); }
 
-
-      /* ---------- estructura LicitaCerta: contador, pasos, casos, cuenta ---------- */
-      .counter-line { font-size: 1.02rem; color: var(--on-navy-2); margin: 0 0 16px; }
-      .counter-num { font-size: 2.1rem; font-weight: 700; color: var(--amber); vertical-align: -5px; margin-right: 8px; line-height: 1; }
-      .counter-note { font-size: .78rem; color: var(--on-navy-2); margin: 14px 0 0; }
-      .hero-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; }
-      .hero-badges li { border: 1.5px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: .88rem; }
-      .hero-note { font-size: .88rem; color: var(--on-navy); margin: 14px 0 0; font-weight: 600; }
-      .status-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 22px; padding: 0; }
-      .status-steps li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
-      .status-steps .st-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-soft); color: var(--ink-2); display: grid; place-items: center; font-weight: 800; font-size: .85rem; border: 1.5px solid var(--line); }
-      .status-steps li.done { border-color: var(--green); }
-      .status-steps li.done .st-mark { background: var(--green); border-color: var(--green); color: #fff; }
-      .status-steps b { display: block; font-size: .95rem; line-height: 1.25; }
-      .status-steps small { color: var(--ink-2); font-size: .8rem; line-height: 1.35; display: block; margin-top: 2px; }
-      .loss-line { font-size: 1.18rem; margin: 0 0 14px; }
-      .loss-points { margin: 0; padding-left: 1.25em; color: var(--ink-2); display: grid; gap: 6px; max-width: 52rem; }
-      .pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 52rem; }
-      .pain-list li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 1.02rem; font-weight: 600; }
-      .pain-list .x { color: var(--red); font-weight: 900; flex: none; }
-      .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .case { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-      .case-place { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--amber-ink); margin: 0 0 8px; }
-      .case h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.3; font-weight: 800; }
-      .case-amount { font-size: 1.7rem; font-weight: 700; margin: 0 0 10px; line-height: 1.1; }
-      .case-amount span { font-size: .85rem; color: var(--ink-2); font-family: "Archivo", sans-serif; font-weight: 600; }
-      .case p { color: var(--ink-2); margin: 0; font-size: .95rem; }
-      .case p.case-place, .case p.case-amount { color: inherit; }
-      .case p.case-place { color: var(--amber-ink); }
-      .dato-band { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 30px; }
-      .dato-band h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.015em; }
-      .dato-band p { margin: 0; color: var(--on-navy-2); max-width: 46rem; font-size: 1.02rem; }
-      .math-band { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 28px 30px; }
-      .math-band h3 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
-      .math-band p { margin: 0; color: var(--on-navy-2); font-size: 1rem; max-width: 44rem; }
-      .math-band p b { color: var(--amber); }
-      .math-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
-      .math-flow > span b { display: block; font-size: 1.45rem; font-weight: 700; color: var(--amber); line-height: 1.1; }
-      .math-flow > span small { color: var(--on-navy-2); font-size: .82rem; display: block; }
-      .math-flow .arrow { color: var(--amber); font-size: 1.3rem; font-weight: 800; }
-      .tender.featured { border: 1.5px solid var(--amber); }
-      .tender .value-line { font-size: .88rem; color: var(--ink-2); margin: 0; }
-      .locked { margin-top: 6px; background: var(--amber-soft); border-radius: 10px; padding: 14px; }
-      .locked p { margin: 0 0 12px; font-size: .9rem; }
-      .locked .btn { width: 100%; }
-      @media (max-width: 900px) { .status-steps { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 620px) {
-        .status-steps, .case-grid { grid-template-columns: 1fr; }
-        .dato-band, .math-band { padding: 22px; }
-      }
-
       @media (max-width: 900px) {
-        .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 36px; }
         .tender-grid, .steps { grid-template-columns: 1fr 1fr; }
-        .anchor-band { grid-template-columns: 1fr; }
-        .anchor-price { text-align: left; }
+        .status-steps { grid-template-columns: 1fr 1fr; }
+        .price-grid { grid-template-columns: 1fr; gap: 30px; }
       }
       @media (max-width: 620px) {
-        .tender-grid, .steps, .inc-grid, .plans { grid-template-columns: 1fr; }
-        section.block { padding: 42px 0; }
-        .hero { padding: 38px 0 44px; }
-        .consulta { padding: 20px 16px; }
-        .guarantee { flex-direction: column; align-items: flex-start; }
-        /* Comparativa apilada: cada fila se lee como una mini-ficha */
-        .table-scroll { overflow-x: visible; }
-        table.compare { min-width: 0; font-size: .92rem; }
-        table.compare thead { display: none; }
-        table.compare, table.compare tbody, table.compare tr, table.compare td { display: block; width: 100%; }
-        table.compare tr { padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
-        table.compare tbody tr:last-child { border-bottom: 0; }
-        table.compare td { border-bottom: 0; padding: 2px 16px; }
-        table.compare td:first-child { font-weight: 800; padding-top: 4px; padding-bottom: 4px; }
-        table.compare td.pro::before { content: "Pro · "; color: var(--amber-ink); font-weight: 800; }
-        table.compare td:not(.pro):not(:first-child)::before { content: "Radar · "; color: var(--ink-3); font-weight: 700; }
+        .tender-grid, .steps, .check-list, .pain-grid, .case-grid, .dato-stats, .status-steps { grid-template-columns: 1fr; }
+        section.block, .final { padding: 44px 0; }
+        .hero { padding: 20px 0 46px; }
+        .brand { margin-bottom: 30px; }
+        .guarantee-card { flex-direction: column; align-items: flex-start; padding: 22px; }
+        .phone-screen { min-height: 0; }
       }
     </style>
   </head>
@@ -378,52 +398,70 @@
 
     <!-- ============ HERO + CONSULTA ============ -->
     <header class="hero" id="consulta">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="counter-line"><span class="counter-num mono">1.269</span> licitaciones abiertas ahora en España*</p>
-          <h1>Vende al gobierno sin buscar pliegos: <span class="hl">las licitaciones de tu empresa llegan cada día</span></h1>
-          <p class="sub">Escribe tu NIF y mira ahora, gratis, las que están abiertas para ti.</p>
-          <ul class="hero-badges">
-            <li>Gratis</li>
-            <li>Sin registro</li>
-            <li>Resultado al instante</li>
-          </ul>
-          <p class="hero-note">Datos públicos: tu NIF no se convierte en registro.</p>
-          <p class="counter-note">*1.269 avisos activos de licitación en España en la consulta oficial a TED, verificada el 6 de diciembre de 2026.</p>
-        </div>
+      <div class="wrap">
+        <p class="brand"><span class="brand-dot"></span>Radar de&nbsp;<span class="brand-amber">Licitaciones</span></p>
+        <div class="hero-grid">
+          <div>
+            <p class="counter-line"><span class="live-dot"></span>1.269 licitaciones abiertas ahora en España*</p>
+            <h1>Vende al gobierno sin buscar pliegos: <span class="hl">las licitaciones de tu empresa llegan cada día</span></h1>
+            <p class="sub">Escribe tu NIF y mira ahora, gratis, las que están abiertas para ti.</p>
 
-        <div class="consulta" aria-label="Consulta gratuita por NIF">
-          <h2>Consulta gratis con tu NIF</h2>
-          <p class="lead">Elige tu sector y mira ahora mismo cuántas licitaciones abiertas encajan con tu empresa — con una muestra gratuita.</p>
-          <form id="nif-form" novalidate>
-            <label for="nif">NIF de tu empresa</label>
-            <input id="nif" name="nif" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
-                   placeholder="Ej.: B87654323" maxlength="9" />
-            <label for="sector">Tu sector</label>
-            <select id="sector" name="sector">
-              <option value="construccion">Construcción y obras</option>
-              <option value="sanidad">Sanidad y material médico</option>
-              <option value="limpieza">Limpieza, residuos y mantenimiento</option>
-              <option value="informatica">Informática y tecnología</option>
-              <option value="transporte">Transporte y vehículos</option>
-              <option value="energia">Energía, agua y medio ambiente</option>
-              <option value="profesionales">Servicios profesionales y seguridad</option>
-              <option value="hosteleria">Hostelería y restauración</option>
-              <option value="textil">Textil y vestuario laboral</option>
-              <option value="equipamiento">Equipamiento y mobiliario</option>
-              <option value="todas">Otro sector — muéstrame todas</option>
-            </select>
-            <button class="btn btn-amber" type="submit">Ver mis licitaciones gratis</button>
-            <p class="form-error" id="form-error" role="alert"></p>
-            <p class="fineprint">Datos públicos: tu NIF no se convierte en registro. Nada se envía ni se guarda al hacer esta consulta.</p>
-          </form>
-          <div class="results" id="results" aria-live="polite"></div>
+            <form class="hero-form" id="nif-form" novalidate>
+              <p class="form-title">Consulta gratis con tu NIF</p>
+              <p class="lead">Elige tu sector y mira ahora mismo cuántas licitaciones abiertas encajan con tu empresa — con una muestra gratuita.</p>
+              <label for="nif">NIF de tu empresa</label>
+              <input id="nif" name="nif" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+                     placeholder="Ej.: B87654323" maxlength="9" />
+              <label for="sector">Tu sector</label>
+              <select id="sector" name="sector">
+                <option value="construccion">Construcción y obras</option>
+                <option value="sanidad">Sanidad y material médico</option>
+                <option value="limpieza">Limpieza, residuos y mantenimiento</option>
+                <option value="informatica">Informática y tecnología</option>
+                <option value="transporte">Transporte y vehículos</option>
+                <option value="energia">Energía, agua y medio ambiente</option>
+                <option value="profesionales">Servicios profesionales y seguridad</option>
+                <option value="hosteleria">Hostelería y restauración</option>
+                <option value="textil">Textil y vestuario laboral</option>
+                <option value="equipamiento">Equipamiento y mobiliario</option>
+                <option value="todas">Otro sector — muéstrame todas</option>
+              </select>
+              <button class="btn btn-amber btn-form" type="submit">Ver mis licitaciones gratis</button>
+              <p class="form-error" id="form-error" role="alert"></p>
+            </form>
+            <ul class="check-row">
+              <li><span class="ck">✓</span> Gratis</li>
+              <li><span class="ck">✓</span> Sin registro</li>
+              <li><span class="ck">✓</span> Resultado al instante</li>
+            </ul>
+            <p class="hero-note">Datos públicos: tu NIF no se convierte en registro. Nada se envía ni se guarda al hacer esta consulta.</p>
+            <p class="counter-note">*1.269 avisos activos de licitación en España en la consulta oficial a TED, verificada el 6 de diciembre de 2026.</p>
+            <div class="results" id="results" aria-live="polite"></div>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="phone-head">
+                  <span class="avatar">R</span>
+                  <span><b>Radar de Licitaciones</b><small>Tu entrega de hoy</small></span>
+                </div>
+                <div class="phone-body">
+                  <p class="bubble hl"><b>Tu entrega de hoy:</b> 6 licitaciones nuevas de tu sector. La primera: <b>Comunidad de Madrid</b> compra la limpieza de los inmuebles de la Consejería de Educación · valor estimado <b>37.947.021,11 €</b> · propuestas hasta el <b>28 dic</b>.</p>
+                  <p class="bubble"><b>2ª:</b> Ceuta · 118 viviendas para alquiler asequible · valor estimado <b>19.965.355,09 €</b> · propuestas hasta el <b>18 dic</b>.</p>
+                  <p class="bubble">Las demás están en tu área de miembros, con el pliego y el plazo de cada una.</p>
+                </div>
+                <p class="phone-cta">Abrir mi entrega</p>
+              </div>
+            </div>
+            <p class="phone-caption">Ilustración con datos reales publicados en TED</p>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- ============ PRUEBA: LICITACIONES REALES ============ -->
-    <section class="block">
+    <section class="block white">
       <div class="wrap">
         <div class="sec-head">
           <h2>Tu entrega de hoy</h2>
@@ -475,7 +513,7 @@
     </section>
 
     <!-- ============ PASARON SIN TI ============ -->
-    <section class="block alt">
+    <section class="block">
       <div class="wrap">
         <div class="sec-head">
           <h2>Pasaron sin ti</h2>
@@ -497,49 +535,58 @@
     </section>
 
     <!-- ============ CONOCE EL RADAR ============ -->
-    <section class="block">
+    <section class="block white">
       <div class="wrap">
         <div class="sec-head">
           <h2>Conoce el radar</h2>
           <p>Trabaja cada día mientras tú estás en lo tuyo.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <span class="num">TED + PLACSP</span>
-            <h3>Lee las dos fuentes, cada día</h3>
-            <p>El boletín europeo TED y la Plataforma de Contratación del Sector Público, revisados a diario, aviso a aviso.</p>
-          </div>
-          <div class="step">
-            <span class="num">TU NIF</span>
-            <h3>Filtra por lo que tu empresa vende</h3>
-            <p>A partir de tu NIF, el radar trabaja con la actividad de tu empresa y descarta todo lo que no es de tu sector.</p>
-          </div>
-          <div class="step">
-            <span class="num">ANTES DEL PLAZO</span>
-            <h3>Te avisa a tiempo</h3>
-            <p>Cada licitación que encaja llega con su organismo, su plazo y el enlace al pliego oficial — antes de que venza.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BASTA DE… ============ -->
-    <section class="block alt">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Basta de…</h2>
-        </div>
-        <ul class="pain-list">
-          <li><span class="x">✕</span><span>Enterarte de una licitación cuando el plazo ya cerró.</span></li>
-          <li><span class="x">✕</span><span>Buscar portal por portal y boletín por boletín, a mano.</span></li>
-          <li><span class="x">✕</span><span>Alertas por palabra clave que te mandan licitaciones que no tienen nada que ver con lo tuyo.</span></li>
-          <li><span class="x">✕</span><span>Perder un plazo porque nadie lo tenía controlado.</span></li>
+        <ul class="check-list">
+          <li>
+            <span class="ck">✓</span>
+            <div>
+              <span class="tag">TED + PLACSP</span>
+              <h3>Lee las dos fuentes, cada día</h3>
+              <p>El boletín europeo TED y la Plataforma de Contratación del Sector Público, revisados a diario, aviso a aviso.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ck">✓</span>
+            <div>
+              <span class="tag">TU NIF</span>
+              <h3>Filtra por lo que tu empresa vende</h3>
+              <p>A partir de tu NIF, el radar trabaja con la actividad de tu empresa y descarta todo lo que no es de tu sector.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ck">✓</span>
+            <div>
+              <span class="tag">ANTES DEL PLAZO</span>
+              <h3>Te avisa a tiempo</h3>
+              <p>Cada licitación que encaja llega con su organismo, su plazo y el enlace al pliego oficial — antes de que venza.</p>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ CASOS REALES ============ -->
+    <!-- ============ BASTA DE… ============ -->
     <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Basta de…</h2>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card"><span class="x">✕</span><span>Enterarte de una licitación cuando el plazo ya cerró.</span></div>
+          <div class="pain-card"><span class="x">✕</span><span>Buscar portal por portal y boletín por boletín, a mano.</span></div>
+          <div class="pain-card"><span class="x">✕</span><span>Alertas por palabra clave que te mandan licitaciones que no tienen nada que ver con lo tuyo.</span></div>
+          <div class="pain-card"><span class="x">✕</span><span>Perder un plazo porque nadie lo tenía controlado.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASOS REALES ============ -->
+    <section class="block white">
       <div class="wrap">
         <div class="sec-head">
           <h2>Empresas de fuera ganan contratos en tu zona</h2>
@@ -566,15 +613,27 @@
     <!-- ============ EL DATO ES PÚBLICO ============ -->
     <section class="block">
       <div class="wrap">
-        <div class="dato-band">
+        <div class="sec-head">
           <h2>El dato es público. Tu tiempo no.</h2>
           <p>TED publica en su boletín europeo y la PLACSP en su plataforma: cada fuente en su rincón, con su buscador y sus cientos de avisos. El radar los lee todos, cada día, y te entrega solo los de tu sector — con valor, plazo y el motivo por el que encajan con tu empresa.</p>
+        </div>
+        <div class="dato-stats">
+          <div class="stat-card">
+            <p class="s-label">En TED y la PLACSP</p>
+            <p class="s-num mono">1.269</p>
+            <p class="s-text">licitaciones abiertas ahora en España, según la consulta oficial a TED verificada el 6 de diciembre de 2026. Buscarlas sería ir portal por portal, una por una.</p>
+          </div>
+          <div class="stat-card navy">
+            <p class="s-label">Adjudicaciones desde el 20 nov 2026</p>
+            <p class="s-num mono">1.375</p>
+            <p class="s-text">avisos de resultado publicados en España: contratos que ya tienen ganador. El radar se encarga de que las próximas no pasen sin ti.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ CÓMO FUNCIONA ============ -->
-    <section class="block alt">
+    <section class="block white">
       <div class="wrap">
         <div class="sec-head">
           <h2>Cómo funciona</h2>
@@ -582,155 +641,146 @@
         </div>
         <div class="steps">
           <div class="step">
-            <span class="num">PASO 1</span>
+            <span class="num">1</span>
             <h3>Escribe tu NIF</h3>
             <p>Gratis y sin registro. Mira en el momento cuántas licitaciones abiertas encajan con tu empresa y su sector.</p>
           </div>
           <div class="step">
-            <span class="num">PASO 2</span>
+            <span class="num">2</span>
             <h3>Activa el radar</h3>
             <p>Elige Radar (12 €/mes) o Pro (49 €/mes), sin permanencia y con 14 días de garantía. Desde ese momento, el radar vigila TED y PLACSP por ti.</p>
           </div>
           <div class="step">
-            <span class="num">PASO 3</span>
+            <span class="num">3</span>
             <h3>Recibe antes del plazo</h3>
             <p>Cada día, las nuevas licitaciones de tu sector llegan con su plazo y el motivo por el que encajan contigo. Tú decides a cuáles presentarte — y con el Pro, la IA te ayuda con el bid/no-bid.</p>
           </div>
+        </div>
+        <div class="steps-cta">
+          <a class="btn btn-amber" href="#consulta">Ver mis licitaciones gratis</a>
         </div>
       </div>
     </section>
 
     <!-- ============ LO QUE VAS A CONSEGUIR ============ -->
-    <section class="block alt">
+    <section class="block">
       <div class="wrap">
         <div class="sec-head">
           <h2>Lo que vas a conseguir con el radar</h2>
         </div>
-        <div class="steps">
-          <div class="step">
-            <span class="num">1</span>
-            <h3>Dejar de perder ventas por no enterarte</h3>
-            <p>Si se publica una licitación de tu sector, la ves. Ya no depende de que alguien te lo cuente ni de que ese día miraras el boletín.</p>
-          </div>
-          <div class="step">
-            <span class="num">2</span>
-            <h3>Ganar tiempo</h3>
-            <p>Nada de revisar portales y boletines uno a uno: el radar lee TED y PLACSP por ti y te entrega solo lo que es de tu sector.</p>
-          </div>
-          <div class="step">
-            <span class="num">3</span>
-            <h3>Presentarte a más, con el plazo en la mano</h3>
-            <p>Con el plazo visible desde el primer día, decides con calma a qué licitaciones ir — en vez de correr cuando ya es tarde.</p>
-          </div>
-        </div>
+        <ul class="benefit-list">
+          <li><span class="ck">✓</span><span><b class="lead">Dejar de perder ventas por no enterarte:</b> <span class="txt">si se publica una licitación de tu sector, la ves. Ya no depende de que alguien te lo cuente ni de que ese día miraras el boletín.</span></span></li>
+          <li><span class="ck">✓</span><span><b class="lead">Ganar tiempo:</b> <span class="txt">nada de revisar portales y boletines uno a uno: el radar lee TED y PLACSP por ti y te entrega solo lo que es de tu sector.</span></span></li>
+          <li><span class="ck">✓</span><span><b class="lead">Presentarte a más, con el plazo en la mano:</b> <span class="txt">con el plazo visible desde el primer día, decides con calma a qué licitaciones ir — en vez de correr cuando ya es tarde.</span></span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ LA CUENTA DEL PRECIO ============ -->
-    <section class="block">
+    <!-- ============ GARANTÍA ============ -->
+    <section class="block white">
       <div class="wrap">
-        <div class="math-band">
-          <h3>Haz la cuenta con una sola licitación</h3>
-          <p>Gana una licitación de 20.000 € y, con un margen del 10 %, te quedan 2.000 €. A 49 €/mes, eso paga <b>40 meses de Pro</b> — más de 3 años de radar, cubiertos por un solo contrato.</p>
-          <div class="math-flow">
-            <span><b class="mono">20.000 €</b><small>una licitación que ganas</small></span>
-            <span class="arrow">→</span>
-            <span><b class="mono">2.000 €</b><small>margen del 10 %</small></span>
-            <span class="arrow">→</span>
-            <span><b class="mono">40 meses</b><small>de Pro a 49 €/mes</small></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PLANES ============ -->
-    <section class="block alt" id="planes">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Dos planes, sin permanencia</h2>
-          <p>Empieza con el radar y sube al Pro cuando quieras la IA y el historial. Cancela cuando quieras.</p>
-        </div>
-        <div class="plans">
-          <div class="plan">
-            <h3>Radar</h3>
-            <p class="price">12 €<small> /mes</small></p>
-            <p class="who">Para ver, cada día, qué se está licitando en tu sector.</p>
-            <ul>
-              <li><span class="tick">✓</span><span>Consulta gratis por NIF</span></li>
-              <li><span class="tick">✓</span><span>Radar completo TED + PLACSP</span></li>
-              <li><span class="tick">✓</span><span>Filtros por sector y plazo</span></li>
-              <li><span class="tick">✓</span><span>Alertas con las nuevas licitaciones de tu sector</span></li>
-              <li><span class="tick">✓</span><span>Enlace al pliego oficial en cada ficha</span></li>
-            </ul>
-            <a class="btn btn-navy" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/">Suscribirme al Radar — 12 €/mes</a>
-          </div>
-          <div class="plan featured">
-            <span class="badge">El de la IA</span>
-            <h3>Pro</h3>
-            <p class="price">49 €<small> /mes</small></p>
-            <p class="who">Para decidir mejor y presentarte solo donde tienes opciones reales.</p>
-            <ul>
-              <li><span class="tick">✓</span><span>Todo lo del plan Radar</span></li>
-              <li><span class="tick">✓</span><span>Análisis bid/no-bid con IA que lee el pliego</span></li>
-              <li><span class="tick">✓</span><span>Historial de adjudicaciones: quién ganó y por cuánto</span></li>
-              <li><span class="tick">✓</span><span>Checklist de documentos por licitación</span></li>
-              <li><span class="tick">✓</span><span>Recordatorios de plazo</span></li>
-              <li><span class="tick">✓</span><span>Soporte prioritario</span></li>
-            </ul>
-            <a class="btn btn-amber" style="width:100%" href="https://whop.com/radar-de-licitaciones-espana/pro-49-mes/">Suscribirme al Pro — 49 €/mes</a>
-          </div>
-        </div>
-        <div class="guarantee">
-          <div class="seal">14<br />días</div>
+        <div class="guarantee-card">
+          <div class="seal"><b>14</b><span>días</span></div>
           <p><b>Pruébalo 14 días. Si no es para ti, te devolvemos el dinero.</b><br />
           Garantía de devolución del primer mes, sin preguntas incómodas y sin permanencia en ningún plan.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="block">
+    <!-- ============ PRECIOS: LA CUENTA + PLANES ============ -->
+    <section class="block" id="planes">
       <div class="wrap">
-        <div class="sec-head">
-          <h2>Preguntas frecuentes</h2>
+        <div class="price-grid">
+          <div class="price-left">
+            <h2>Dos planes, sin permanencia</h2>
+            <p class="sub">Empieza con el radar y sube al Pro cuando quieras la IA y el historial. Cancela cuando quieras.</p>
+            <h3>Haz la cuenta con una sola licitación</h3>
+            <div class="math-rows">
+              <div class="mrow"><span>Si ganas una licitación de</span><b class="mono">20.000 €</b></div>
+              <div class="mrow"><span>Con un margen del 10 %, te quedan</span><b class="mono">2.000 €</b></div>
+              <div class="mrow total"><span>Meses de Pro que eso paga</span><b class="mono">40 meses</b></div>
+            </div>
+            <p class="math-note">A 49 €/mes, esos 2.000 € pagan <b>40 meses de Pro</b> — más de 3 años de radar, cubiertos por un solo contrato.</p>
+          </div>
+          <div class="plans-col">
+            <div class="plan">
+              <h3>Radar</h3>
+              <p class="price">12 €<small> /mes</small></p>
+              <p class="who">Para ver, cada día, qué se está licitando en tu sector.</p>
+              <ul>
+                <li><span class="tick">✓</span><span>Consulta gratis por NIF</span></li>
+                <li><span class="tick">✓</span><span>Radar completo TED + PLACSP</span></li>
+                <li><span class="tick">✓</span><span>Filtros por sector y plazo</span></li>
+                <li><span class="tick">✓</span><span>Alertas con las nuevas licitaciones de tu sector</span></li>
+                <li><span class="tick">✓</span><span>Enlace al pliego oficial en cada ficha</span></li>
+              </ul>
+              <a class="btn btn-navy" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/">Suscribirme al Radar — 12 €/mes</a>
+            </div>
+            <div class="plan featured">
+              <span class="badge">El de la IA</span>
+              <h3>Pro</h3>
+              <p class="price">49 €<small> /mes</small></p>
+              <p class="who">Para decidir mejor y presentarte solo donde tienes opciones reales.</p>
+              <ul>
+                <li><span class="tick">✓</span><span>Todo lo del plan Radar</span></li>
+                <li><span class="tick">✓</span><span>Análisis bid/no-bid con IA que lee el pliego</span></li>
+                <li><span class="tick">✓</span><span>Historial de adjudicaciones: quién ganó y por cuánto</span></li>
+                <li><span class="tick">✓</span><span>Checklist de documentos por licitación</span></li>
+                <li><span class="tick">✓</span><span>Recordatorios de plazo</span></li>
+                <li><span class="tick">✓</span><span>Soporte prioritario</span></li>
+              </ul>
+              <a class="btn btn-amber" href="https://whop.com/radar-de-licitaciones-espana/pro-49-mes/">Suscribirme al Pro — 49 €/mes</a>
+            </div>
+          </div>
         </div>
-        <div class="faq">
-          <details>
-            <summary>TED y PLACSP son públicos y gratis. ¿Por qué pagar?</summary>
-            <p>Porque en TED y en la PLACSP buscas tú: portal por portal, entre cientos de avisos que no son de lo tuyo, y con suerte llegas antes de que cierre el plazo. El radar lee las dos fuentes por ti, cada día, y te entrega solo las licitaciones de tu sector, con su plazo y el motivo por el que encajan con tu empresa — antes de que cierren. No pagas por el dato, que es público: pagas por no tener que buscarlo.</p>
-          </details>
-          <details>
-            <summary>¿De dónde salen los datos?</summary>
-            <p>De las dos fuentes oficiales de contratación pública: TED (Tenders Electronic Daily, el boletín de licitaciones de la Unión Europea) y PLACSP (la Plataforma de Contratación del Sector Público de España). Cada ficha del radar enlaza a la publicación oficial, para que puedas verificarlo todo en la fuente.</p>
-          </details>
-          <details>
-            <summary>¿Necesito conocer a alguien dentro para ganar?</summary>
-            <p>No. Las licitaciones son procedimientos públicos y regulados: el pliego fija las reglas, las ofertas se presentan por vía electrónica y la adjudicación sigue los criterios publicados. Lo que sí necesitas es enterarte a tiempo y presentar una oferta que cumpla el pliego — y para eso está el radar.</p>
-          </details>
-          <details>
-            <summary>¿Cómo presento mi oferta?</summary>
-            <p>Cada ficha lleva el enlace al pliego oficial en PLACSP o TED, donde consta el procedimiento completo. La presentación es electrónica, a través de la plataforma que indique el organismo convocante.</p>
-          </details>
-          <details>
-            <summary>¿Qué documentos voy a necesitar?</summary>
-            <p>Depende de cada pliego, pero lo habitual es acreditar la solvencia económica y técnica de tu empresa y estar al corriente de las obligaciones fiscales y con la Seguridad Social. El checklist del plan Pro extrae la lista exacta de cada pliego y la ordena por plazo.</p>
-          </details>
-          <details>
-            <summary>¿Puedo cancelar cuando quiera?</summary>
-            <p>Sí. Ningún plan tiene permanencia: cancelas en cualquier momento y no se te vuelve a cobrar.</p>
-          </details>
-          <details>
-            <summary>¿Qué garantía tengo?</summary>
-            <p>14 días: si en los primeros 14 días ves que no es para ti, te devolvemos el importe del primer mes.</p>
-          </details>
-          <details>
-            <summary>¿Para qué usáis mi NIF?</summary>
-            <p>Solo para identificar tu empresa y su sector o actividad, y así mostrarte las licitaciones que encajan contigo. La consulta es gratuita, sin registro y sin tarjeta, y tu NIF no se vende ni se comparte con terceros.</p>
-          </details>
-          <details>
-            <summary>¿Qué pasa si se me pasa el plazo?</summary>
-            <p>Fuera de plazo no se puede presentar la oferta: la fecha límite es estricta. Por eso el radar ordena tus licitaciones por plazo y el plan Pro te envía recordatorios antes de que venza cada una.</p>
-          </details>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="faq-wrap">
+          <div class="sec-head">
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>TED y PLACSP son públicos y gratis. ¿Por qué pagar?</summary>
+              <p>Porque en TED y en la PLACSP buscas tú: portal por portal, entre cientos de avisos que no son de lo tuyo, y con suerte llegas antes de que cierre el plazo. El radar lee las dos fuentes por ti, cada día, y te entrega solo las licitaciones de tu sector, con su plazo y el motivo por el que encajan con tu empresa — antes de que cierren. No pagas por el dato, que es público: pagas por no tener que buscarlo.</p>
+            </details>
+            <details>
+              <summary>¿De dónde salen los datos?</summary>
+              <p>De las dos fuentes oficiales de contratación pública: TED (Tenders Electronic Daily, el boletín de licitaciones de la Unión Europea) y PLACSP (la Plataforma de Contratación del Sector Público de España). Cada ficha del radar enlaza a la publicación oficial, para que puedas verificarlo todo en la fuente.</p>
+            </details>
+            <details>
+              <summary>¿Necesito conocer a alguien dentro para ganar?</summary>
+              <p>No. Las licitaciones son procedimientos públicos y regulados: el pliego fija las reglas, las ofertas se presentan por vía electrónica y la adjudicación sigue los criterios publicados. Lo que sí necesitas es enterarte a tiempo y presentar una oferta que cumpla el pliego — y para eso está el radar.</p>
+            </details>
+            <details>
+              <summary>¿Cómo presento mi oferta?</summary>
+              <p>Cada ficha lleva el enlace al pliego oficial en PLACSP o TED, donde consta el procedimiento completo. La presentación es electrónica, a través de la plataforma que indique el organismo convocante.</p>
+            </details>
+            <details>
+              <summary>¿Qué documentos voy a necesitar?</summary>
+              <p>Depende de cada pliego, pero lo habitual es acreditar la solvencia económica y técnica de tu empresa y estar al corriente de las obligaciones fiscales y con la Seguridad Social. El checklist del plan Pro extrae la lista exacta de cada pliego y la ordena por plazo.</p>
+            </details>
+            <details>
+              <summary>¿Puedo cancelar cuando quiera?</summary>
+              <p>Sí. Ningún plan tiene permanencia: cancelas en cualquier momento y no se te vuelve a cobrar.</p>
+            </details>
+            <details>
+              <summary>¿Qué garantía tengo?</summary>
+              <p>14 días: si en los primeros 14 días ves que no es para ti, te devolvemos el importe del primer mes.</p>
+            </details>
+            <details>
+              <summary>¿Para qué usáis mi NIF?</summary>
+              <p>Solo para identificar tu empresa y su sector o actividad, y así mostrarte las licitaciones que encajan contigo. La consulta es gratuita, sin registro y sin tarjeta, y tu NIF no se vende ni se comparte con terceros.</p>
+            </details>
+            <details>
+              <summary>¿Qué pasa si se me pasa el plazo?</summary>
+              <p>Fuera de plazo no se puede presentar la oferta: la fecha límite es estricta. Por eso el radar ordena tus licitaciones por plazo y el plan Pro te envía recordatorios antes de que venza cada una.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -741,7 +791,7 @@
         <h2>Tu próximo cliente puede ser un ayuntamiento. Entérate antes que tu competencia.</h2>
         <p>Haz la consulta gratuita con tu NIF y mira hoy mismo qué licitaciones de tu sector están abiertas. Si ya eres cliente, entra directamente en tu área de miembros.</p>
         <div class="final-actions">
-          <a class="btn btn-amber" style="width:auto;margin-top:0" href="#consulta">Ver mis licitaciones gratis</a>
+          <a class="btn btn-amber" href="#consulta">Ver mis licitaciones gratis</a>
           <button class="btn btn-ghost" type="button" id="member-btn">Entrar en mi área de miembros</button>
         </div>
         <p class="member-note" id="member-note" aria-live="polite"></p>
