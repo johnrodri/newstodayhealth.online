@@ -15,7 +15,7 @@ body{margin:0;color:#19392f;font:18px/1.5 system-ui,sans-serif}
 <section id="pagamento" hidden aria-labelledby="titolo">
 <h2 id="titolo" tabindex="-1">Completa l’acquisto</h2>
 <p>Il Protocollo Parkinson · PDF in italiano · Pagamento unico di 50 USD, più eventuali imposte.</p>
-<div data-whop-checkout-plan-id="plan_yuG6BsZPY561e" data-whop-checkout-theme="light" data-whop-checkout-language="it" data-whop-checkout-locale="it"></div>
+<div id="whop-checkout"></div>
 <p><a href="https://whop.com/checkout/plan_yuG6BsZPY561e/">Apri il pagamento su Whop</a></p>
 </section></main>
 <script>
@@ -26,7 +26,12 @@ function showPayment(){
     payment.hidden=false;
     button.setAttribute('aria-expanded','true');
     const loader=document.createElement('script');
-    loader.src='https://js.whop.com/static/checkout/loader.js';
+    loader.src='https://cdn.whop.com/elements/amber/elements.js';
+    loader.setAttribute('data-whop-elements','');
+    loader.onload=()=>{
+      const checkout=window.WhopElements({locale:'it'}).checkout.create({plan:'plan_yuG6BsZPY561e'});
+      checkout.create('checkout').mount('#whop-checkout');
+    };
     loader.async=true;
     document.head.append(loader);
   }
