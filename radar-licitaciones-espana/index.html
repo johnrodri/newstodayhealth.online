@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
     <style>
       :root {
         color-scheme: light;
@@ -339,43 +338,6 @@
         .dato-band, .math-band { padding: 22px; }
       }
 
-      /* ---------- checkout Whop (modal) ---------- */
-      body.modal-open { overflow: hidden; }
-      .checkout-overlay {
-        position: fixed; inset: 0; z-index: 1000;
-        background: rgba(8, 23, 38, .66);
-        display: flex; overflow-y: auto; padding: 24px 16px;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
-      }
-      .checkout-overlay[hidden] { display: none; }
-      .checkout-dialog {
-        background: var(--surface); color: var(--ink);
-        border-radius: var(--radius); box-shadow: var(--shadow);
-        width: 100%; max-width: 580px; margin: auto;
-        padding: 22px 22px 26px;
-      }
-      .checkout-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-      .checkout-head h2 { font-size: 1.3rem; margin: 0; font-weight: 800; letter-spacing: -.01em; }
-      .checkout-plan { color: var(--ink-2); font-size: .95rem; margin: 4px 0 14px; }
-      .checkout-plan b { color: var(--amber-ink); }
-      .checkout-close {
-        flex: none; width: 42px; height: 42px; min-height: 42px; border-radius: 50%;
-        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
-        font-size: 1.45rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0;
-      }
-      .checkout-close:hover { border-color: var(--ink-3); }
-      #whop-checkout-mount { min-height: 360px; }
-      .checkout-loading { color: var(--ink-3); font-size: .92rem; margin: 8px 0; }
-      .checkout-loading[hidden] { display: none; }
-      .checkout-fallback { margin: 6px 0 0; font-size: .92rem; color: var(--ink-2); }
-      .checkout-fallback[hidden] { display: none; }
-      .checkout-fallback p { margin: 0; }
-      @media (max-width: 620px) {
-        .checkout-overlay { padding: 12px 10px; padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px); }
-        .checkout-dialog { padding: 18px 14px 20px; }
-        #whop-checkout-mount { min-height: 320px; }
-      }
-
       @media (max-width: 900px) {
         .hero-grid { grid-template-columns: 1fr; gap: 30px; }
         .tender-grid, .steps { grid-template-columns: 1fr 1fr; }
@@ -700,7 +662,7 @@
               <li><span class="tick">✓</span><span>Alertas con las nuevas licitaciones de tu sector</span></li>
               <li><span class="tick">✓</span><span>Enlace al pliego oficial en cada ficha</span></li>
             </ul>
-            <a class="btn btn-navy" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/" data-checkout-plan="plan_nI06ELWDuKQh7" data-checkout-label="Radar — 12 €/mes">Suscribirme al Radar — 12 €/mes</a>
+            <a class="btn btn-navy" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/">Suscribirme al Radar — 12 €/mes</a>
           </div>
           <div class="plan featured">
             <span class="badge">El de la IA</span>
@@ -715,7 +677,7 @@
               <li><span class="tick">✓</span><span>Recordatorios de plazo</span></li>
               <li><span class="tick">✓</span><span>Soporte prioritario</span></li>
             </ul>
-            <a class="btn btn-amber" style="width:100%" href="https://whop.com/radar-de-licitaciones-espana/pro-49-mes/" data-checkout-plan="plan_2dIxhFFTibuJm" data-checkout-label="Pro — 49 €/mes">Suscribirme al Pro — 49 €/mes</a>
+            <a class="btn btn-amber" style="width:100%" href="https://whop.com/radar-de-licitaciones-espana/pro-49-mes/">Suscribirme al Pro — 49 €/mes</a>
           </div>
         </div>
         <div class="guarantee">
@@ -793,23 +755,6 @@
         <span>Datos de licitaciones verificados el 6 de diciembre de 2026.</span>
       </div>
     </footer>
-
-    <!-- ============ CHECKOUT WHOP EMBEBIDO ============ -->
-    <div class="checkout-overlay" id="checkout-modal" hidden>
-      <div class="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-        <div class="checkout-head">
-          <h2 id="checkout-title">Completa tu suscripción</h2>
-          <button class="checkout-close" type="button" id="checkout-close" aria-label="Cerrar el checkout">×</button>
-        </div>
-        <p class="checkout-plan" id="checkout-plan-label"></p>
-        <p class="checkout-loading" id="checkout-loading">Cargando el pago seguro…</p>
-        <div id="whop-checkout-mount"></div>
-        <div class="checkout-fallback" id="checkout-fallback" hidden>
-          <p>No se ha podido cargar el pago dentro de la página. Puedes completar tu suscripción en la página segura de Whop:</p>
-          <a class="btn btn-amber" id="checkout-fallback-link" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/">Continuar en Whop</a>
-        </div>
-      </div>
-    </div>
 
     <script>
       // ===== Licitaciones reales de TED (compradores españoles, publicadas el 4 dic 2026) =====
@@ -995,137 +940,5 @@
       });
     </script>
 
-    <script>
-      // ===== Checkout de Whop embebido (Whop Elements) =====
-      (function () {
-        var RETURN_URL = "https://radar-licitaciones-espana-app.vercel.app";
-        var SDK_WAIT_MS = 6000;    // espera máxima al SDK si aún no ha cargado al hacer clic
-        var LOAD_TIMEOUT_MS = 20000; // si el checkout montado no termina de cargar, se ofrece el enlace a Whop
-        var modal = document.getElementById("checkout-modal");
-        var mountBox = document.getElementById("whop-checkout-mount");
-        var planLabel = document.getElementById("checkout-plan-label");
-        var loading = document.getElementById("checkout-loading");
-        var fallbackBox = document.getElementById("checkout-fallback");
-        var fallbackLink = document.getElementById("checkout-fallback-link");
-        var closeBtn = document.getElementById("checkout-close");
-        var checkoutHandle = null;
-        var loadTimer = null;
-        var lastTrigger = null;
-        var openSeq = 0;
-
-        function sdkReady() {
-          return typeof window.WhopElements === "function";
-        }
-        function clearLoadTimer() {
-          if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
-        }
-        function destroyCheckout() {
-          clearLoadTimer();
-          // destroy() vive en el handle devuelto por checkout.create(), no en el elemento montado
-          if (checkoutHandle && typeof checkoutHandle.destroy === "function") {
-            try { checkoutHandle.destroy(); } catch (e) {}
-          }
-          checkoutHandle = null;
-          mountBox.innerHTML = "";
-        }
-        function showFallback(url) {
-          clearLoadTimer();
-          loading.hidden = true;
-          fallbackLink.href = url;
-          fallbackBox.hidden = false;
-        }
-        function mountCheckout(planId, fallbackUrl, seq) {
-          try {
-            var handle = window.WhopElements().checkout.create({
-              plan: planId,
-              returnUrl: RETURN_URL,
-              onLoadingChange: function (isLoading) {
-                if (seq !== openSeq) return;
-                if (!isLoading) {
-                  clearLoadTimer();
-                  loading.hidden = true;
-                  fallbackBox.hidden = true;
-                }
-              },
-              onComplete: function (completion) {
-                if (completion && completion.result === "payment") {
-                  window.location.href = RETURN_URL;
-                }
-              }
-            });
-            checkoutHandle = handle;
-            handle.create("checkout").mount("#whop-checkout-mount");
-            loadTimer = setTimeout(function () {
-              if (seq === openSeq && !modal.hidden) showFallback(fallbackUrl);
-            }, LOAD_TIMEOUT_MS);
-          } catch (e) {
-            showFallback(fallbackUrl);
-          }
-        }
-        function openCheckout(planId, label, fallbackUrl, trigger) {
-          var seq = ++openSeq;
-          lastTrigger = trigger || null;
-          planLabel.innerHTML = "";
-          var b = document.createElement("b");
-          b.textContent = label;
-          planLabel.appendChild(b);
-          planLabel.appendChild(document.createTextNode(" · Pago seguro con Whop, sin salir de esta página. Cancela cuando quieras."));
-          fallbackBox.hidden = true;
-          loading.hidden = false;
-          modal.hidden = false;
-          document.body.classList.add("modal-open");
-          destroyCheckout();
-          if (sdkReady()) {
-            mountCheckout(planId, fallbackUrl, seq);
-          } else {
-            // El SDK aún no está (red lenta o un bloqueador): el modal ya está
-            // abierto, esperamos a que llegue y, si no llega, ofrecemos dentro
-            // del propio modal el enlace al checkout de Whop.
-            var waited = 0;
-            var poll = setInterval(function () {
-              if (seq !== openSeq || modal.hidden) { clearInterval(poll); return; }
-              waited += 200;
-              if (sdkReady()) {
-                clearInterval(poll);
-                mountCheckout(planId, fallbackUrl, seq);
-              } else if (waited >= SDK_WAIT_MS) {
-                clearInterval(poll);
-                showFallback(fallbackUrl);
-              }
-            }, 200);
-          }
-          closeBtn.focus();
-        }
-        function closeCheckout() {
-          if (modal.hidden) return;
-          openSeq++;
-          modal.hidden = true;
-          document.body.classList.remove("modal-open");
-          destroyCheckout();
-          if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
-        }
-
-        var links = document.querySelectorAll("a[data-checkout-plan]");
-        for (var i = 0; i < links.length; i++) {
-          (function (link) {
-            link.addEventListener("click", function (ev) {
-              ev.preventDefault();
-              try {
-                openCheckout(link.getAttribute("data-checkout-plan"), link.getAttribute("data-checkout-label"), link.href, link);
-              } catch (e) {
-                window.location.href = link.href;
-              }
-            });
-          })(links[i]);
-        }
-        closeBtn.addEventListener("click", closeCheckout);
-        modal.addEventListener("click", function (ev) {
-          if (ev.target === modal) closeCheckout();
-        });
-        document.addEventListener("keydown", function (ev) {
-          if (ev.key === "Escape") closeCheckout();
-        });
-      })();
-    </script>
   </body>
 </html>
