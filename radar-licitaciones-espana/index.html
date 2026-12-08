@@ -577,7 +577,7 @@
               <li><span class="tick">✓</span><span>Alertas con las nuevas licitaciones de tu sector</span></li>
               <li><span class="tick">✓</span><span>Enlace al pliego oficial en cada ficha</span></li>
             </ul>
-            <a class="btn btn-navy" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/" data-checkout-plan="plan_yvY4hYt0z1wL" data-checkout-label="Radar — 12 €/mes">Suscribirme al Radar — 12 €/mes</a>
+            <a class="btn btn-navy" href="https://whop.com/radar-de-licitaciones-espana/radar-12-mes/" data-checkout-plan="plan_nI06ELWDuKQh7" data-checkout-label="Radar — 12 €/mes">Suscribirme al Radar — 12 €/mes</a>
           </div>
           <div class="plan featured">
             <span class="badge">El de la IA</span>
@@ -592,7 +592,7 @@
               <li><span class="tick">✓</span><span>Recordatorios de plazo</span></li>
               <li><span class="tick">✓</span><span>Soporte prioritario</span></li>
             </ul>
-            <a class="btn btn-amber" style="width:100%" href="https://whop.com/radar-de-licitaciones-espana/pro-49-mes/" data-checkout-plan="plan_8q7GzX5uO8Z0" data-checkout-label="Pro — 49 €/mes">Suscribirme al Pro — 49 €/mes</a>
+            <a class="btn btn-amber" style="width:100%" href="https://whop.com/radar-de-licitaciones-espana/pro-49-mes/" data-checkout-plan="plan_2dIxhFFTibuJm" data-checkout-label="Pro — 49 €/mes">Suscribirme al Pro — 49 €/mes</a>
           </div>
         </div>
         <div class="guarantee">
@@ -872,6 +872,8 @@
       // ===== Checkout de Whop embebido (Whop Elements) =====
       (function () {
         var RETURN_URL = "https://radar-licitaciones-espana-app.vercel.app";
+        var SDK_WAIT_MS = 6000;    // espera máxima al SDK si aún no ha cargado al hacer clic
+        var LOAD_TIMEOUT_MS = 20000; // si el checkout montado no termina de cargar, se ofrece el enlace a Whop
         var modal = document.getElementById("checkout-modal");
         var mountBox = document.getElementById("whop-checkout-mount");
         var planLabel = document.getElementById("checkout-plan-label");
@@ -879,25 +881,62 @@
         var fallbackBox = document.getElementById("checkout-fallback");
         var fallbackLink = document.getElementById("checkout-fallback-link");
         var closeBtn = document.getElementById("checkout-close");
-        var mountedElement = null;
+        var checkoutHandle = null;
+        var loadTimer = null;
         var lastTrigger = null;
+        var openSeq = 0;
 
         function sdkReady() {
           return typeof window.WhopElements === "function";
         }
+        function clearLoadTimer() {
+          if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+        }
         function destroyCheckout() {
-          if (mountedElement && typeof mountedElement.destroy === "function") {
-            try { mountedElement.destroy(); } catch (e) {}
+          clearLoadTimer();
+          // destroy() vive en el handle devuelto por checkout.create(), no en el elemento montado
+          if (checkoutHandle && typeof checkoutHandle.destroy === "function") {
+            try { checkoutHandle.destroy(); } catch (e) {}
           }
-          mountedElement = null;
+          checkoutHandle = null;
           mountBox.innerHTML = "";
         }
         function showFallback(url) {
+          clearLoadTimer();
           loading.hidden = true;
           fallbackLink.href = url;
           fallbackBox.hidden = false;
         }
+        function mountCheckout(planId, fallbackUrl, seq) {
+          try {
+            var handle = window.WhopElements().checkout.create({
+              plan: planId,
+              returnUrl: RETURN_URL,
+              onLoadingChange: function (isLoading) {
+                if (seq !== openSeq) return;
+                if (!isLoading) {
+                  clearLoadTimer();
+                  loading.hidden = true;
+                  fallbackBox.hidden = true;
+                }
+              },
+              onComplete: function (completion) {
+                if (completion && completion.result === "payment") {
+                  window.location.href = RETURN_URL;
+                }
+              }
+            });
+            checkoutHandle = handle;
+            handle.create("checkout").mount("#whop-checkout-mount");
+            loadTimer = setTimeout(function () {
+              if (seq === openSeq && !modal.hidden) showFallback(fallbackUrl);
+            }, LOAD_TIMEOUT_MS);
+          } catch (e) {
+            showFallback(fallbackUrl);
+          }
+        }
         function openCheckout(planId, label, fallbackUrl, trigger) {
+          var seq = ++openSeq;
           lastTrigger = trigger || null;
           planLabel.innerHTML = "";
           var b = document.createElement("b");
@@ -909,27 +948,30 @@
           modal.hidden = false;
           document.body.classList.add("modal-open");
           destroyCheckout();
-          try {
-            var checkout = window.WhopElements().checkout.create({
-              plan: planId,
-              returnUrl: RETURN_URL,
-              onComplete: function (completion) {
-                if (completion && completion.result === "payment") {
-                  window.location.href = RETURN_URL;
-                }
+          if (sdkReady()) {
+            mountCheckout(planId, fallbackUrl, seq);
+          } else {
+            // El SDK aún no está (red lenta o un bloqueador): el modal ya está
+            // abierto, esperamos a que llegue y, si no llega, ofrecemos dentro
+            // del propio modal el enlace al checkout de Whop.
+            var waited = 0;
+            var poll = setInterval(function () {
+              if (seq !== openSeq || modal.hidden) { clearInterval(poll); return; }
+              waited += 200;
+              if (sdkReady()) {
+                clearInterval(poll);
+                mountCheckout(planId, fallbackUrl, seq);
+              } else if (waited >= SDK_WAIT_MS) {
+                clearInterval(poll);
+                showFallback(fallbackUrl);
               }
-            });
-            var element = checkout.create("checkout");
-            mountedElement = element;
-            element.mount("#whop-checkout-mount");
-            loading.hidden = true;
-          } catch (e) {
-            showFallback(fallbackUrl);
+            }, 200);
           }
           closeBtn.focus();
         }
         function closeCheckout() {
           if (modal.hidden) return;
+          openSeq++;
           modal.hidden = true;
           document.body.classList.remove("modal-open");
           destroyCheckout();
@@ -940,9 +982,12 @@
         for (var i = 0; i < links.length; i++) {
           (function (link) {
             link.addEventListener("click", function (ev) {
-              if (!sdkReady()) return; // Sin el SDK, el enlace lleva al checkout de Whop, como antes
               ev.preventDefault();
-              openCheckout(link.getAttribute("data-checkout-plan"), link.getAttribute("data-checkout-label"), link.href, link);
+              try {
+                openCheckout(link.getAttribute("data-checkout-plan"), link.getAttribute("data-checkout-label"), link.href, link);
+              } catch (e) {
+                window.location.href = link.href;
+              }
             });
           })(links[i]);
         }
