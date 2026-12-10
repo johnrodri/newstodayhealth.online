@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>BidRadar — Sell to the government without hunting solicitations · Radar $49/mo or $397/yr</title>
     <meta name="description" content="Federal contract radar for U.S. small businesses (SAM.gov + Grants.gov + USAspending). Free UEI lookup — see the contracts open for your business. Radar $49/mo or $397/yr." />
@@ -39,31 +39,6 @@
         --hero-bg: #edf1f3;
         --hero-ink: #0c1f33;
         --hero-sub: #43596d;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #0a141e;
-          --section: #0e1c29;
-          --surface: #13222f;
-          --ink: #e9f0f7;
-          --ink-2: #b7c6d4;
-          --ink-3: #8496a8;
-          --line: #26394c;
-          --input-line: #3d5a75;
-          --navy: #081726;
-          --navy-2: #0d2438;
-          --amber-ink: #f2a0a3;
-          --amber-soft: #33191b;
-          --red-soft: #3a1d1a;
-          --green: #6fd598;
-          --green-soft: #14301f;
-          --focus: #7db4f0;
-          --shadow: 0 16px 40px rgba(0, 0, 0, .45);
-          --hero-bg: #081726;
-          --hero-ink: #eef4fa;
-          --hero-sub: #a9bfd2;
-        }
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -110,7 +85,6 @@
         letter-spacing: -.02em; margin: 0 0 18px;
       }
       .hero h1 .hl { color: var(--amber); }
-      @media (prefers-color-scheme: dark) { .hero h1 .hl { color: #f2a0a3; } }
       .hero .sub { font-size: 1.13rem; color: var(--hero-sub); margin: 0 0 26px; max-width: 32rem; }
 
       /* lookup form */
@@ -132,7 +106,6 @@
       .btn-form { width: 100%; margin-top: 18px; font-size: 1.05rem; }
       .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink-3); }
       .btn-navy { background: var(--navy); color: #fff; }
-      @media (prefers-color-scheme: dark) { .btn-navy { background: var(--amber); color: #fff; } }
       .check-row { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; }
       .check-row li { font-weight: 700; font-size: .95rem; display: flex; gap: 7px; align-items: center; }
       .check-row .ck { color: var(--green); font-weight: 900; }
@@ -142,7 +115,6 @@
         display: none; margin-top: 14px; background: var(--red-soft); color: var(--red);
         border-radius: 9px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
       }
-      @media (prefers-color-scheme: dark) { .form-error { color: #ff9d94; } }
       .form-error.show { display: block; }
       .results { margin-top: 20px; display: none; }
       .results.show { display: block; }
@@ -300,7 +272,6 @@
         width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff;
         display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; margin-bottom: 14px;
       }
-      @media (prefers-color-scheme: dark) { .step .num { background: var(--amber); color: #fff; } }
       .step h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; }
       .step p { margin: 0; color: var(--ink-2); font-size: .95rem; }
       .steps-cta { margin-top: 22px; }
@@ -343,7 +314,6 @@
       .plans-col { display: grid; gap: 18px; }
       .plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
       .plan.featured { border: 2px solid var(--navy); position: relative; }
-      @media (prefers-color-scheme: dark) { .plan.featured { border-color: var(--amber); } }
       .plan .badge {
         position: absolute; top: -13px; left: 24px; background: var(--amber); color: #fff;
         font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
