@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>BidRadar — Sell to the government without hunting solicitations · Pro $89/mo</title>
+    <meta name="description" content="Federal contract radar for U.S. small businesses (SAM.gov + Grants.gov + USAspending). Free UEI lookup — see the contracts open for your business. Radar $49/mo, Pro $89/mo, bid/no-bid included." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #edf1f3;
+        --section: #ffffff;
+        --surface: #ffffff;
+        --ink: #0c1f33;
+        --ink-2: #43596d;
+        --ink-3: #6d8296;
+        --line: #d6dfe6;
+        --input-line: #93a9bc;
+        --navy: #0b2138;
+        --navy-2: #10304f;
+        --on-navy: #eef4fa;
+        --on-navy-2: #b9cbdd;
+        --amber: #c1272d;
+        --amber-ink: #8f1d22;
+        --amber-soft: #fdecea;
+        --red: #c22f27;
+        --red-soft: #fbeae9;
+        --green: #1a7a4a;
+        --green-solid: #177245;
+        --green-soft: #e4f3ea;
+        --focus: #1463c3;
+        --shadow: 0 16px 40px rgba(11, 33, 56, .13);
+        --radius: 14px;
+        --hero-bg: #edf1f3;
+        --hero-ink: #0c1f33;
+        --hero-sub: #43596d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0a141e;
+          --section: #0e1c29;
+          --surface: #13222f;
+          --ink: #e9f0f7;
+          --ink-2: #b7c6d4;
+          --ink-3: #8496a8;
+          --line: #26394c;
+          --input-line: #3d5a75;
+          --navy: #081726;
+          --navy-2: #0d2438;
+          --amber-ink: #f2a0a3;
+          --amber-soft: #33191b;
+          --red-soft: #3a1d1a;
+          --green: #6fd598;
+          --green-soft: #14301f;
+          --focus: #7db4f0;
+          --shadow: 0 16px 40px rgba(0, 0, 0, .45);
+          --hero-bg: #081726;
+          --hero-ink: #eef4fa;
+          --hero-sub: #a9bfd2;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--focus); }
+      a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+        outline: 3px solid var(--focus); outline-offset: 2px;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- source strip ---------- */
+      .src-strip {
+        background: var(--section); color: var(--ink-2);
+        font-size: .8rem; padding: 8px 0; border-bottom: 1px solid var(--line);
+      }
+      .src-strip .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+      .src-strip b { color: var(--ink); font-weight: 600; }
+      .src-strip .dot { color: var(--amber); }
+
+      /* ---------- hero ---------- */
+      .hero { background: var(--hero-bg); color: var(--hero-ink); padding: 26px 0 64px; }
+      .brand { display: flex; align-items: center; gap: 9px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; margin: 0 0 40px; }
+      .brand .brand-dot {
+        width: 15px; height: 15px; border-radius: 50%; flex: none;
+        border: 4px solid var(--amber); background: transparent;
+      }
+      .brand .brand-amber { color: var(--amber-ink); }
+      .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: start; }
+      .counter-line { display: flex; align-items: center; gap: 9px; font-size: 1rem; font-weight: 700; margin: 0 0 18px; }
+      .counter-line .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green-solid); flex: none; }
+      .hero h1 {
+        font-size: clamp(2.15rem, 4.8vw, 3.35rem); line-height: 1.07; font-weight: 900;
+        letter-spacing: -.02em; margin: 0 0 18px;
+      }
+      .hero h1 .hl { color: var(--amber); }
+      @media (prefers-color-scheme: dark) { .hero h1 .hl { color: #f2a0a3; } }
+      .hero .sub { font-size: 1.13rem; color: var(--hero-sub); margin: 0 0 26px; max-width: 32rem; }
+
+      /* lookup form */
+      .hero-form .form-title { font-size: 1.02rem; font-weight: 800; margin: 0 0 4px; }
+      .hero-form .lead { color: var(--hero-sub); font-size: .93rem; margin: 0 0 16px; max-width: 32rem; }
+      .hero-form label { display: block; font-size: .88rem; font-weight: 700; color: var(--hero-ink); margin: 14px 0 6px; }
+      .hero-form input, .hero-form select {
+        width: 100%; font: inherit; font-size: 1.05rem; padding: 13px 14px;
+        border: 1.5px solid var(--input-line); border-radius: 10px; background: var(--surface); color: var(--ink);
+      }
+      .hero-form input::placeholder { color: var(--ink-3); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font: inherit; font-weight: 700; border: 0; cursor: pointer; text-decoration: none;
+        border-radius: 10px; padding: 13px 22px; min-height: 3.1rem;
+      }
+      .btn-amber { background: var(--amber); color: #fff; }
+      .btn-amber:hover { filter: brightness(1.08); }
+      .btn-form { width: 100%; margin-top: 18px; font-size: 1.05rem; }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink-3); }
+      .btn-navy { background: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-navy { background: var(--amber); color: #fff; } }
+      .check-row { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; }
+      .check-row li { font-weight: 700; font-size: .95rem; display: flex; gap: 7px; align-items: center; }
+      .check-row .ck { color: var(--green); font-weight: 900; }
+      .hero-note { font-size: .88rem; color: var(--hero-sub); margin: 14px 0 0; }
+      .counter-note { font-size: .78rem; color: var(--hero-sub); margin: 6px 0 0; }
+      .form-error {
+        display: none; margin-top: 14px; background: var(--red-soft); color: var(--red);
+        border-radius: 9px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) { .form-error { color: #ff9d94; } }
+      .form-error.show { display: block; }
+      .results { margin-top: 20px; display: none; }
+      .results.show { display: block; }
+      .results-head { font-size: .95rem; margin: 0 0 10px; }
+      .results-head b { color: var(--amber-ink); }
+      .result-item {
+        border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+        background: var(--surface);
+      }
+      .result-item h3 { font-size: .95rem; margin: 0 0 4px; line-height: 1.35; font-weight: 700; }
+      .result-item .meta { font-size: .82rem; color: var(--ink-2); margin: 0; }
+      .result-item .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; }
+      .deadline-chip {
+        font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600;
+        background: var(--red); color: #fff; border-radius: 999px; padding: 3px 10px;
+      }
+      .deadline-chip.ok { background: var(--green-solid); }
+      .setaside {
+        font-size: .72rem; font-weight: 700; letter-spacing: .03em;
+        background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 3px 10px;
+      }
+      .result-item a.official { font-size: .85rem; font-weight: 700; }
+      .locked { margin-top: 6px; background: var(--amber-soft); border-radius: 10px; padding: 14px; }
+      .locked p { margin: 0 0 12px; font-size: .9rem; }
+      .locked .btn { width: 100%; }
+
+      /* email mockup (daily delivery) */
+      .email-col { display: flex; flex-direction: column; align-items: center; }
+      .email-box {
+        width: min(430px, 100%); background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+      }
+      .email-head { background: var(--navy); color: #fff; padding: 16px 18px; display: flex; gap: 11px; align-items: center; }
+      .email-head .avatar {
+        width: 36px; height: 36px; border-radius: 50%; background: var(--amber); color: #fff;
+        display: grid; place-items: center; font-weight: 900; font-size: 1rem; flex: none;
+      }
+      .email-head b { font-size: .95rem; display: block; line-height: 1.2; }
+      .email-head small { color: #b9cbdd; font-size: .74rem; }
+      .email-body { padding: 16px 14px; display: grid; gap: 10px; align-content: start; background: var(--bg); }
+      .msg {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+        font-size: .87rem; color: var(--ink); line-height: 1.45;
+      }
+      .msg.hl { background: var(--amber-soft); border-color: transparent; }
+      .email-cta {
+        margin: 0 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        text-align: center; padding: 11px; color: var(--focus); font-weight: 700; font-size: .9rem;
+      }
+      .email-wrap { background: var(--bg); padding-bottom: 2px; }
+      .email-caption { text-align: center; font-size: .8rem; color: var(--hero-sub); margin: 12px 0 0; }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 64px 0; }
+      section.block.white { background: var(--section); }
+      .sec-head { max-width: 46rem; margin-bottom: 32px; }
+      .sec-head h2 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); font-weight: 900; letter-spacing: -.02em; margin: 0 0 12px; line-height: 1.12; }
+      .sec-head p { color: var(--ink-2); margin: 0; font-size: 1.05rem; }
+
+      /* tender cards */
+      .tender-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .tender {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .tender.featured { border: 1.5px solid var(--amber); }
+      .tender .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .sector-tag {
+        font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        background: var(--amber-soft); color: var(--amber-ink); border-radius: 999px; padding: 3px 10px;
+      }
+      .tender .pub { font-size: .75rem; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
+      .tender h3 { font-size: 1rem; line-height: 1.4; margin: 0; font-weight: 700;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .tender .buyer { font-size: .85rem; color: var(--ink-2); margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .tender .value-line { font-size: .88rem; color: var(--ink-2); margin: 0; }
+      .tender .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-top: 6px; }
+      .tender a.official { font-size: .85rem; font-weight: 700; margin-left: auto; }
+      .proof-note { margin-top: 18px; font-size: .88rem; color: var(--ink-2); max-width: 52rem; }
+      .grants-note {
+        margin-top: 16px; background: var(--amber-soft); border-radius: 10px; padding: 14px 16px;
+        font-size: .92rem; color: var(--ink); max-width: 62rem;
+      }
+
+      /* status steps (They passed you by) */
+      .status-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 22px; padding: 0; }
+      .status-steps li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+      .status-steps .st-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); color: var(--ink-2); display: grid; place-items: center; font-weight: 800; font-size: .85rem; border: 1.5px solid var(--line); }
+      .status-steps li.done { border-color: var(--green); }
+      .status-steps li.done .st-mark { background: var(--green-solid); border-color: var(--green-solid); color: #fff; }
+      .status-steps b { display: block; font-size: .95rem; line-height: 1.25; }
+      .status-steps small { color: var(--ink-2); font-size: .8rem; line-height: 1.35; display: block; margin-top: 2px; }
+      .loss-line { font-size: 1.18rem; margin: 0 0 14px; }
+      .loss-points { margin: 0; padding-left: 1.25em; color: var(--ink-2); display: grid; gap: 6px; max-width: 52rem; }
+
+      /* check list (Meet the radar / benefits) */
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; max-width: 62rem; }
+      .check-list li { display: flex; gap: 12px; align-items: flex-start; }
+      .check-list .ck {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 2px;
+        background: var(--green-soft); color: var(--green); display: grid; place-items: center;
+        font-weight: 900; font-size: .9rem;
+      }
+      .check-list h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+      .check-list p { margin: 0; color: var(--ink-2); font-size: .97rem; }
+      .check-list .tag {
+        font-family: "IBM Plex Mono", monospace; font-size: .72rem; font-weight: 600;
+        color: var(--amber-ink); letter-spacing: .05em; display: block; margin-bottom: 3px;
+      }
+      .benefit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 56rem; }
+      .benefit-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.03rem; }
+      .benefit-list .ck { color: var(--green); font-weight: 900; flex: none; font-size: 1.1rem; line-height: 1.4; }
+      .benefit-list b.lead { color: var(--amber-ink); }
+      .benefit-list span.txt { color: var(--ink-2); }
+
+      /* Enough of… : 2x2 cards with red ✕ */
+      .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 62rem; }
+      .pain-card {
+        display: flex; gap: 13px; align-items: flex-start; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+        font-size: 1.02rem; font-weight: 700; line-height: 1.4;
+      }
+      .pain-card .x {
+        flex: none; width: 27px; height: 27px; border-radius: 50%; background: var(--red);
+        color: #fff; display: grid; place-items: center; font-weight: 900; font-size: .92rem; margin-top: 1px;
+      }
+
+      /* real cases */
+      .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .case { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .case-place { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--amber-ink); margin: 0 0 8px; }
+      .case h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.3; font-weight: 800; }
+      .case-amount { font-size: 1.85rem; font-weight: 700; margin: 0 0 10px; line-height: 1.1; color: var(--amber-ink); }
+      .case p { color: var(--ink-2); margin: 0; font-size: .95rem; }
+      .case p.case-place { color: var(--amber-ink); }
+      .case p.case-amount { color: var(--amber-ink); }
+      .case a.official { display: inline-block; margin-top: 12px; font-size: .88rem; font-weight: 700; }
+
+      /* The data is public: two stat cards */
+      .dato-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 62rem; }
+      .stat-card { border-radius: var(--radius); padding: 26px; background: var(--surface); border: 1px solid var(--line); }
+      .stat-card .s-label { font-family: "IBM Plex Mono", monospace; font-size: .74rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+      .stat-card .s-num { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; color: var(--ink-3); }
+      .stat-card p.s-text { margin: 0; color: var(--ink-2); font-size: .98rem; }
+      .stat-card.navy { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+      .stat-card.navy .s-label { color: var(--on-navy-2); }
+      .stat-card.navy .s-num { color: #fff; }
+      .stat-card.navy p.s-text { color: var(--on-navy-2); }
+
+      /* How it works: numbered cards */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .step .num {
+        width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff;
+        display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; margin-bottom: 14px;
+      }
+      @media (prefers-color-scheme: dark) { .step .num { background: var(--amber); color: #fff; } }
+      .step h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; }
+      .step p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+      .steps-cta { margin-top: 22px; }
+
+      /* guarantee */
+      .guarantee-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px; display: flex; gap: 26px; align-items: center; max-width: 62rem;
+      }
+      .guarantee-card .seal {
+        flex: none; width: 104px; height: 104px; border-radius: 50%;
+        border: 2.5px solid var(--green); color: var(--green);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      }
+      .guarantee-card .seal b { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+      .guarantee-card .seal span { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-top: 3px; }
+      .guarantee-card p { margin: 0; font-size: 1rem; color: var(--ink-2); }
+      .guarantee-card p b { color: var(--ink); font-size: 1.06rem; }
+
+      /* pricing: math on the left, plans on the right */
+      .price-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: start; }
+      .price-left h2 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); font-weight: 900; letter-spacing: -.02em; margin: 0 0 12px; line-height: 1.12; }
+      .price-left .sub { color: var(--ink-2); margin: 0 0 28px; font-size: 1.05rem; }
+      .price-left h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 14px; }
+      .math-rows { border-top: 1px solid var(--line); }
+      .mrow {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding: 13px 0; border-bottom: 1px dotted var(--ink-3); font-size: 1rem; color: var(--ink-2);
+      }
+      .mrow b { font-size: 1.2rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+      .mrow.total { border-bottom: 0; border-top: 4px double var(--ink); margin-top: -1px; color: var(--ink); font-weight: 700; }
+      .mrow.total b { color: var(--amber-ink); font-size: 1.35rem; }
+      .math-note { color: var(--ink-2); font-size: .98rem; margin: 14px 0 0; }
+      .math-note b { color: var(--amber-ink); }
+      .plans-col { display: grid; gap: 18px; }
+      .plan { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
+      .plan.featured { border: 2px solid var(--navy); position: relative; }
+      @media (prefers-color-scheme: dark) { .plan.featured { border-color: var(--amber); } }
+      .plan .badge {
+        position: absolute; top: -13px; left: 24px; background: var(--amber); color: #fff;
+        font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+        border-radius: 999px; padding: 4px 12px;
+      }
+      .plan h3 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); }
+      .plan .price { margin: 10px 0 2px; font-size: 2.7rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+      .plan .price small { font-size: 1rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+      .plan .who { color: var(--ink-2); font-size: .92rem; margin: 6px 0 8px; }
+      .plan ul { list-style: none; margin: 6px 0 20px; padding: 0; }
+      .plan li { display: flex; gap: 9px; font-size: .95rem; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .plan li:last-child { border-bottom: 0; }
+      .plan li .tick { color: var(--green); font-weight: 900; flex: none; }
+      .plan .btn { margin-top: auto; width: 100%; }
+      .plans-note { margin-top: 18px; font-size: .9rem; color: var(--ink-2); }
+
+      /* FAQ */
+      .faq-wrap { max-width: 760px; margin: 0 auto; }
+      .faq-wrap .sec-head { margin-bottom: 26px; }
+      .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
+      .faq summary { cursor: pointer; font-weight: 700; padding: 15px 18px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 1.3rem; font-weight: 800; color: var(--amber-ink); flex: none; }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { margin: 0; padding: 0 18px 16px; color: var(--ink-2); font-size: .95rem; }
+
+      /* who's behind */
+      .about-text { max-width: 46rem; color: var(--ink-2); font-size: 1.05rem; margin: 0; }
+
+      /* final CTA */
+      .final { padding: 64px 0; }
+      .final h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 900; margin: 0 0 12px; letter-spacing: -.02em; line-height: 1.14; max-width: 46rem; }
+      .final p { color: var(--ink-2); margin: 0 0 24px; max-width: 40rem; font-size: 1.03rem; }
+      .final-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .final .member-note { font-size: .88rem; color: var(--ink-2); margin-top: 14px; min-height: 1.2em; }
+
+      footer.site { padding: 30px 0 40px; font-size: .85rem; color: var(--ink-3); border-top: 1px solid var(--line); }
+      footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+      footer.site b { color: var(--ink-2); }
+
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+        .tender-grid, .steps { grid-template-columns: 1fr 1fr; }
+        .status-steps { grid-template-columns: 1fr 1fr; }
+        .price-grid { grid-template-columns: 1fr; gap: 30px; }
+      }
+      @media (max-width: 620px) {
+        .tender-grid, .steps, .check-list, .pain-grid, .case-grid, .dato-stats, .status-steps { grid-template-columns: 1fr; }
+        section.block, .final { padding: 44px 0; }
+        .hero { padding: 20px 0 46px; }
+        .brand { margin-bottom: 30px; }
+        .guarantee-card { flex-direction: column; align-items: flex-start; padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="src-strip">
+      <div class="wrap">
+        <span><b>Official sources:</b> SAM.gov · System for Award Management (federal contracts)</span>
+        <span class="dot">●</span>
+        <span>Grants.gov · federal grants</span>
+        <span class="dot">●</span>
+        <span>USAspending · federal award history — Every listing links to the official publication</span>
+      </div>
+    </div>
+
+    <!-- ============ HERO + FREE LOOKUP ============ -->
+    <header class="hero" id="lookup">
+      <div class="wrap">
+        <p class="brand"><span class="brand-dot"></span>Bid<span class="brand-amber">Radar</span></p>
+        <div class="hero-grid">
+          <div>
+            <p class="counter-line"><span class="live-dot"></span>763 open federal opportunities in the live feed*</p>
+            <h1>Sell to the government without hunting solicitations: <span class="hl">the contracts your business can win arrive every day</span></h1>
+            <p class="sub">Enter your UEI and see, free, which contracts are open for you — even if you have never bid before.</p>
+
+            <form class="hero-form" id="lookup-form" novalidate>
+              <p class="form-title">Free lookup with your UEI</p>
+              <p class="lead">Pick your sector and see right now how many open contracts match your business — with a free sample.</p>
+              <label for="uei">Your company's UEI</label>
+              <input id="uei" name="uei" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+                     placeholder="E.g.: H1JK2LM3NP45" />
+              <label for="sector">Your sector</label>
+              <select id="sector" name="sector">
+                <option value="construction">Construction &amp; building</option>
+                <option value="health">Health &amp; medical supplies</option>
+                <option value="cleaning">Cleaning, waste &amp; maintenance</option>
+                <option value="it">IT &amp; technology</option>
+                <option value="transport">Transport &amp; vehicles</option>
+                <option value="energy">Energy, water &amp; environment</option>
+                <option value="professional">Professional services &amp; security</option>
+                <option value="food">Food &amp; catering</option>
+                <option value="manufacturing">Manufacturing &amp; supplies</option>
+                <option value="trade">Wholesale &amp; retail trade</option>
+                <option value="services">Other services</option>
+                <option value="education">Education &amp; training</option>
+                <option value="agriculture">Agriculture &amp; forestry</option>
+                <option value="other">Other sector — show me all</option>
+              </select>
+              <button class="btn btn-amber btn-form" type="submit">See my contracts free</button>
+              <p class="form-error" id="form-error" role="alert"></p>
+            </form>
+            <ul class="check-row">
+              <li><span class="ck">✓</span> Free</li>
+              <li><span class="ck">✓</span> No signup</li>
+              <li><span class="ck">✓</span> Instant result</li>
+            </ul>
+            <p class="hero-note">Public data: your UEI doesn't become a registration. Nothing is sent or saved by this lookup.</p>
+            <p class="counter-note">*763 opportunities in the live SAM.gov feed, checked December 9, 2026. 245 of them are set aside for small businesses.</p>
+            <div class="results" id="results" aria-live="polite"></div>
+          </div>
+
+          <div class="email-col">
+            <div class="email-box" aria-hidden="true">
+              <div class="email-head">
+                <span class="avatar">B</span>
+                <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+              </div>
+              <div class="email-wrap">
+                <div class="email-body">
+                  <p class="msg hl"><b>Your delivery today: 6 new contracts in your sector.</b> First: <b>U.S. Coast Guard, Port Angeles, WA</b> — annual fire suppression &amp; system tests — bids due <b>Dec 11</b>.</p>
+                  <p class="msg"><b>2nd:</b> Deck construction in Big Pine Key, FL — bids due Dec 23.</p>
+                  <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                </div>
+                <p class="email-cta">Open my delivery</p>
+              </div>
+            </div>
+            <p class="email-caption">Illustration with real data published on SAM.gov</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ YOUR DELIVERY TODAY: REAL TENDERS ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Your delivery today</h2>
+          <p>This is how the radar arrives every day: new contracts, with their agency and deadline. This is a real sample, published on SAM.gov on December 9, 2026. Federal solicitations rarely publish an estimated value — when the agency doesn't publish one, we say so. Every card links to the official notice.</p>
+        </div>
+        <div class="tender-grid">
+          <article class="tender featured">
+            <div class="top"><span class="sector-tag">Fire protection &amp; maintenance</span><span class="pub">SAM.gov · 70Z0L3227Q20190002</span></div>
+            <h3>U.S. Coast Guard Air Station Port Angeles Annual Fire Suppression &amp; System Tests — Amendment 01</h3>
+            <p class="buyer">U.S. Coast Guard — Port Angeles, WA</p>
+            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-11">Deadline: Dec 11, 2026</span><span class="setaside">Small Business Set-Aside</span><a class="official" href="https://sam.gov/opp/fd78c199c8bf46529f3d56920adf9dfa/view" target="_blank" rel="noopener">Official notice on SAM.gov →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Construction</span><span class="pub">SAM.gov · 140FF027Q0122</span></div>
+            <h3>DECK CONSTRUCTION</h3>
+            <p class="buyer">Big Pine Key, FL</p>
+            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-23">Deadline: Dec 23, 2026</span><span class="setaside">Small Business Set-Aside</span><a class="official" href="https://sam.gov/opp/edb49af42c924fc9b04ad638714436b0/view" target="_blank" rel="noopener">Official notice on SAM.gov →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Maintenance</span><span class="pub">SAM.gov · 1284LL27Q0007</span></div>
+            <h3>Ammonia System Maintenance, Coeur d'Alene Nursery, Idaho Panhandle National Forests</h3>
+            <p class="buyer">Coeur d'Alene, ID</p>
+            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-16">Deadline: Dec 16, 2026</span><span class="setaside">Small Business Set-Aside</span><a class="official" href="https://sam.gov/opp/e93c87be9ff84fd88e2cdd5d9727e90b/view" target="_blank" rel="noopener">Official notice on SAM.gov →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Facility services</span><span class="pub">SAM.gov · FA910127RB001</span></div>
+            <h3>Facility Support Services (FSS) III — Request for Proposal (RFP), Amendment 1</h3>
+            <p class="buyer">Tennessee</p>
+            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2027-01-06">Deadline: Jan 6, 2027</span><span class="setaside">Small Business Set-Aside</span><a class="official" href="https://sam.gov/opp/e6e0325904b74c74a5df6a4fdef35610/view" target="_blank" rel="noopener">Official notice on SAM.gov →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Cleaning &amp; waste</span><span class="pub">SAM.gov · 70ZL1227Q3047500002</span></div>
+            <h3>USCG Station Cape Disappointment Housing Trash Services</h3>
+            <p class="buyer">Ilwaco, WA</p>
+            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-28">Deadline: Dec 28, 2026</span><span class="setaside">Small Business Set-Aside</span><a class="official" href="https://sam.gov/opp/e3da508756934f1d8d86fe731a85a93d/view" target="_blank" rel="noopener">Official notice on SAM.gov →</a></div>
+          </article>
+          <article class="tender">
+            <div class="top"><span class="sector-tag">Renovation</span><span class="pub">SAM.gov · 1305M327Q0043</span></div>
+            <h3>JAX and TBW Weather Forecast Office Carpet Replacement</h3>
+            <p class="buyer">Florida</p>
+            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
+            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-14">Deadline: Dec 14, 2026</span><span class="setaside">Small Business Set-Aside</span><a class="official" href="https://sam.gov/opp/d9deb83ed8f74d0b95622b43ca224e96/view" target="_blank" rel="noopener">Official notice on SAM.gov →</a></div>
+          </article>
+        </div>
+        <p class="grants-note">Your delivery also includes federal grants — money you apply for, not bid on. Two open now: <a href="https://www.grants.gov/search-results-detail/364263" target="_blank" rel="noopener">FY 2026 Great American Digital Corridors (GADC) Program</a> — DOT Federal Highway Administration — closes Dec 28, 2026 · <a href="https://www.grants.gov/search-results-detail/364171" target="_blank" rel="noopener">FY 2027 Crash Causal Factors Program</a> — DOT Federal Motor Carrier Safety Administration — closes Dec 28, 2026.</p>
+        <p class="proof-note">*Figures from the live SAM.gov feed checked December 9, 2026: 763 open opportunities, 245 of them total small business set-asides. The Pro award history always links to the official USAspending record: who won and for how much is verifiable at the source, not in a screenshot.</p>
+      </div>
+    </section>
+
+    <!-- ============ THEY PASSED YOU BY ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>They passed you by</h2>
+          <p>Every week, federal agencies award contracts to businesses that heard about them in time. Most small businesses in those trades never even knew the contract existed while the deadline was open.</p>
+        </div>
+        <ol class="status-steps">
+          <li class="done"><span class="st-mark">✓</span><span><b>Free lookup</b><small>Your UEI and sector, above — already done</small></span></li>
+          <li><span class="st-mark">2</span><span><b>Daily alerts</b><small>Every day, the new contracts in your sector, by email</small></span></li>
+          <li><span class="st-mark">3</span><span><b>Subscribe</b><small>Radar $49/mo or Pro $89/mo, no lock-in</small></span></li>
+          <li><span class="st-mark">4</span><span><b>Radar on</b><small>The next ones won't pass you by</small></span></li>
+        </ol>
+        <p class="loss-line"><b>That already happened. The radar takes care of the next ones.</b></p>
+        <ul class="loss-points">
+          <li>New contracts every day, not only when you remember to look.</li>
+          <li>Every notice arrives with the reason: why it fits what your business sells.</li>
+          <li>The deadline always visible, with a reminder the day before it closes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ MEET THE RADAR ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Meet the radar</h2>
+          <p>It works every day while you're busy with your business.</p>
+        </div>
+        <ul class="check-list">
+          <li>
+            <span class="ck">✓</span>
+            <div>
+              <span class="tag">SAM.GOV + GRANTS.GOV + USASPENDING</span>
+              <h3>Reads the three sources, every day</h3>
+              <p>The federal contract board SAM.gov, the federal grants portal Grants.gov, and the federal award history on USAspending — reviewed daily, notice by notice.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ck">✓</span>
+            <div>
+              <span class="tag">YOUR UEI</span>
+              <h3>Filters by what your business sells</h3>
+              <p>From your UEI, the radar works with your NAICS codes and drops everything that isn't your trade.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ck">✓</span>
+            <div>
+              <span class="tag">BEFORE THE DEADLINE</span>
+              <h3>Alerts you in time</h3>
+              <p>Every matching contract arrives with its agency, its deadline and the link to the official solicitation — before it closes.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ENOUGH OF… ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Enough of…</h2>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card"><span class="x">✕</span><span>Finding out about a contract after the deadline closed.</span></div>
+          <div class="pain-card"><span class="x">✕</span><span>Searching portal by portal and bulletin by bulletin, by hand.</span></div>
+          <div class="pain-card"><span class="x">✕</span><span>Keyword alerts that send you contracts that have nothing to do with your business.</span></div>
+          <div class="pain-card"><span class="x">✕</span><span>Wondering whether a business like yours is even allowed to bid.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REAL CASES ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Companies from out of state win contracts in your town</h2>
+          <p>Not theory: real awards published on USAspending. The process is public — whoever hears about it in time and submits a bid can win.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case">
+            <p class="case-place">Danville, Illinois</p>
+            <h3>Replacing air handling equipment went to a company from Indiana</h3>
+            <p class="case-amount mono">$333,335.50</p>
+            <p>Awarded December 3, 2026, by the Department of Veterans Affairs. The winner, Charlotte Engineers-Guidon JV LLC, is based in Indianapolis, Indiana — not Illinois. It heard about it, bid, and won.</p>
+            <a class="official" href="https://www.usaspending.gov/award/CONT_AWD_36C25227N0166_3600_36C25224D0008_3600/" target="_blank" rel="noopener">Official record on USAspending →</a>
+          </article>
+          <article class="case">
+            <p class="case-place">Santa Rita, Guam</p>
+            <h3>Demolishing a tower in Guam went to a company from Hawaii</h3>
+            <p class="case-amount mono">$303,300</p>
+            <p>Awarded May 7, 2026, by the Department of Homeland Security. The winner, Hamasaki Construction LLC, is based in Aiea, Hawaii. It heard about it, bid, and won.</p>
+            <a class="official" href="https://www.usaspending.gov/award/CONT_AWD_70Z08626CHONO0003_7008_-NONE-_-NONE-/" target="_blank" rel="noopener">Official record on USAspending →</a>
+          </article>
+        </div>
+        <p class="proof-note">Verify it at the official source: <a href="https://www.usaspending.gov" target="_blank" rel="noopener">USAspending — every award links to its official record →</a></p>
+      </div>
+    </section>
+
+    <!-- ============ THE DATA IS PUBLIC ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>The data is public. Your time isn't.</h2>
+          <p>SAM.gov publishes the notices, Grants.gov the grants, USAspending the awards: each source in its own corner, with its own search and thousands of notices. The radar reads them all, every day, and delivers only your sector's — with deadline and the reason it fits your business.</p>
+        </div>
+        <div class="dato-stats">
+          <div class="stat-card">
+            <p class="s-label">In the live SAM.gov feed</p>
+            <p class="s-num mono">763</p>
+            <p class="s-text">open federal opportunities right now, checked December 9, 2026. Finding them would mean going portal by portal, one by one.</p>
+          </div>
+          <div class="stat-card navy">
+            <p class="s-label">Set aside for small business</p>
+            <p class="s-num mono">245</p>
+            <p class="s-text">of those 763 opportunities are total small business set-asides — contracts reserved for businesses like yours, checked December 9, 2026.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>How it works</h2>
+          <p>Three steps and you stop hunting solicitations by hand.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <h3>Enter your UEI</h3>
+            <p>Free and no signup. See right away how many open contracts match your business and its sector. No UEI yet? Registration on SAM.gov is free — we show you the way.</p>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <h3>Turn on the radar</h3>
+            <p>Choose Radar ($49/mo) or Pro ($89/mo), no lock-in and a 14-day guarantee. From that moment, the radar watches SAM.gov and Grants.gov for you.</p>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <h3>Get them before the deadline</h3>
+            <p>Every day, the new contracts in your sector arrive by email with their deadline and the reason they fit you. You decide which ones to bid on — and with Pro, the AI helps you with bid/no-bid.</p>
+          </div>
+        </div>
+        <div class="steps-cta">
+          <a class="btn btn-amber" href="#lookup">See my contracts free</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT YOU'LL GET ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What you'll get with the radar</h2>
+        </div>
+        <ul class="benefit-list">
+          <li><span class="ck">✓</span><span><b class="lead">Stop losing sales because you never heard:</b> <span class="txt">if a contract in your sector is published, you see it. It no longer depends on someone telling you or on you checking the board that day.</span></span></li>
+          <li><span class="ck">✓</span><span><b class="lead">Win back your time:</b> <span class="txt">no more reviewing portals and bulletins one by one: the radar reads SAM.gov and Grants.gov for you and delivers only what is your sector's.</span></span></li>
+          <li><span class="ck">✓</span><span><b class="lead">Bid on more, with the deadline in hand:</b> <span class="txt">with the deadline visible from day one, you decide calmly which contracts to go after — instead of rushing when it's already late.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ GUARANTEE ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="guarantee-card">
+          <div class="seal"><b>14</b><span>days</span></div>
+          <p><b>Try it for 14 days. If it's not for you, we refund you.</b><br />
+          Money-back guarantee on the first month, no awkward questions and no lock-in on any plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING: THE MATH + PLANS ============ -->
+    <section class="block" id="planes">
+      <div class="wrap">
+        <div class="price-grid">
+          <div class="price-left">
+            <h2>Two plans, no lock-in</h2>
+            <p class="sub">Start with the radar and move up to Pro when you want the AI and the history. Cancel anytime.</p>
+            <h3>Do the math with a single contract</h3>
+            <div class="math-rows">
+              <div class="mrow"><span>If you win a contract of</span><b class="mono">$20,000</b></div>
+              <div class="mrow"><span>At a 10% margin, you keep</span><b class="mono">$2,000</b></div>
+              <div class="mrow total"><span>Months of Radar that pays for</span><b class="mono">40 months</b></div>
+            </div>
+            <p class="math-note">At $49/mo, that $2,000 pays for <b>40 months of Radar</b> — or 22 months of Pro at $89/mo.</p>
+          </div>
+          <div class="plans-col">
+            <!-- PRICE: swappable — pending decision on a 3-tier ladder (Radar $29 / Pro $49 / Platinum $89) -->
+            <div class="plan">
+              <h3>Radar</h3>
+              <p class="price" data-price="49">$49<small> /mo</small></p>
+              <p class="who">To see, every day, what is being contracted in your sector.</p>
+              <ul>
+                <li><span class="tick">✓</span><span>Free UEI lookup</span></li>
+                <li><span class="tick">✓</span><span>Full radar: SAM.gov + Grants.gov</span></li>
+                <li><span class="tick">✓</span><span>Filters by sector and deadline</span></li>
+                <li><span class="tick">✓</span><span>Daily email alerts with your sector's new contracts</span></li>
+                <li><span class="tick">✓</span><span>Link to the official solicitation on every listing</span></li>
+              </ul>
+              <a class="btn btn-navy" href="#lookup">Start free — check my matches</a>
+            </div>
+            <!-- PRICE: swappable — pending decision on a 3-tier ladder (Radar $29 / Pro $49 / Platinum $89) -->
+            <div class="plan featured">
+              <span class="badge">With the AI</span>
+              <h3>Pro</h3>
+              <p class="price" data-price="89">$89<small> /mo</small></p>
+              <p class="who">To decide better and bid only where you have a real shot.</p>
+              <ul>
+                <li><span class="tick">✓</span><span>Everything in Radar</span></li>
+                <li><span class="tick">✓</span><span>AI bid/no-bid analysis that reads the solicitation</span></li>
+                <li><span class="tick">✓</span><span>Award history: who won and for how much</span></li>
+                <li><span class="tick">✓</span><span>Document checklist per contract</span></li>
+                <li><span class="tick">✓</span><span>Deadline reminders</span></li>
+                <li><span class="tick">✓</span><span>Priority support</span></li>
+              </ul>
+              <a class="btn btn-amber" href="https://bidradar-usa-app-wewin7.vercel.app" target="_blank" rel="noopener">Explore the live app</a>
+            </div>
+          </div>
+        </div>
+        <p class="plans-note">Checkout opens soon — subscriptions start at launch prices. The app is live and free to explore now.</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="block white">
+      <div class="wrap">
+        <div class="faq-wrap">
+          <div class="sec-head">
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>SAM.gov is public and free. Why pay?</summary>
+              <p>Because on SAM.gov you search: portal by portal, among hundreds of notices that aren't yours, and if you're lucky you arrive before the deadline closes. The radar reads the sources for you, every day, and delivers only the contracts in your sector, with their deadline and the reason they fit your business — before they close. You don't pay for the data, which is public: you pay for not having to hunt for it.</p>
+            </details>
+            <details>
+              <summary>Where does the data come from?</summary>
+              <p>From the three official federal sources: SAM.gov (System for Award Management, federal contract opportunities), Grants.gov (federal grants) and USAspending (federal award history). Every listing in the radar links to the official publication, so you can verify everything at the source.</p>
+            </details>
+            <details>
+              <summary>What is a UEI — and do I need one to bid?</summary>
+              <p>The UEI (Unique Entity Identifier) is the federal government's ID for your business. Registration on SAM.gov is free, and you need it before you can win a federal contract. The radar's free lookup works with your UEI or your company name — and if you don't have a UEI yet, the app shows you how to get one.</p>
+            </details>
+            <details>
+              <summary>What is a NAICS code?</summary>
+              <p>NAICS is the code that says what your business does — construction, cleaning, IT, catering, and so on. Federal contracts are tagged by NAICS, and the radar uses yours to match only the contracts in your trade.</p>
+            </details>
+            <details>
+              <summary>What is a set-aside?</summary>
+              <p>Some federal contracts are reserved for small businesses: only small businesses can bid on them. 245 of the 763 contracts in today's live feed are total small business set-asides. The radar flags them for you.</p>
+            </details>
+            <details>
+              <summary>Do I need to know someone inside to win?</summary>
+              <p>No. Federal contracts are public, regulated procedures: the solicitation sets the rules, bids are submitted electronically, and the award follows the published criteria. What you do need is to hear about it in time and submit a bid that meets the solicitation — that's what the radar is for.</p>
+            </details>
+            <details>
+              <summary>How do I submit my bid?</summary>
+              <p>Every listing carries the link to the official solicitation on SAM.gov, where the full procedure is stated. Submission is electronic, through the platform the contracting agency indicates.</p>
+            </details>
+            <details>
+              <summary>What documents will I need?</summary>
+              <p>It depends on each solicitation, but usually you must show your business's financial and technical capability and be current on your tax obligations. The Pro checklist pulls the exact list from each solicitation and orders it by deadline.</p>
+            </details>
+            <details>
+              <summary>Can I cancel anytime?</summary>
+              <p>Yes. No plan has a lock-in: you cancel whenever you want and you are not charged again.</p>
+            </details>
+            <details>
+              <summary>What guarantee do I have?</summary>
+              <p>14 days: if in the first 14 days you see it's not for you, we refund the first month.</p>
+            </details>
+            <details>
+              <summary>What do you use my UEI for?</summary>
+              <p>Only to identify your business and its sector, and show you the contracts that fit you. The lookup is free, no signup and no card, and your UEI is never sold or shared with third parties.</p>
+            </details>
+            <details>
+              <summary>What happens if I miss the deadline?</summary>
+              <p>After the deadline you can't submit a bid: the date is strict. That's why the radar orders your contracts by deadline and the Pro plan sends you reminders before each one expires.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO'S BEHIND BIDRADAR ============ -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Who's behind BidRadar</h2>
+        </div>
+        <p class="about-text">BidRadar is built by a small team that believes government contracts shouldn't belong only to companies with a full-time bid department. We read the same public sources the big platforms read — SAM.gov, Grants.gov and USAspending — and turn them into a simple daily email for businesses that have never bid before. No insider access, no shortcuts: just the public data, on time.</p>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final">
+      <div class="wrap">
+        <h2>Your next client could be a federal agency. Hear about it before your competition does.</h2>
+        <p>Do the free lookup with your UEI and see today which contracts in your sector are open. The app is already live — explore it free.</p>
+        <div class="final-actions">
+          <a class="btn btn-amber" href="#lookup">See my contracts free</a>
+          <a class="btn btn-ghost" href="https://bidradar-usa-app-wewin7.vercel.app" target="_blank" rel="noopener">Open the live app</a>
+        </div>
+        <p class="member-note">Checkout opens soon. The live app is free to explore — no card, no signup.</p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div class="wrap">
+        <span><b>Sources:</b> SAM.gov — sam.gov · Grants.gov — grants.gov · USAspending — usaspending.gov</span>
+        <span>Prices in USD.</span>
+        <span>Contract data verified December 9, 2026.</span>
+      </div>
+    </footer>
+
+    <script>
+      // ===== Real sample from the live SAM.gov feed (Dec 9, 2026) =====
+      var TENDERS = [
+        {"n":"N0018927QL025","s":"education","t":"Winter Warfare Training","b":"VA","c":"Virginia Beach","d":"2026-12-10","u":"https://sam.gov/opp/f93a6cf4c0d64b7eb41a6d025ab46b5d/view","sa":"NONE"},
+        {"n":"SPMYM227Q0293","s":"manufacturing","t":"CUTTER/GRINDER MACHINE","b":"WA","c":"Bremerton","d":"2026-12-10","u":"https://sam.gov/opp/ad4b058ca122417c83de8dfcd609d743/view","sa":"SBA"},
+        {"n":"1240BE27Q0022","s":"cleaning","t":"Northern Research Station Irvine Lab Snow Plowing and Ice Removal","b":"PA","c":"Irvine","d":"2026-12-10","u":"https://sam.gov/opp/a4483c3d8b7745548197438aa046b6b3/view","sa":"SBA"},
+        {"n":"W51H7227QA001","s":"construction","t":"27th EN BN Airfield Damage Repair (ADR) Remediation","b":"SC","c":"Eastover","d":"2026-12-10","u":"https://sam.gov/opp/5afd0aae3c354bcf9480d554506f5793/view","sa":"SBA"},
+        {"n":"47QSSC27Q2017","s":"manufacturing","t":"TACTICAL POUCHES","b":"MO","c":"Kansas City","d":"2026-12-11","u":"https://sam.gov/opp/e8300cd1213a43afbede9fa194609fda/view","sa":"SBA"},
+        {"n":"70Z0L3227Q20190002","s":"professional","t":"U.S. Coast Guard Air Station Port Angeles Annual Fire Suppression & System Tests - Amendment 01","b":"WA","c":"Port Angeles","d":"2026-12-11","u":"https://sam.gov/opp/fd78c199c8bf46529f3d56920adf9dfa/view","sa":"SBA"},
+        {"n":"FA462527Q1011","s":"services","t":"Protestant Religious Education Coordinator - Whiteman AFB, MO","b":"MO","c":"Whiteman Air Force Base","d":"2026-12-11","u":"https://sam.gov/opp/e88bd7f988ea4a1a860afa06ae7c220a/view","sa":"SBA"},
+        {"n":"SP330027Q0054","s":"other","t":"DDAA Trailer Rentals","b":"AL","c":"Anniston","d":"2026-12-11","u":"https://sam.gov/opp/50312221138d453e84efd6e6dac5bdce/view","sa":"SBA"},
+        {"n":"37420PR270000011","s":"trade","t":"Air Station Humboldt Bay AC Power Converter Replacement","b":"CA","c":"McKinleyville","d":"2026-12-11","u":"https://sam.gov/opp/4fd2f09b2f2e4407b00eb8ea80f6bac5/view","sa":"SBA"},
+        {"n":"CORHQ-26-Q-0444","s":"it","t":"MicroFocus Software Subscriptions","b":"VA","c":"Arlington","d":"2026-12-11","u":"https://sam.gov/opp/2f1ebb0844f247b09def127aff651284/view","sa":"NONE"},
+        {"n":"27WA163966","s":"other","t":"21K Gal Oil Storage Tank Rental - Glen Canyon Substation","b":"AZ","c":"Page","d":"2026-12-14","u":"https://sam.gov/opp/b7c810a119974adab2769c5652ec48ef/view","sa":"SBA"},
+        {"n":"FA465926R0002","s":"construction","t":"Protective Coatings Requirements Contract","b":"ND","c":"Grand Forks AFB","d":"2026-12-15","u":"https://sam.gov/opp/d7f7218318854e02ba2b419378b6cd52/view","sa":"SBA"},
+        {"n":"N400857545551","s":"construction","t":"Replace Switchgears at FRCE, Phase 1","b":"NC","c":"Cherry Point","d":"2026-12-15","u":"https://sam.gov/opp/7fc33c01daa74c558323005f1be8eb27/view","sa":"SBA"},
+        {"n":"SP330027Q0014","s":"services","t":"DDWG Ice Machine PM and CM","b":"GA","c":"Warner Robins","d":"2026-12-15","u":"https://sam.gov/opp/81af794b05eb4e2681e8fbaa91efe6ad/view","sa":"SBA"},
+        {"n":"36C24527Q0061","s":"cleaning","t":"J065-- HVAC upgrades at VA Loch Raven location","b":"MD","c":"Baltimore","d":"2026-12-16","u":"https://sam.gov/opp/d2c8f758627d45168bc79a82f2a4cc05/view","sa":"SBA"},
+        {"n":"N0017327Q5206","s":"cleaning","t":"Landscaping NAS Key West","b":"FL","c":"Key West","d":"2026-12-16","u":"https://sam.gov/opp/b0826a76779b4a4699dfd624591e1cba/view","sa":"SBA"},
+        {"n":"1284LL27Q0007","s":"services","t":"Ammonia System Maintenance, Coeur d'Alene Nursery, Idaho Panhandle National Forests","b":"ID","c":"Coeur d Alene","d":"2026-12-16","u":"https://sam.gov/opp/e93c87be9ff84fd88e2cdd5d9727e90b/view","sa":"SBA"},
+        {"n":"12443927Q0023","s":"agriculture","t":"West Banks Timber Sale Preparation - Chippewa NF","b":"MN","c":"Deer River","d":"2026-12-16","u":"https://sam.gov/opp/5c0073f67af841ff91d1b3a049504cb1/view","sa":"SBA"},
+        {"n":"12443927Q0028","s":"agriculture","t":"Alice Lake Timber Sale Preparation, Chippewa NF","b":"MN","c":"Deer River","d":"2026-12-16","u":"https://sam.gov/opp/478bec00f64c4e2eb9a61cf2ecc28994/view","sa":"SBA"},
+        {"n":"140PP027Q0090","s":"other","t":"CRANE RENTAL W/ OPERATOR - SALEM MARITIME NHP","b":"MA","c":"Salem","d":"2026-12-17","u":"https://sam.gov/opp/8b61bf57f9394c09b4de007e0d684a24/view","sa":"SBA"},
+        {"n":"75H71027Q00004","s":"professional","t":"Pharmacy Patient Workflow Tracking System","b":"NM","c":"Gallup","d":"2026-12-18","u":"https://sam.gov/opp/575a28b1145049d28063ab7ed5d14456/view","sa":"SBA"},
+        {"n":"W911YN27QA004","s":"food","t":"Post-Deployment Yellow Ribbon for 2-124 IN","b":"FL","c":"Orlando","d":"2026-12-18","u":"https://sam.gov/opp/99f4fa905bc44390a9ef489c40467c0a/view","sa":"SBA"},
+        {"n":"FA252127QB028","s":"transport","t":"Cape Canaveral Moving Services","b":"FL","c":"Cape Canaveral","d":"2026-12-18","u":"https://sam.gov/opp/99397e81fd91477dbc5a993be7d462a5/view","sa":"SBA"},
+        {"n":"W91SMC27Q9000","s":"food","t":"Catered Meals Subsistence Support BPA (IL-ARNG)","b":"IL","c":"Springfield","d":"2026-12-21","u":"https://sam.gov/opp/a058c83f56014d18939b41ecf15f48cf/view","sa":"SBA"},
+        {"n":"36C24127Q0033","s":"health","t":"Q518--Home Sleep Study Program","b":"VT","c":"White River Junction","d":"2026-12-21","u":"https://sam.gov/opp/75841c6042694043b9029e8570689dbe/view","sa":null},
+        {"n":"SP800027Q0003","s":"it","t":"The Project Blue Market Subscription","b":"VA","c":"Fort Belvoir","d":"2026-12-22","u":"https://sam.gov/opp/ca019b4af19a43debdc7060f628b713a/view","sa":null},
+        {"n":"SSN_IKN_FY27_SAMGov","s":"professional","t":"Insure Kids Now","b":"MD","c":"Rockville","d":"2026-12-23","u":"https://sam.gov/opp/5586295e1662478fbd7f262e406efa8b/view","sa":"SBA"},
+        {"n":"W911YN27QA0005","s":"food","t":"Yellow Ribbon Event for 2-116 FA","b":"FL","c":"Plant City","d":"2027-01-07","u":"https://sam.gov/opp/89d945417109406b87c003b9d3a1c938/view","sa":"SBA"},
+        {"n":"W91QV127QA009","s":"transport","t":"MDW Drayage Contract","b":"VA","c":"Fort Myer","d":"2027-01-08","u":"https://sam.gov/opp/7e33ab76a2ec41509e259c466a6dacb4/view","sa":"SBA"},
+        {"n":"FA930427Q5001B","s":"transport","t":"Embraer A-29 Super Tucano aircraft On-Call Support","b":"CA","c":"Edwards","d":"2027-01-15","u":"https://sam.gov/opp/9d5ffa876ef248faa6069eb16aaa5fc3/view","sa":"NONE"},
+        {"n":"15BCMS27R50700001","s":"health","t":"Comprehensive Medical Services -FCI El Reno","b":"OK","c":"El Reno","d":"2027-03-11","u":"https://sam.gov/opp/967eae3b415340a18cda7dfe63f106e7/view","sa":null}
+      ];
+      var SECTOR_NAMES = {
+        construction: "Construction & building", health: "Health & medical supplies",
+        cleaning: "Cleaning, waste & maintenance", it: "IT & technology",
+        transport: "Transport & vehicles", energy: "Energy, water & environment",
+        professional: "Professional services & security", food: "Food & catering",
+        manufacturing: "Manufacturing & supplies", trade: "Wholesale & retail trade",
+        services: "Other services", education: "Education & training",
+        agriculture: "Agriculture & forestry", other: "Other sector — show me all"
+      };
+      var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function fmtDate(iso) {
+        var p = iso.split("-");
+        return MONTHS[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
+      }
+      function daysLeft(iso) {
+        var now = new Date(); now.setHours(0, 0, 0, 0);
+        var p = iso.split("-");
+        var dl = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+        return Math.round((dl - now) / 86400000);
+      }
+      function chipFor(iso) {
+        if (!iso) return '<span class="deadline-chip ok">Deadline: see official notice</span>';
+        var d = daysLeft(iso);
+        var txt;
+        if (d < 0) txt = "Deadline passed · " + fmtDate(iso);
+        else if (d === 0) txt = "Due today · " + fmtDate(iso);
+        else if (d === 1) txt = "1 day left · " + fmtDate(iso);
+        else txt = d + " days left · " + fmtDate(iso);
+        return '<span class="deadline-chip' + (d > 20 ? " ok" : "") + '">' + txt + "</span>";
+      }
+
+      // Static tender-card chips: add the live countdown
+      (function () {
+        var chips = document.querySelectorAll(".deadline-chip[data-deadline]");
+        for (var i = 0; i < chips.length; i++) {
+          var iso = chips[i].getAttribute("data-deadline");
+          var d = daysLeft(iso);
+          if (d >= 0) {
+            chips[i].textContent = (d === 0 ? "Due today" : d === 1 ? "1 day left" : d + " days left") + " · " + fmtDate(iso);
+            if (d > 20) chips[i].classList.add("ok");
+          } else {
+            chips[i].textContent = "Deadline passed · " + fmtDate(iso);
+          }
+        }
+      })();
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      document.getElementById("lookup-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var err = document.getElementById("form-error");
+        var box = document.getElementById("results");
+        var raw = document.getElementById("uei").value.replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 2) {
+          err.textContent = "Enter your company's UEI or name to see your contracts.";
+          err.classList.add("show");
+          box.classList.remove("show");
+          box.innerHTML = "";
+          return;
+        }
+        err.classList.remove("show");
+        var sector = document.getElementById("sector").value;
+        var list = TENDERS.filter(function (t) { return sector === "other" || t.s === sector; });
+        list.sort(function (a, b) {
+          if (!a.d && !b.d) return 0;
+          if (!a.d) return 1;
+          if (!b.d) return -1;
+          return a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+        });
+        var shown = list.slice(0, 2);
+        var html = '<p class="results-head">For <b class="mono">' + esc(raw) + "</b> · sector <b>" +
+          esc(SECTOR_NAMES[sector]) + "</b>: <b>" + list.length + "</b> open contracts match your sector in the December 9, 2026 live SAM.gov sample. Your free sample, by nearest deadline:</p>";
+        for (var i = 0; i < shown.length; i++) {
+          var t = shown[i];
+          html += '<div class="result-item"><h3>' + esc(t.t) + '</h3><p class="meta">' + esc(t.c) + ", " + esc(t.b) +
+            " · SAM.gov " + esc(t.n) + '</p><div class="row">' + chipFor(t.d) +
+            (t.sa === "SBA" ? '<span class="setaside">Small Business Set-Aside</span>' : "") +
+            '<a class="official" href="' + t.u + '" target="_blank" rel="noopener">See the official solicitation →</a></div></div>';
+        }
+        html += '<div class="locked"><p>This is the free sample, from a single day of publication. The full list for your sector, daily alerts, bid/no-bid analysis and award history are for subscribers.</p><a class="btn btn-navy" href="#planes">See the plans — from $49/mo</a></div>';
+        box.innerHTML = html;
+        box.classList.add("show");
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    </script>
+
+  </body>
+</html>
