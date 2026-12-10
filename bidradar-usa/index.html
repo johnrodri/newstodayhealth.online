@@ -167,6 +167,37 @@
       .email-wrap { background: var(--bg); padding-bottom: 2px; }
       .email-caption { text-align: center; font-size: .8rem; color: var(--hero-sub); margin: 12px 0 0; }
 
+      /* email carousel */
+      .email-col { min-width: 0; }
+      .carousel { position: relative; width: min(430px, 100%); min-width: 0; max-width: 100%; }
+      .carousel .email-box { width: 100%; }
+      .carousel-track { display: flex; transition: transform .55s ease; min-width: 0; }
+      .carousel-slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; }
+      .carousel-slide .email-wrap { flex: 1; display: flex; flex-direction: column; }
+      .carousel-slide .email-body { flex: 1; }
+      .carousel-btn {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        width: 38px; height: 38px; min-height: 38px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface); color: var(--navy);
+        display: grid; place-items: center; cursor: pointer; padding: 0;
+        box-shadow: 0 4px 14px rgba(11, 33, 56, .18);
+      }
+      .carousel-btn:hover { background: var(--navy); color: #fff; }
+      .carousel-btn.prev { left: -14px; }
+      .carousel-btn.next { right: -14px; }
+      .carousel-btn svg { width: 18px; height: 18px; display: block; }
+      .carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; flex-wrap: wrap; }
+      .carousel-dots button {
+        width: 9px; height: 9px; min-height: 9px; border-radius: 999px; border: 0; padding: 0;
+        background: var(--input-line); cursor: pointer; transition: width .3s ease, background .3s ease;
+      }
+      .carousel-dots button.active { background: var(--navy); width: 24px; }
+      @media (max-width: 480px) {
+        .carousel-btn.prev { left: -8px; }
+        .carousel-btn.next { right: -8px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
+
       /* ---------- sections ---------- */
       section.block { padding: 64px 0; }
       section.block.white { background: var(--section); }
@@ -428,19 +459,154 @@
           </div>
 
           <div class="email-col">
-            <div class="email-box" aria-hidden="true">
-              <div class="email-head">
-                <span class="avatar">B</span>
-                <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
-              </div>
-              <div class="email-wrap">
-                <div class="email-body">
-                  <p class="msg hl"><b>Your delivery today: 6 new contracts in your sector.</b> First: <b>U.S. Coast Guard, Port Angeles, WA</b> — annual fire suppression &amp; system tests — bids due <b>Dec 11</b>.</p>
-                  <p class="msg"><b>2nd:</b> Deck construction in Big Pine Key, FL — bids due Dec 23.</p>
-                  <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+            <div class="carousel" id="delivery-carousel">
+              <div class="email-box">
+                <div class="carousel-track" aria-hidden="true">
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> Proof they get won: <b>ALLSERV won $186,000</b> on a landscaping contract in Georgia.</p>
+                        <p class="msg"><b>2nd:</b> Telecom contract at Fort Benning, GA — bids due Jan 13.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Telecom contract, Fort Benning, GA</b> — bids due <b>Jan 13</b>.</p>
+                        <p class="msg"><b>2nd:</b> LEGACY, a Georgia company, won $20,119 repairing a walk-in freezer for the government.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> Proof they get won: <b>LEGACY won $20,119</b> repairing a walk-in freezer for the government in Georgia.</p>
+                        <p class="msg"><b>2nd:</b> Housing trash services in Ilwaco, WA — bids due Dec 28.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>USCG Station Cape Disappointment housing trash services, Ilwaco, WA</b> — bids due <b>Dec 28</b>.</p>
+                        <p class="msg"><b>2nd:</b> U.S. Coast Guard, Port Angeles, WA — annual fire suppression &amp; system tests — bids due Dec 11.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>U.S. Coast Guard, Port Angeles, WA</b> — annual fire suppression &amp; system tests — bids due <b>Dec 11</b>.</p>
+                        <p class="msg"><b>2nd:</b> Deck construction in Big Pine Key, FL — bids due Dec 23.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Deck construction, Big Pine Key, FL</b> — bids due <b>Dec 23</b>.</p>
+                        <p class="msg"><b>2nd:</b> Ammonia system maintenance in Coeur d'Alene, ID — bids due Dec 16.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Ammonia system maintenance, Coeur d'Alene Nursery, ID</b> — bids due <b>Dec 16</b>.</p>
+                        <p class="msg"><b>2nd:</b> Facility support services in Tennessee — bids due Jan 6.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Facility Support Services, Tennessee</b> — bids due <b>Jan 6</b>.</p>
+                        <p class="msg"><b>2nd:</b> Carpet replacement at weather forecast offices in Florida — bids due Dec 14.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
+                  <div class="carousel-slide">
+                    <div class="email-head">
+                      <span class="avatar">B</span>
+                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                    </div>
+                    <div class="email-wrap">
+                      <div class="email-body">
+                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Carpet replacement at the JAX and TBW weather forecast offices, FL</b> — bids due <b>Dec 14</b>.</p>
+                        <p class="msg"><b>2nd:</b> ALLSERV won $186,000 on a landscaping contract in Georgia.</p>
+                        <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
+                      </div>
+                      <p class="email-cta">Open my delivery</p>
+                    </div>
+                  </div>
+
                 </div>
-                <p class="email-cta">Open my delivery</p>
               </div>
+              <button class="carousel-btn prev" type="button" aria-label="Previous example">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button class="carousel-btn next" type="button" aria-label="Next example">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <div class="carousel-dots" role="group" aria-label="Delivery examples"></div>
             </div>
             <p class="email-caption">Illustration with real data published on SAM.gov</p>
           </div>
@@ -923,6 +1089,62 @@
         box.classList.add("show");
         box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
+    </script>
+
+    <script>
+      // ===== Daily-delivery email carousel =====
+      (function () {
+        var carousel = document.getElementById("delivery-carousel");
+        if (!carousel) return;
+        var track = carousel.querySelector(".carousel-track");
+        var slides = carousel.querySelectorAll(".carousel-slide");
+        var dotsWrap = carousel.querySelector(".carousel-dots");
+        var labels = ["Landscaping", "Telecom", "Refrigeration & freezer repair", "Cleaning & waste",
+                      "Fire protection & maintenance", "Construction", "Maintenance", "Facility services", "Renovation"];
+        var idx = 0, timer = null;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var dots = [];
+        for (var i = 0; i < slides.length; i++) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.setAttribute("aria-label", "Show example: " + (labels[i] || ("example " + (i + 1))));
+          (function (n) {
+            d.addEventListener("click", function () { goTo(n); restart(); });
+          })(i);
+          dotsWrap.appendChild(d);
+          dots.push(d);
+        }
+        function goTo(n) {
+          idx = (n + slides.length) % slides.length;
+          track.style.transform = "translateX(-" + idx * 100 + "%)";
+          for (var j = 0; j < dots.length; j++) {
+            if (j === idx) { dots[j].classList.add("active"); dots[j].setAttribute("aria-current", "true"); }
+            else { dots[j].classList.remove("active"); dots[j].removeAttribute("aria-current"); }
+          }
+        }
+        function start() { if (!reduced && !timer) timer = setInterval(function () { goTo(idx + 1); }, 5000); }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function restart() { stop(); start(); }
+        carousel.querySelector(".carousel-btn.prev").addEventListener("click", function () { goTo(idx - 1); restart(); });
+        carousel.querySelector(".carousel-btn.next").addEventListener("click", function () { goTo(idx + 1); restart(); });
+        carousel.addEventListener("mouseenter", stop);
+        carousel.addEventListener("mouseleave", start);
+        carousel.addEventListener("focusin", stop);
+        carousel.addEventListener("focusout", start);
+        document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+        var startX = null;
+        var viewport = carousel.querySelector(".email-box");
+        viewport.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (startX === null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) { if (dx < 0) goTo(idx + 1); else goTo(idx - 1); }
+          startX = null;
+          start();
+        }, { passive: true });
+        goTo(0);
+        start();
+      })();
     </script>
 
   </body>
