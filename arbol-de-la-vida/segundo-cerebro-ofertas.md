@@ -20,8 +20,9 @@ Preço, entrega e garantia do Reset continuam [A DEFINIR] — nada aqui inventa 
 ## Fonte 1 — VTurb (YouTube): curso gratuito Low Ticket + Mini-VSL
 
 - **Vídeo:** https://www.youtube.com/watch?v=pj5A6KEFkKM
-- **Formato:** curso gratuito de 4h19, com Davi e Paulo, sobre faturar 6 dígitos/mês com Low Ticket e Mini-VSLs.
-- **Como foi lido:** pela descrição (índice), não pela transcrição completa. A descrição diz *o que* tem, não *como* fazer.
+- **Formato:** curso gratuito de 4h19, com Davi e Paulo, sobre faturar 6 dígitos/mês com Low Ticket e Mini-VSLs. Abertura pelo dono do VTurb; Davi Meurer e Paulo Henrique apresentados como tendo faturado "mais de R$ 4 milhões" com low ticket; aula bônus de mini-VSL de João Campos (fundador do VTurb, ex-copywriter de resposta direta).
+- **Como foi lido:** descrição + transcrição automática completa, lida 2026-12-11 (fonte: https://youtube2text.diguardia.org/v/faturando-6-d-gitos-m-s-com-low-ticket-mini-vsls-curso-gratuito-pj5A6KEFkKM). "Verbatim" abaixo = transcrito literalmente, com erros da transcrição automática preservados e assinalados.
+- **Base:** low ticket = produto barato, "R$ 29, R$ 39, R$ 49", refinado para "geralmente entre R$ 27 a 67", que resolve "uma dor bem específica". Mini-VSL = "uma carta de vendas em vídeo, mas mini… tem só 5 minutinhos". Tese: testar um projeto gastando só R$ 100; com R$ 1.000 dá para testar 10 projetos. Vender = "fazer o cliente comprar pela emoção e ele justificar isso pela lógica" — produto de R$ 29 se vende "em 2 minutos", produto de R$ 197 precisa de 30–40 min de convencimento.
 
 ### O esqueleto do curso (da descrição)
 - Os 3 nichos mais lucrativos para Low Ticket
@@ -33,17 +34,74 @@ Preço, entrega e garantia do Reset continuam [A DEFINIR] — nada aqui inventa 
 - As 4 leis dos anúncios
 - Como testar o primeiro projeto com só R$100
 
-### Trechos mais úteis (por tempo)
-- 01:08:40 — Criando Uma Solução Irresistível
-- 01:19:59 — Fazendo Seu Funil de Vendas (VSL com Quiz)
-- 02:05:25 — Criando Mini-VSLs
+### 01:08:40 — Criando Uma Solução Irresistível (lido 1:08:40–1:19:59)
 
-### Próximo passo desta fonte (pendente)
-Pegar a transcrição desses 3 trechos + os 2 docs extras linkados na descrição: o template de pesquisa de público e o doc da aula bônus de Mini-VSL. Só aí vira conteúdo, não só índice.
+**Mecanismo = o "como".** Verbatim (1:09:10): "mecanismo é o como a pessoa vai atingir o resultado." Verbatim (1:09:38): "ele é o maior elemento de prova, tá, da sua COP, porque do por que vai funcionar pra pessoa." Analogia: destino São Paulo a partir de Goiás — "Vai como? Vou de carro, vou de avião, vou de ônibus, até de mula". Regra: se o mecanismo é algo que a pessoa já testou e não funcionou, ela não ouve. Verbatim (1:10:15): "se tu falar algo que ela já testou antes e que não funcionou, então ela não vai te dar ouvidos." Se é algo novo, "conseguimos captar a atenção da pessoa e gerar esperança nela".
 
-### Aplicação no Reset
-- É o modelo do nosso funil: quiz + mini-VSL + low ticket.
-- A mini-VSL "camufla" a venda: entrega diagnóstico/leitura antes de pedir e-mail ou mostrar preço.
+**As 2 formas de fazer o cliente escutar (1:11:10–1:12:00):** 1) Falar algo novo que ela ainda não testou (ex.: emagrecimento — todo mundo fala dieta cetogênica e academia; chegou "Monjaro de pobre" e "captou a atenção"). 2) Falar o que todos falam, de uma maneira diferente (ex.: "Truque da chinesa", "dieta cetogênica que as famosas usam / que a Virgínia usa").
+
+**A equação da solução irresistível — 4 fatores (1:12:45–1:15:15), creditada a Alex Hormozi** (a transcrição grafa "Alex Ormose"): o mecanismo tem que transmitir os 4: 1) Alcançar o resultado dos sonhos; 2) Probabilidade percebida de realização — "o quão real parece… que argumento que tu vai me entregar"; 3) Diminuir o tempo — "ao invés de você emagrecer 5 kg na academia em 2 meses, você vai emagrecer 5 kg em uma semana"; 4) Diminuir o esforço — "rápido, simples, sem esforço", "algo simples e prático… algo palpável" (ex.: "uma água com limão de manhã… um ritual de 5 minutos").
+
+**Passo a passo para criar um mecanismo melhor que o do concorrente (1:15:21–1:19:51):** eles anunciam "sete passos", mas só ~6 itens são efetivamente enumerados — registrar a divergência, não inventar o 7º: 1) Pegar todas as ofertas dos concorrentes que estão escalando e identificar o mecanismo dele; 2) Deixar a promessa melhor e mais palpável (ex.: dieta low carb → "plano personalizado da dieta low carb"); 3) Mudar a entrega (ex.: de página de vendas para VSL com quiz); 4) Deixar mais simples/fácil ("a IA escreve por você em menos de uma hora"); 5) Adicionar credibilidade — não precisa ser super expert: "sou [chefe] de pesquisa da minha empresa", provas científicas, ou print de vídeo com 3,4 milhões de visualizações nos EUA; 6) Tempo + tirar o esforço ("escreve em uma hora", "a IA vai fazer para você"). **Exemplo trabalhado:** vender ebooks na Amazon (página de vendas, "ganhar dinheiro com ebooks") → refeita: mecanismo "vender ebooks na Amazon escritos por IA", promessa "ganhar 3.000 por mês", entrega "VSL com quiz", simplicidade "a IA faz em uma hora o que você ia demorar um mês", credibilidade "vários famosos falando".
+
+### 01:19:59 — Fazendo Seu Funil de Vendas (VSL com Quiz) (lido 1:19:59–~1:50:00)
+
+**Por que quiz + mini-VSL:** verbatim (1:21:19): o quiz "abre uma venda sem falar que é uma venda… de forma camuflada". "Você misturou o melhor dos dois mundos, a interação do quiz e o poder de conversão da mini [VSL]". Verbatim (1:22:14): o quiz vende "através de perguntas estratégicas, onde você vai fazer a própria pessoa chegar na conclusão que o seu produto… é a melhor coisa que vai acontecer na vida do cliente." Psicologia: a pessoa "se sente especial, ela se sente selecionada… sente que o conteúdo é personalizado… fica curiosa com o resultado e ela se compromete com as próprias respostas".
+
+**Estrutura do quiz — SPIN (1:23:24–1:27:10):** "a metodologia Spincell" na transcrição = **SPIN Selling** (Situação, Problema, Implicação, Necessidade). Situação: perguntas fáceis — idade, gênero, "há quanto tempo você tem esse problema?". Implicação: "cutucar o problema… colocar o dedo na ferida" — como afeta outras áreas, o que já tentou e não resolveu, consequências se não resolver. Verbatim (1:25:00): "Esse é o grande 80/20 da implicação." Necessidade: "O quão importante é para você emagrecer? … voltar a brincar com os teus filhos…"; "Em quanto tempo você quer atingir esse resultado?… em uma semana, em um mês, em 3 meses"; "Como seria para você se você conseguisse [o] resultado X em tempo X?"
+
+**Fechamento do quiz → diagnóstico → mini-VSL:** fórmula "VSL mais análise mais oferta". Tela de análise: "Estamos analisando as suas respostas, vamos te apresentar um diagnóstico personalizado" — e para ver o diagnóstico, a pessoa tem que assistir à VSL. **Os 4 objetivos de todo quiz vencedor (1:27:48–1:28:18):** 1) cutucar a dor, fazer ela sentir e admitir que tem aquele problema; 2) canalizar o desejo; 3) gerar identificação ("Será se você realmente sabe o que eu tô sentindo?"); 4) criar compromisso — "Cada resposta que ela dá naquele quiz… gera um microcompromisso".
+
+**Os 3 formatos de quiz que mais convertem (1:28:34–1:30:04):** 1) Conteúdo sigiloso/exclusivo ("Responda o teste e acesse o conteúdo exclusivo…"); 2) Algo personalizado ("você vai receber um plano personalizado…"); 3) Teste ou diagnóstico gratuito ("Faça seu diagnóstico gratuito").
+
+**Regra de ouro — nunca deixar o cliente responder algo negativo sobre a própria solução (1:30:05–1:31:12):** erro comum: pergunta "O quão importante é para você resolver esse problema?" com opção final "Não preciso nada, não quero mudar" — isso dá uma fuga. Correto: opções sem margem de fuga. Analogia do rato (verbatim, 1:30:48): "Se você for atacar um rato e você deixar um ponto de fuga, ele vai correr. Se você não dar um ponto de fuga para ele, ele vai te atacar."
+
+**A mini-VSL é o 80/20 do low ticket (1:31:18–1:33:32):** verbatim (1:31:44): "Mini VSL para mim, ela é 80/20 do low ticket… 80% da tua conversão vai vir do teu vídeo, que às vezes ele tem 2 minutos ou até 5 minutos." Por quê: "O único momento do funil onde é que você explica a lógica por trás da solução. Sem entender a lógica, ninguém vai comprar." Estrutura exata: "Anúncio, quiz, diagnóstico, mini página de vendas, checkout". A mini-VSL fica na mini página de vendas, em cima, com botão/texto embaixo "com delay".
+
+**Script da mini-VSL em 5 tópicos (1:35:09–1:43:00), com exemplo de emagrecimento:** 1) Boas-vindas + lead — "Parabéns por chegar até aqui… você passou no nosso teste porque você tá pronta para emagrecer 5 kg em apenas uma semana", continuação natural do quiz; 2) Conceito universal — "O seu corpo tem dois modos… o modo bom, que vai estar sempre queimando gordura, e o modo ruim…" + **vilão oculto** (algo sabotando ela; o problema não é ela); 3) Quebra de crença — por que tudo que ela tentou (dieta, academia) não funcionou, sempre com analogia simples ("É como tentar esvaziar uma banheira com a torneira aberta"); 4) Solução irresistível / mecanismo — "Existe uma forma para você emagrecer 5 kg em uma semana… isso aqui não é nada de mágica. Isso é a chave, é ciência"; 5) Decisão + CTA — "Você descobriu como você vai emagrecer 5 kg [em] uma semana ou você vai querer continuar sofrendo?" → botão para a página de vendas/checkout.
+
+**Os 3 gatilhos que toda mini-VSL tem que ter (1:42:56–1:44:06):** 1) **Vilão oculto** — "Você até hoje não emagreceu porque o teu hormônio está desregulado…"; 2) **Absolvição** — "isso não é culpa minha. Não é porque você é preguiçosa… É a biologia, não é preguiça, é o hormônio. Não é genética, é reversível"; 3) **Mecanismo lógico** — "simples… explique sempre em três passos: resolver o problema, restaurar o normal e manter o resultado".
+
+**Engenharia reversa / modelagem (1:44:09–~1:50:00):** "Nenhuma COP é escrita, ela é montada" — a partir da pesquisa de público e da pesquisa de concorrente. Método: pegar **top 3 concorrentes diretos** (mais anúncios) **+ 3 projetos fora do nicho**; anotar o que têm em comum e a psicologia por trás; depois montar a própria VSL/quiz com essa psicologia ("não é Ctrl+C, Ctrl+V, é entender o que está acontecendo no mercado e adaptar").
+
+### 02:05:25 — Criando Mini-VSLs (aula bônus, João Campos; lido 2:05:25–~2:29:40)
+
+João Campos lê em voz alta o Google Doc que escreveu — **este é o Doc 2 da descrição** ("Documento aula bônus Mini-VSLs").
+
+**Por que mini-VSL e não VSL longa (2:06:10–2:07:47):** "tem pessoas hoje faturando mais de sete dígitos por mês com estratégia de mini [VSL]". "Não é necessário ter um VSL [longo] para vender um produto barato. Na verdade, isso é uma coisa que vai prejudicar a venda." Mini-VSLs de **3 a 6 minutos**. Regra de ticket (2:07:21): "quanto mais alto for o ticket do produto, maior tem que ter que ser o teu processo de vendas".
+
+**A fórmula da mini-VSL — 5 partes (2:07:47–2:08:04):** 1) Introdução (lead) → 2) Agitar os problemas → 3) Ação acreditável → 4) Solução acreditável → 5) Oferta.
+
+**1) Lead (2:08:10–2:12:36):** serve para "vender a visualização". Tem que ser **congruente com a etapa anterior**: "se tu falou pra pessoa, olha, eu vou te entregar um diagnóstico personalizado, a tua lead tem que falar: 'Aqui tá o teu diagnóstico personalizado'". **3 elementos:** promessas, provas e curiosidades. **3 objetivos:** (a) fazer a pessoa assistir até o final; (b) elevar o estado emocional para um estado de compra; (c) diminuir o ceticismo. Sobre ceticismo (2:11:31): "se tu consegue fazer com que 1% das pessoas que veem o teu funil acreditem em ti, cara, tu já tá rico… um VSL converte a 1%".
+
+**2) Agitar o problema (2:12:36–2:13:58):** eleva o estado emocional (compra de low ticket "vai ser uma compra por impulso") e aumenta credibilidade/autoridade — sem ocupar muito espaço do mini-VSL.
+
+**3) Ação acreditável (2:13:58–2:21:16):** uma ação que, executada, dá o benefício que a pessoa quer — **e que é acreditável**. "Se eu falar… a ação que tu precisa fazer para emagrecer é acelerar o teu metabolismo. Isso vai ser muito mais acreditável do que… dar três pulinhos e olhar pro céu". **Transferência de desejo:** "Ela vai parar de desejar emagrecer e vai começar a desejar acelerar o metabolismo". **2 tipos:** (a) **resolver um problema** (saúde; em VSLs longas chamam de "mecanismo único do problema") — "tu tem um problema de falta de colágeno, então tu precisa repor colágeno"; (b) **agarrar uma oportunidade** (só desejo) — "tu precisa criar VSLs para ganhar dinheiro". Importância (2:19:05): "uma das coisas mais importantes, se não for a coisa mais importante do teu funil… se a pessoa não acreditar nisso, ela não vai acreditar em nada que vem depois".
+
+**4) Solução acreditável (2:21:16–2:23:44):** **o como executar a ação acreditável**. Quando a pessoa acredita nela, acontece a **segunda transferência de desejo**: da ação para a solução. Exemplo: rejuvenescer → repor colágeno → **massagens faciais**. "Vão ter duas transferências de desejo no nosso mini-VSL. A primeira é do benefício pra ação acreditável e a segunda é da ação acreditável pra solução acreditável" (2:22:16).
+
+**5) Oferta (2:23:44–2:24:36):** vender o produto de fato, ou vender a próxima etapa do funil. Objetivos: aumentar a percepção de valor, eliminar riscos e objeções com garantia, e fazer a pessoa comprar através do CTA.
+
+**Como escrever — comece pela única crença (2:24:36–2:28:45):** ordem: primeiro a ação acreditável + solução acreditável, depois o resto. **Template da única crença** (verbatim, 2:25:48): **"Fazer [a ação acreditável] é a chave para alcançar o seu desejo. E a melhor forma de fazer isso é com [a solução acreditável]."** (Variante: "a única forma" quando a solução é única.) É "a única crença que a pessoa precisa acreditar para que… fique óbvio para ela que ela tem que comprar nosso produto". **4 exemplos dados (2:26:32–2:27:24):** 1) "Repor colágeno é a chave para rejuvenescer. E a melhor forma é com massagens faciais." 2) "Remover toxina do seu corpo é a chave para emagrecer. E isso só é possível com sucos detox." 3) "Ingerir menos calorias é a chave para emagrecer e a melhor forma é com o Quito[san]…" (transcrição incerta). 4) "Criar VSLs é a chave para ganhar dinheiro na internet e a melhor forma é com o método RMBC do Stephan Georgi." Depois da única crença, o próximo passo é "um pequeno argumento que vai convencer o leitor de que a ação acreditável e a solução acreditável são reais" — com a técnica dos **"pontos lógicos"** (2:28:58), vista no capítulo 8 do livro *Kickstart Copywriting System*, de Clayton Makepeace e Tony Flores. **A explicação dos pontos lógicos começa em ~2:29:36 e ficou fora do trecho lido.**
+
+### Os 2 docs extras — URLs NÃO recuperadas
+- **Doc 1 — "Template completo de pesquisa de público"** — URL truncada na leitura como `https://docs.google.com/document/d/1U...` (só o prefixo "1U" visível).
+- **Doc 2 — "Documento aula bônus Mini-VSLs"** — URL truncada como `https://docs.google.com/document/d/1Z...` (só o prefixo "1Z" visível).
+- Tentativas sem sucesso: busca pelo título exato + docs.google.com, espelho yt.lemnoslife.com (erro de rede) e Invidious yewtu.be (bloqueado). **Links não inventados.** Caminho: abrir a descrição do vídeo no navegador e copiar os links completos de lá. Perda parcial: o conteúdo do Doc 2 está em grande parte lido em voz alta por João Campos acima.
+
+### Aplicação no Reset (Árbol de la Vida)
+- É o modelo do nosso funil: quiz + mini-VSL + low ticket. A mini-VSL "camufla" a venda: entrega diagnóstico/leitura antes de pedir e-mail ou mostrar preço.
+- **Única crença do Reset, no molde do template (a testar):** "Replantar a sua árvore (trocar a identidade no automático) é a chave para mudar a sua vida. E a melhor forma de fazer isso é com o protocolo de 1 dia." O vídeo insiste que a crença tem que ser altamente acreditável — "replantar em 1 dia" é o ponto a provar.
+- **Ação acreditável candidata:** "parar de adubar errado" (identificar o adubo errado = o piloto automático); **solução acreditável:** o protocolo de 1 dia (manhã escavação, dia interrupções, noite síntese). As duas transferências de desejo (vida nova → replantar → protocolo de 1 dia) espelham o quiz atual (árvore → 6 perguntas de cuidado → mini-VSL).
+- **Quiz:** a estrutura SPIN já existe em parte (data de nascimento = situação; perguntas de cuidado = implicação), mas o vídeo sugere explicitar a pergunta de necessidade ("Em quanto tempo você quer…?", "O quão importante é…?") antes do diagnóstico — e **nunca oferecer opção de fuga** ("não quero mudar") nas respostas.
+- **Mini-VSL:** o script de 5 tópicos de Davi/Paulo (boas-vindas → conceito universal → quebra de crença → solução → decisão) e a fórmula de João Campos (lead → agitar → ação acreditável → solução acreditável → oferta) são duas versões do mesmo esqueleto; a de João Campos é mais rigorosa (dupla transferência de desejo + única crença) e vale como checklist de revisão da mini-VSL atual. Os 3 gatilhos (vilão oculto, absolvição, mecanismo lógico em 3 passos: resolver → restaurar → manter) já têm paralelo no funil (vilão = piloto automático/adubo errado; absolvição = "não é você, é o adubo").
+- **Conflito a notar / testar:** João Campos diz que VSL longa prejudica a venda de produto barato — o funil atual tem mini-VSL + VSL longa. Isso não invalida o modelo Astra (que usa as duas), mas é um ponto de teste: medir se a VSL longa ajuda ou atrapalha depois da mini-VSL, pela métrica já definida (conclusão do quiz + visualização da mini-VSL).
+- **Para testar:** revisar a mini-VSL atual contra o checklist de João Campos (lead congruente com o diagnóstico, 3 elementos, dupla transferência, única crença, 3 gatilhos) e contra a equação de Hormozi (resultado dos sonhos + probabilidade percebida + menos tempo + menos esforço).
+
+### Próximo passo desta fonte (ainda pendente)
+- Explicação dos "pontos lógicos" (~2:29:36 em diante) e os "elementos de prova" da ação acreditável — ficaram fora do trecho lido.
+- URLs completas dos 2 Google Docs — copiar da descrição no navegador.
+- Não lido: aula 2 (nicho + pesquisa, 00:12:34, prompts de IA e template de pesquisa), Deeptube (00:38:50), anúncios (03:41:11), teste com R$ 100 (03:58:05) e otimização (04:09:43).
 
 ---
 
@@ -141,7 +199,7 @@ https://lastlink.com/p/C54C4B145/checkout-payment
 - **Metáfora (o protocolo traduzido):** Raiz = identidade / crenças. Solo = ambiente. Adubo = o que você alimenta todo dia. Água = atenção / energia. Poda = cortar a identidade velha. Fruto = resultado visível.
 - **Hook da mini-VSL:** "Você não tem uma árvore fraca. Você está adubando errado. Em 1 dia dá pra replantar." (em espanhol: "No tienes un árbol débil. Estás abonando mal. En 1 día se puede replantar.")
 - **Religião, sem amarrar numa igreja:** Árvore da Vida está em quase todas as tradições — Bíblia, imaginário celta, senso comum. Linguagem universal já aprovada na Variante Fé: propósito, chamado, alma, luz — sem versículo, igreja ou promessa de milagre.
-- **Estado:** funil principal desde 2026-12-10, agora todo em espanhol neutro (Árbol de la Vida), com quiz por data de nascimento revelando a árvore real da tabela das 21, depois 6 perguntas de cuidado, mini-VSL, VSL longa com 30 perguntas, oferta, FAQ e todos os criativos reescritos em linguagem de árvore. Sem português, sem Dan Koe, sem AQAL, sem barco/farol no funil principal.
+- **Estado:** funil principal desde 2026-12-10, agora todo em espanhol neutro (Árbol de la Vida), com quiz por data de nascimento revelando a árvore real da tabela das 21, depois 6 perguntas de cuidado, mini-VSL, VSL longa com 30 perguntas, oferta, FAQ e todos os criativos reescritos em linguagem de árvore. Sem português, sem Dan Koe, sem AQAL, sem barco/farol no funil principal. Desde 2026-12-11 o quiz pede o nome no início e o nome aparece sobreposto no início dos vídeos ("Hola, [nome]…", "Video personalizado para [nome]"), e o vídeo completo ganhou player com narração em espanhol (voz do navegador, não arquivo MP4 gravado) — vídeo travado até completar o quiz. A versão limpa para o cliente está no ar em https://newstodayhealth.online/arbol-de-la-vida/ (commit 8df70bba); gerar o vídeo real e subir no VTurb foi aprovado por Jonathan em 2026-12-11 e está como próximo passo.
 
 ---
 
@@ -170,9 +228,9 @@ https://lastlink.com/p/C54C4B145/checkout-payment
 
 ## Próximas fontes a entrar aqui
 
-- [ ] Transcrição dos 3 trechos da Fonte 1 (01:08:40, 01:19:59, 02:05:25) + template de pesquisa de público + doc da aula bônus de Mini-VSL.
+- [x] Transcrição dos 3 trechos da Fonte 1 (01:08:40, 01:19:59, 02:05:25) — feita 2026-12-11, ver Fonte 1. Faltam só: "pontos lógicos" (~2:29:36 em diante), URLs completas dos 2 Google Docs (copiar da descrição no navegador) e as aulas não lidas (nicho/pesquisa 00:12:34, Deeptube 00:38:50, anúncios 03:41:11, teste R$ 100 03:58:05, otimização 04:09:43).
 - [ ] Top 10–15 criativos de cada funil por longevidade, com ID, data, gancho e link da Biblioteca (vídeos não são baixáveis pela Biblioteca).
 - [ ] Próximo vídeo bom do canal VTurb — entra como Fonte 5, no mesmo formato.
 
 ---
-*Última atualização: 2026-12-11. Fontes 2 e 3 mapeadas 2026-12-10, sem compra. Upsells pós-compra não verificados em nenhuma das duas — exigiriam comprar.*
+*Última atualização: 2026-12-11. Fonte 1 transcrita nos 3 trechos principais 2026-12-11. Fontes 2 e 3 mapeadas 2026-12-10, sem compra. Upsells pós-compra não verificados em nenhuma das duas — exigiriam comprar.*
