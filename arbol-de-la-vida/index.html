@@ -138,6 +138,14 @@ body.restoring .screen.active{animation:none}
 .next-step ol b{color:var(--ink)}
 .next-step .btn{width:100%;min-height:58px;font-size:1.05rem;margin-top:16px}
 .fine-print{color:var(--muted);font-size:.88rem;margin-top:18px;line-height:1.55}
+.price-card{margin-top:22px;border:2px solid #16a34a;border-radius:20px;padding:24px 20px;text-align:center;background:color-mix(in srgb,#16a34a 6%,var(--bg))}
+.price-card .price{font-family:Newsreader,Georgia,serif;font-size:clamp(2.1rem,8vw,2.8rem);font-weight:900;line-height:1.05}
+.price-card .price-note{color:var(--muted);font-size:.98rem;margin-top:8px;line-height:1.55}
+.price-card .btn{width:100%;min-height:66px;font-size:1.18rem;margin-top:18px}
+.price-card .secure-note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.assurance{display:grid;gap:10px;margin-top:14px;text-align:left}
+.assurance div{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1rem;line-height:1.5}
+.assurance b{display:block}
 
 @media(prefers-reduced-motion:reduce){
   .screen.active,.screen.leaving,.slide-fwd,.slide-back{animation:none}
@@ -302,9 +310,21 @@ body.restoring .screen.active{animation:none}
       <div class="result-block"><h3>🎁 Bono 2 — Diagnóstico de tu Árbol</h3><p>Tu árbol por fecha de nacimiento, su rasgo y tu error de cuidado — en lenguaje de todos los días, sin término técnico — y cuál es el cuidado correcto a partir de ahora.</p></div>
       <div class="result-block"><h3>🎁 Bono 3 — Alarmas de Poda y Riego</h3><p>Las alarmas listas para usar (11:00, 13:30, 15:15, 17:00, 19:30, 21:00) y la lista diaria de cuidado: podar lo que sobra, regar lo que importa.</p></div>
 
-      <div class="next-step" id="nextStep" hidden>
-        <h3 id="nextStepTitle">Tu primer paso es mañana por la mañana</h3>
-        <p style="color:var(--muted)">La compra del protocolo todavía no está abierta en esta página. Tu diagnóstico ya quedó hecho — deja listo tu día de replante con estos tres pasos:</p>
+      <div class="price-card" aria-label="Precio y acceso">
+        <p class="eyebrow" style="color:#15803d;margin-bottom:8px">Árbol de la Vida — Protocolo Reset de 1 Día</p>
+        <p class="price">US$ 17,90 · pago único</p>
+        <p class="price-note">Sin mensualidad. Acceso de por vida. En el checkout seguro, el valor final aparece convertido a tu moneda local.</p>
+        <a class="btn" href="https://pay.cakto.com.br/75qc8vh_1452178" target="_blank" rel="noopener">Quiero replantar mi árbol →</a>
+        <p class="secure-note">🔒 Pago seguro · tarjeta, PayPal y métodos locales según tu país</p>
+        <div class="assurance">
+          <div><span aria-hidden="true">📱</span><p><b>Acceso inmediato, en tu celular</b> Apenas se confirma el pago, recibes el acceso por e-mail a la guía interactiva y al PDF imprimible. Sin esperar envío.</p></div>
+          <div><span aria-hidden="true">🛡️</span><p><b>Garantía de 7 días</b> Entra, haz tu día de replante y, si no es para ti, pide el reembolso dentro de los 7 días. Simple, sin preguntas.</p></div>
+        </div>
+      </div>
+
+      <div class="next-step" id="nextStep">
+        <h3 id="nextStepTitle">Después de comprar, tu primer paso es mañana por la mañana</h3>
+        <p style="color:var(--muted)">Con el acceso en tu celular, deja listo tu día de replante con estos tres pasos:</p>
         <ol>
           <li><b>Elige tu mañana:</b> un día en el que puedas empezar temprano y sin prisa. Ese es tu día de replante.</li>
           <li><b>Prepara tus alarmas de poda:</b> 11:00, 13:30, 15:15, 17:00, 19:30 y 21:00. Cada alarma corta una rama del piloto automático.</li>
@@ -319,11 +339,14 @@ body.restoring .screen.active{animation:none}
       <details><summary>¿De verdad cabe en 1 día?</summary><p style="color:var(--muted)">El protocolo está diseñado para un solo día: mañana cavar la raíz (14 preguntas), durante el día podar con 9 interrupciones programadas y en la noche regar bien con la síntesis (7 preguntas). No es un curso de semanas: es un día guiado, con principio y fin.</p></details>
       <details><summary>¿Esto es religioso?</summary><p style="color:var(--muted)">La referencia a Jesús es su enseñanza sobre el árbol y el fruto, usada como metáfora del cuidado. Sin iglesia específica y sin promesa de milagro: la promesa es el protocolo de 1 día, el cuidado correcto.</p></details>
       <details><summary>¿Y si ya intenté cambiar muchas veces?</summary><p style="color:var(--muted)">Probablemente intentaste cambiar el fruto — promesas, fuerza de voluntad, metas nuevas — con el mismo abono de siempre. El Reset no te pide más esfuerzo: corrige el cuidado en la raíz, en 1 día, para que el fruto siga solo.</p></details>
-      <details><summary>¿Cómo empiezo?</summary><p style="color:var(--muted)">Toca el botón de abajo y deja listo tu primer paso: elige tu mañana de replante y prepara tus alarmas de poda. La compra del protocolo todavía no está abierta en esta página, así que hoy el paso real es ese: salir de aquí con tu día elegido.</p></details>
+      <details><summary>¿Cómo recibo el protocolo?</summary><p style="color:var(--muted)">El acceso es inmediato: apenas se confirma el pago, recibes por e-mail el acceso al área de miembros, con la guía interactiva y el PDF imprimible. Lo abres en tu celular, sin descargar programas y sin esperar envío. El acceso es de por vida.</p></details>
+      <details><summary>¿Y si no es para mí?</summary><p style="color:var(--muted)">Tienes 7 días de garantía. Entra, revisa el protocolo y, si decides que no es para ti, pide el reembolso dentro de los 7 días. Simple, sin preguntas.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p style="color:var(--muted)">El precio es US$ 17,90 en un pago único, sin mensualidad. En el checkout seguro puedes pagar con tarjeta, PayPal y métodos locales según tu país, y el valor final aparece convertido a tu moneda local antes de confirmar.</p></details>
+      <details><summary>¿Cómo empiezo?</summary><p style="color:var(--muted)">Toca el botón «Quiero replantar mi árbol», completa el pago seguro y tu acceso llega de inmediato a tu e-mail. Después elige tu mañana de replante, prepara tus alarmas de poda y empieza cavando la raíz.</p></details>
       <p class="fine-print">Reset de 1 Día · Árbol de la Vida — contenido educativo; no es asesoramiento médico, psicológico ni financiero.</p>
       <div class="big-cta">
-        <button class="btn" id="ctaBtn">Quiero replantar mi árbol →</button>
-        <p class="cta-note">Empieza dejando listo tu primer paso de mañana.</p>
+        <a class="btn" href="https://pay.cakto.com.br/75qc8vh_1452178" target="_blank" rel="noopener">Quiero replantar mi árbol →</a>
+        <p class="cta-note">US$ 17,90 · pago único · acceso inmediato · garantía de 7 días</p>
       </div>
     </div>
   </section>
@@ -545,7 +568,6 @@ document.querySelectorAll('[data-redo]').forEach(function(b){b.addEventListener(
   userName=''; userFirst=''; userTree=null; userTreeLabel='';
   document.getElementById('userNameInput').value='';
   daySel.value=''; monthSel.value='';
-  document.getElementById('nextStep').hidden=true;
   clearState();
   updatePersonalization();
   showScreen('nombre','back');
@@ -571,7 +593,7 @@ function updatePersonalization(){
     od.innerHTML=userFirst+", tu árbol es <b style=\"color:var(--ink)\">"+userTree+"</b>"+(userErrorKey?(" y tu error de cuidado es "+errorPhrases[userErrorKey]):"")+". El Reset de 1 Día corrige ese cuidado de principio a fin: resolver tu raíz, restaurar tu cuidado y mantener tu fruto.";
   }
   var nt=document.getElementById("nextStepTitle");
-  if(nt&&has) nt.textContent=userFirst+", tu primer paso es mañana por la mañana";
+  if(nt&&has) nt.textContent=userFirst+", después de comprar tu primer paso es mañana por la mañana";
   if(typeof vsecC!=="undefined"&&vsecC===0){var co=document.getElementById("completoOverlay"); if(co) co.classList.add("show");}
 }
 
@@ -653,14 +675,7 @@ document.getElementById("vBarC").addEventListener("click",function(e){
   vsecC=Math.round(ratio*vtotalC); lastSegC=-1; renderC(true);
 });
 
-/* oferta: el botón abre el primer paso real, sin callejón sin salida */
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
-document.getElementById('ctaBtn').addEventListener('click',function(){
-  var panel=document.getElementById('nextStep');
-  panel.hidden=false;
-  updatePersonalization();
-  panel.scrollIntoView({behavior:'smooth',block:'start'});
-});
 document.getElementById('copyAlarms').addEventListener('click',function(){
   var text='Mis alarmas de poda y riego — Reset de 1 Día\n11:00 · 13:30 · 15:15 · 17:00 · 19:30 · 21:00\nCada alarma corta una rama del piloto automático: podar lo que sobra, regar lo que importa.';
   var btn=this;
