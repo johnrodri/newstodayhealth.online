@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>BidRadar — Sell to the government without hunting solicitations · Radar $49/mo or $397/yr</title>
-    <meta name="description" content="Federal contract radar for U.S. small businesses (SAM.gov + Grants.gov + USAspending). Free UEI lookup — see the contracts open for your business. Radar $49/mo or $397/yr." />
+<title>BidRadar | Find federal bids by ZIP code and trade</title>
+<meta name="description" content="Preview federal bids by state and trade. Search with a ZIP code, check deadlines and open the original SAM.gov notice. No UEI needed to search.">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -398,45 +398,60 @@
         .brand { margin-bottom: 30px; }
         .guarantee-card { flex-direction: column; align-items: flex-start; padding: 22px; }
       }
-    </style>
+
+.members{margin-left:auto;font-size:15px;color:#153f69;text-decoration:underline}
+.hero-grid>*{min-width:0}.results,.tender{overflow-wrap:anywhere}
+.hero-form input,.hero-form select{box-sizing:border-box;text-transform:none;letter-spacing:normal}
+.result-item a,.tender a{display:inline-block;color:#134e86;font-weight:700;margin-top:12px}
+.results{scroll-margin-top:20px}.results-head{line-height:1.5}
+@media(max-width:600px){.brand{margin-bottom:18px}.hero h1{font-size:2.05rem}.hero .sub{font-size:1rem;margin-bottom:15px}.hero{padding-top:16px}.members{font-size:13px}.hero-form select{font-size:16px}.btn-form{font-size:1rem}.counter-line{font-size:.86rem;margin-bottom:10px}}
+</style>
   </head>
   <body>
 
-    <div class="src-strip">
-      <div class="wrap">
-        <span><b>Official sources:</b> SAM.gov · System for Award Management (federal contracts)</span>
-        <span class="dot">●</span>
-        <span>Grants.gov · federal grants</span>
-        <span class="dot">●</span>
-        <span>USAspending · federal award history — Every listing links to the official publication</span>
-      </div>
-    </div>
+
+
+
+
+
+
+
+
+
 
     <!-- ============ HERO + FREE LOOKUP ============ -->
     <header class="hero" id="lookup">
       <div class="wrap">
-        <p class="brand"><span class="brand-dot"></span>Bid<span class="brand-amber">Radar</span></p>
+        <p class="brand"><span class="brand-dot"></span>Bid<span class="brand-amber">Radar</span><a class="members" href="https://bidradar-usa-app-wewin7.vercel.app/">Member area</a></p>
         <div class="hero-grid">
           <div>
-            <p class="counter-line"><span class="live-dot"></span>763 open federal opportunities in the live feed*</p>
-            <h1>Sell to the government without hunting solicitations: <span class="hl">the contracts your business can win arrive every day</span></h1>
-            <p class="sub">Enter your free government business ID (UEI) and see, free, which contracts are open for you — even if you have never bid before.</p>
-
-            <form class="hero-form" id="lookup-form" novalidate>
-              <p class="form-title">Free lookup with your UEI</p>
-              <p class="lead">Pick your sector and see right now how many open contracts match your business — with a free sample.</p>
-              <label for="uei">Your company's UEI</label>
-              <input id="uei" name="uei" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
-                     placeholder="E.g.: H1JK2LM3NP45" />
-              <label for="sector">Your sector</label>
-              <select id="sector" name="sector">
-                <option value="construction">Construction &amp; building</option>
+<p class="counter-line"><span class="live-dot"></span>Federal bids from SAM.gov</p>
+<h1>What’s the government <span class="hl">buying in your state?</span></h1>
+<p class="sub">Find federal bids for the work your business already does. Check deadlines and read the original notice for free.</p>
+<form class="hero-form" id="lookup-form" novalidate>
+<label for="zip">Business ZIP code</label>
+<input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required placeholder="Enter 5 digits" />
+<label for="sector">What does your business do?</label>
+<select id="sector" name="sector" required>
+<option value="">Choose your trade</option>
+<option value="auto">Auto &amp; trailer repair</option>
+<option value="clean">Janitorial &amp; cleaning</option>
+<option value="hvac">HVAC &amp; refrigeration</option>
+<option value="yard">Landscaping &amp; snow removal</option>
+<option value="electrical">Electrical work</option>
+<option value="paint">Painting</option>
+<option value="plumb">Plumbing</option>
+<option value="waste">Waste collection</option>
+<option value="roof">Roofing</option>
+<option value="moving">Moving &amp; freight</option>
+<option value="security">Security services</option>
+<option value="catering">Catering</option>                <option value="construction">Construction &amp; building</option>
                 <option value="health">Health &amp; medical supplies</option>
-                <option value="cleaning">Cleaning, waste &amp; maintenance</option>
+                <option value="cleaning">Facilities &amp; maintenance</option>
                 <option value="it">IT &amp; technology</option>
-                <option value="transport">Transport &amp; vehicles</option>
+                <option value="transport">Transportation &amp; warehousing</option>
                 <option value="energy">Energy, water &amp; environment</option>
-                <option value="professional">Professional services &amp; security</option>
+                <option value="professional">Professional services</option>
                 <option value="food">Food &amp; catering</option>
                 <option value="manufacturing">Manufacturing &amp; supplies</option>
                 <option value="trade">Wholesale &amp; retail trade</option>
@@ -444,8 +459,33 @@
                 <option value="education">Education &amp; training</option>
                 <option value="agriculture">Agriculture &amp; forestry</option>
                 <option value="other">Other sector — show me all</option>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               </select>
-              <button class="btn btn-amber btn-form" type="submit">See my contracts free</button>
+              <button class="btn btn-amber btn-form" type="submit">Find my bids free</button>
               <p class="form-error" id="form-error" role="alert"></p>
             </form>
             <ul class="check-row">
@@ -453,8 +493,8 @@
               <li><span class="ck">✓</span> No signup</li>
               <li><span class="ck">✓</span> Instant result</li>
             </ul>
-            <p class="hero-note">Public data: your UEI doesn't become a registration. Nothing is sent or saved by this lookup.</p>
-            <p class="counter-note">*763 opportunities in the live SAM.gov feed, checked December 9, 2026. 245 of them are set aside for small businesses.</p>
+<p class="hero-note">Your ZIP code selects your state. No UEI needed to search.</p>
+<p class="counter-note" id="asof"></p>
             <div class="results" id="results" aria-live="polite"></div>
           </div>
 
@@ -466,135 +506,135 @@
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> Proof they get won: <b>ALLSERV won $186,000</b> on a landscaping contract in Georgia.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> Proof they get won: <b>ALLSERV won $186,000</b> on a landscaping contract in Georgia.</p>
                         <p class="msg"><b>2nd:</b> Telecom contract at Fort Benning, GA — bids due Jan 13.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Telecom contract, Fort Benning, GA</b> — bids due <b>Jan 13</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>Telecom contract, Fort Benning, GA</b> — bids due <b>Jan 13</b>.</p>
                         <p class="msg"><b>2nd:</b> LEGACY, a Georgia company, won $20,119 repairing a walk-in freezer for the government.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> Proof they get won: <b>LEGACY won $20,119</b> repairing a walk-in freezer for the government in Georgia.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> Proof they get won: <b>LEGACY won $20,119</b> repairing a walk-in freezer for the government in Georgia.</p>
                         <p class="msg"><b>2nd:</b> Housing trash services in Ilwaco, WA — bids due Dec 28.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>USCG Station Cape Disappointment housing trash services, Ilwaco, WA</b> — bids due <b>Dec 28</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>USCG Station Cape Disappointment housing trash services, Ilwaco, WA</b> — bids due <b>Dec 28</b>.</p>
                         <p class="msg"><b>2nd:</b> U.S. Coast Guard, Port Angeles, WA — annual fire suppression &amp; system tests — bids due Dec 11.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>U.S. Coast Guard, Port Angeles, WA</b> — annual fire suppression &amp; system tests — bids due <b>Dec 11</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>U.S. Coast Guard, Port Angeles, WA</b> — annual fire suppression &amp; system tests — bids due <b>Dec 11</b>.</p>
                         <p class="msg"><b>2nd:</b> Deck construction in Big Pine Key, FL — bids due Dec 23.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Deck construction, Big Pine Key, FL</b> — bids due <b>Dec 23</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>Deck construction, Big Pine Key, FL</b> — bids due <b>Dec 23</b>.</p>
                         <p class="msg"><b>2nd:</b> Ammonia system maintenance in Coeur d'Alene, ID — bids due Dec 16.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Ammonia system maintenance, Coeur d'Alene Nursery, ID</b> — bids due <b>Dec 16</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>Ammonia system maintenance, Coeur d'Alene Nursery, ID</b> — bids due <b>Dec 16</b>.</p>
                         <p class="msg"><b>2nd:</b> Facility support services in Tennessee — bids due Jan 6.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Facility Support Services, Tennessee</b> — bids due <b>Jan 6</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>Facility Support Services, Tennessee</b> — bids due <b>Jan 6</b>.</p>
                         <p class="msg"><b>2nd:</b> Carpet replacement at weather forecast offices in Florida — bids due Dec 14.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
                   <div class="carousel-slide">
                     <div class="email-head">
                       <span class="avatar">B</span>
-                      <span><b>BidRadar — Your delivery today</b><small>Daily email · your sector only</small></span>
+                      <span><b>BidRadar — Sample digest</b><small>Federal bid examples</small></span>
                     </div>
                     <div class="email-wrap">
                       <div class="email-body">
-                        <p class="msg hl"><b>Your delivery today: new contracts in your sector.</b> First: <b>Carpet replacement at the JAX and TBW weather forecast offices, FL</b> — bids due <b>Dec 14</b>.</p>
+                        <p class="msg hl"><b>Sample digest: new contracts in your sector.</b> First: <b>Carpet replacement at the JAX and TBW weather forecast offices, FL</b> — bids due <b>Dec 14</b>.</p>
                         <p class="msg"><b>2nd:</b> ALLSERV won $186,000 on a landscaping contract in Georgia.</p>
                         <p class="msg">The rest are in your member area, with the solicitation and the deadline for each one.</p>
                       </div>
-                      <p class="email-cta">Open my delivery</p>
+                      <p class="email-cta">Sample only · check deadlines on SAM.gov</p>
                     </div>
                   </div>
 
@@ -608,7 +648,7 @@
               </button>
               <div class="carousel-dots" role="group" aria-label="Delivery examples"></div>
             </div>
-            <p class="email-caption">Illustration with real data published on SAM.gov</p>
+            <p class="email-caption">Historical examples • availability and deadlines change</p>
           </div>
         </div>
       </div>
@@ -618,56 +658,56 @@
     <section class="block white">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Your delivery today</h2>
-          <p>This is how the radar arrives every day: new contracts, with their agency and deadline. This is a real sample, published on SAM.gov on December 9, 2026. Federal solicitations rarely publish an estimated value — when the agency doesn't publish one, we say so.</p>
-        </div>
-        <div class="tender-grid">
-          <article class="tender featured">
-            <div class="top"><span class="sector-tag">Fire protection &amp; maintenance</span><span class="pub">SAM.gov · 70Z0L3227Q20190002</span></div>
-            <h3>U.S. Coast Guard Air Station Port Angeles Annual Fire Suppression &amp; System Tests — Amendment 01</h3>
-            <p class="buyer">U.S. Coast Guard — Port Angeles, WA</p>
-            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-11">Deadline: Dec 11, 2026</span><span class="setaside">Small Business Set-Aside</span></div>
-          </article>
-          <article class="tender">
-            <div class="top"><span class="sector-tag">Construction</span><span class="pub">SAM.gov · 140FF027Q0122</span></div>
-            <h3>DECK CONSTRUCTION</h3>
-            <p class="buyer">Big Pine Key, FL</p>
-            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-23">Deadline: Dec 23, 2026</span><span class="setaside">Small Business Set-Aside</span></div>
-          </article>
-          <article class="tender">
-            <div class="top"><span class="sector-tag">Maintenance</span><span class="pub">SAM.gov · 1284LL27Q0007</span></div>
-            <h3>Ammonia System Maintenance, Coeur d'Alene Nursery, Idaho Panhandle National Forests</h3>
-            <p class="buyer">Coeur d'Alene, ID</p>
-            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-16">Deadline: Dec 16, 2026</span><span class="setaside">Small Business Set-Aside</span></div>
-          </article>
-          <article class="tender">
-            <div class="top"><span class="sector-tag">Facility services</span><span class="pub">SAM.gov · FA910127RB001</span></div>
-            <h3>Facility Support Services (FSS) III — Request for Proposal (RFP), Amendment 1</h3>
-            <p class="buyer">Tennessee</p>
-            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2027-01-06">Deadline: Jan 6, 2027</span><span class="setaside">Small Business Set-Aside</span></div>
-          </article>
-          <article class="tender">
-            <div class="top"><span class="sector-tag">Cleaning &amp; waste</span><span class="pub">SAM.gov · 70ZL1227Q3047500002</span></div>
-            <h3>USCG Station Cape Disappointment Housing Trash Services</h3>
-            <p class="buyer">Ilwaco, WA</p>
-            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-28">Deadline: Dec 28, 2026</span><span class="setaside">Small Business Set-Aside</span></div>
-          </article>
-          <article class="tender">
-            <div class="top"><span class="sector-tag">Renovation</span><span class="pub">SAM.gov · 1305M327Q0043</span></div>
-            <h3>JAX and TBW Weather Forecast Office Carpet Replacement</h3>
-            <p class="buyer">Florida</p>
-            <p class="value-line"><b>Estimated value:</b> not published by the agency</p>
-            <div class="foot"><span class="deadline-chip" data-deadline="2026-12-14">Deadline: Dec 14, 2026</span><span class="setaside">Small Business Set-Aside</span></div>
-          </article>
-        </div>
-        <p class="grants-note">Your delivery also includes federal grants — money you apply for, not bid on. Two open now: <a href="https://www.grants.gov/search-results-detail/364263" target="_blank" rel="noopener">FY 2026 Great American Digital Corridors (GADC) Program</a> — DOT Federal Highway Administration — closes Dec 28, 2026 · <a href="https://www.grants.gov/search-results-detail/364171" target="_blank" rel="noopener">FY 2027 Crash Causal Factors Program</a> — DOT Federal Motor Carrier Safety Administration — closes Dec 28, 2026.</p>
-        <p class="proof-note">*Figures from the live SAM.gov feed checked December 9, 2026: 763 open opportunities, 245 of them total small business set-asides. The award history always links to the official USAspending record: who won and for how much is verifiable at the source, not in a screenshot.</p>
-        <p class="proof-note">Federal solicitations don't publish an estimated value — the government reveals the amount when the contract is awarded. That's why the values on this page are in 'Who won before'.</p>
+<h2>Inside the radar</h2><p id="status">Federal solicitations by deadline. Check the official notice for closing times and amendments.</p></div><div class="tender-grid" id="examples"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p class="grants-note">Looking for grants? Explore federal programs separately in the Grants tab.</p>
+<p class="proof-note">Estimated values are shown only when published. Past awards are separate from current solicitations.</p>
+
       </div>
     </section>
 
@@ -679,8 +719,8 @@
           <p>Every week, federal agencies award contracts to businesses that heard about them in time. Most small businesses in those trades never even knew the contract existed while the deadline was open.</p>
         </div>
         <ol class="status-steps">
-          <li class="done"><span class="st-mark">✓</span><span><b>Free lookup</b><small>Your UEI and sector, above — already done</small></span></li>
-          <li><span class="st-mark">2</span><span><b>Daily alerts</b><small>Every day, the new contracts in your sector, by email</small></span></li>
+          <li class="done"><span class="st-mark">✓</span><span><b>Free lookup</b><small>Search by ZIP code and trade</small></span></li>
+          <li><span class="st-mark">2</span><span><b>Daily alerts</b><small>Every day, the new contracts in your sector, in your dashboard</small></span></li>
           <li><span class="st-mark">3</span><span><b>Subscribe</b><small>Radar $49/mo or $397/yr, no lock-in</small></span></li>
           <li><span class="st-mark">4</span><span><b>Radar on</b><small>The next ones won't pass you by</small></span></li>
         </ol>
@@ -688,7 +728,7 @@
         <ul class="loss-points">
           <li>New contracts every day, not only when you remember to look.</li>
           <li>Every notice arrives with the reason: why it fits what your business sells.</li>
-          <li>The deadline always visible, with a reminder the day before it closes.</li>
+          <li>The deadline always visible, with the official notice one click away.</li>
         </ul>
       </div>
     </section>
@@ -712,9 +752,9 @@
           <li>
             <span class="ck">✓</span>
             <div>
-              <span class="tag">YOUR UEI</span>
+              <span class="tag">YOUR TRADE</span>
               <h3>Filters by what your business sells</h3>
-              <p>From your UEI, the radar works with the code for what your business sells (NAICS) and drops everything that isn't your trade.</p>
+<p>Choose your trade to filter notices by industry code or keywords. Your ZIP code selects the state where the work is listed.</p>
             </div>
           </li>
           <li>
@@ -780,14 +820,14 @@
         </div>
         <div class="dato-stats">
           <div class="stat-card">
-            <p class="s-label">In the live SAM.gov feed</p>
+            <p class="s-label">SAM.gov snapshot</p>
             <p class="s-num mono">763</p>
-            <p class="s-text">open federal opportunities right now, checked December 9, 2026. Finding them would mean going portal by portal, one by one.</p>
+<p class="s-text">federal opportunities in the December 9, 2026 snapshot.</p>
           </div>
           <div class="stat-card navy">
             <p class="s-label">Set aside for small business</p>
             <p class="s-num mono">245</p>
-            <p class="s-text">of those 763 opportunities are total small business set-asides — contracts reserved for businesses like yours, checked December 9, 2026.</p>
+            <p class="s-text">of those 763 opportunities were total small business set-asides — contracts reserved for businesses like yours, checked December 9, 2026.</p>
           </div>
         </div>
       </div>
@@ -803,22 +843,22 @@
         <div class="steps">
           <div class="step">
             <span class="num">1</span>
-            <h3>Enter your UEI</h3>
-            <p>Free, no signup. The radar reads your sector from your UEI and shows right away how many open contracts match your business.</p>
+            <h3>Enter your ZIP code</h3>
+<p>Choose your trade to preview federal opportunities in your state. No signup required.</p>
           </div>
           <div class="step">
             <span class="num">2</span>
             <h3>Turn on the radar</h3>
-            <p>One click and the radar starts watching SAM.gov and Grants.gov for you. No portal to register, no dashboard to learn.</p>
+<p>Use the member area to save searches, review deadlines and track favorites in this browser.</p>
           </div>
           <div class="step">
             <span class="num">3</span>
-            <h3>Every business day, they arrive</h3>
-            <p>Every business day, the new contracts in your sector arrive by email with their value and deadline. You only choose which to bid on.</p>
+            <h3>Review your matches</h3>
+<p>Open the daily digest in the app and check the official notice before preparing a bid.</p>
           </div>
         </div>
         <div class="steps-cta">
-          <a class="btn btn-amber" href="#lookup">See my contracts free</a>
+          <a class="btn btn-amber" href="#lookup">Find my bids free</a>
         </div>
       </div>
     </section>
@@ -862,7 +902,7 @@
               <div class="mrow total"><span>Months of Radar that pays for</span><b class="mono">40 months</b></div>
             </div>
             <p class="math-note">At $49/mo, that $2,000 pays for <b>40 months of Radar</b> — or 5 years on the annual plan at $397/yr.</p>
-            <p class="math-note">No dashboard to learn, no portal to register: it arrives in your inbox and you decide in 30 seconds whether to open the solicitation.</p>
+<p class="math-note">This example illustrates subscription costs. Actual margins vary and awards are never guaranteed.</p>
           </div>
           <div class="plans-col">
             <div class="plan featured">
@@ -870,10 +910,10 @@
               <p class="price" data-price="49">$49<small> /mo</small></p>
               <p class="who">Or $397/yr — $1.09/day, more than 3 months free, save $191/yr. To see, every day, what is being contracted in your sector.</p>
               <ul>
-                <li><span class="tick">✓</span><span>Free UEI lookup</span></li>
+                <li><span class="tick">✓</span><span>ZIP code and trade search</span></li>
                 <li><span class="tick">✓</span><span>Full radar: SAM.gov + Grants.gov</span></li>
                 <li><span class="tick">✓</span><span>Filters by sector and deadline</span></li>
-                <li><span class="tick">✓</span><span>Daily email alerts with your sector's new contracts</span></li>
+                <li><span class="tick">✓</span><span>Daily in-app alerts with your sector's new contracts</span></li>
                 <li><span class="tick">✓</span><span>Link to the official solicitation on every listing</span></li>
                 <li><span class="tick">✓</span><span>Award history: who won and for how much</span></li>
               </ul>
@@ -884,7 +924,7 @@
             </div>
           </div>
         </div>
-        <p class="plans-note">Secure checkout by Whop. 14-day money-back guarantee. The free lookup is live now — try it with your UEI.</p>
+        <p class="plans-note">Secure checkout by Whop. 14-day money-back guarantee. The free lookup is live now — try your ZIP code.</p>
       </div>
     </section>
 
@@ -910,7 +950,7 @@
             </details>
             <details>
               <summary>What is a set-aside?</summary>
-              <p>Some federal contracts are reserved for small businesses: only small businesses can bid on them. 245 of the 763 contracts in today's live feed are total small business set-asides. The radar flags them for you.</p>
+              <p>Some federal contracts are reserved for small businesses: only small businesses can bid on them. 245 of the 763 contracts in the December 9, 2026 snapshot were total small business set-asides. The radar flags them for you.</p>
             </details>
             <details>
               <summary>Do I need to know someone inside to win?</summary>
@@ -925,12 +965,12 @@
               <p>14 days: if in the first 14 days you see it's not for you, we refund the first month.</p>
             </details>
             <details>
-              <summary>What do you use my UEI for?</summary>
-              <p>Only to identify your business and its sector, and show you the contracts that fit you. The lookup is free, no signup and no card, and your UEI is never sold or shared with third parties.</p>
+              <summary>Do I need a UEI to search?</summary>
+<p>No. Enter a ZIP code and choose your trade to search. Always check the registration and eligibility requirements in the official notice before bidding.</p>
             </details>
             <details>
               <summary>What happens if I miss the deadline?</summary>
-              <p>After the deadline you can't submit a bid: the date is strict. That's why the radar orders your contracts by deadline and sends you reminders before each one expires.</p>
+<p>Check the official notice for amendments and the exact closing time. Save searches to spot similar opportunities in the future.</p>
             </details>
           </div>
         </div>
@@ -943,7 +983,7 @@
         <div class="sec-head">
           <h2>Who's behind BidRadar</h2>
         </div>
-        <p class="about-text">BidRadar is built by a small team that believes government contracts shouldn't belong only to companies with a full-time bid department. We read the same public sources the big platforms read — SAM.gov, Grants.gov and USAspending — and turn them into a simple daily email for businesses that have never bid before. No insider access, no shortcuts: just the public data, on time.</p>
+        <p class="about-text">BidRadar is built by a small team that believes government contracts shouldn't belong only to companies with a full-time bid department. We read the same public sources the big platforms read — SAM.gov, Grants.gov and USAspending — and turn them into a daily in-app digest for businesses that have never bid before. No insider access, no shortcuts: just the public data, on time.</p>
       </div>
     </section>
 
@@ -951,9 +991,9 @@
     <section class="final">
       <div class="wrap">
         <h2>Your next client could be a federal agency. Hear about it before your competition does.</h2>
-        <p>Do the free lookup with your UEI and see today which contracts in your sector are open — no card, no signup.</p>
+<p>Preview federal bids by ZIP code and trade. No card or signup required.</p>
         <div class="final-actions">
-          <a class="btn btn-amber" href="#lookup">See my contracts free</a>
+          <a class="btn btn-amber" href="#lookup">Find my bids free</a>
         </div>
         <p class="member-note">The free lookup takes less than a minute — no card, no signup. Subscriptions include a 14-day money-back guarantee.</p>
       </div>
@@ -963,54 +1003,54 @@
       <div class="wrap">
         <span><b>Sources:</b> SAM.gov — sam.gov · Grants.gov — grants.gov · USAspending — usaspending.gov</span>
         <span>Prices in USD.</span>
-        <span>Contract data verified December 9, 2026.</span>
+<span>Independent service. Not affiliated with the U.S. government.</span>
       </div>
     </footer>
 
     <script>
-      // ===== Real sample from the live SAM.gov feed (Dec 9, 2026) =====
-      var TENDERS = [
-        {"n":"N0018927QL025","s":"education","t":"Winter Warfare Training","b":"VA","c":"Virginia Beach","d":"2026-12-10","u":"https://sam.gov/opp/f93a6cf4c0d64b7eb41a6d025ab46b5d/view","sa":"NONE"},
-        {"n":"SPMYM227Q0293","s":"manufacturing","t":"CUTTER/GRINDER MACHINE","b":"WA","c":"Bremerton","d":"2026-12-10","u":"https://sam.gov/opp/ad4b058ca122417c83de8dfcd609d743/view","sa":"SBA"},
-        {"n":"1240BE27Q0022","s":"cleaning","t":"Northern Research Station Irvine Lab Snow Plowing and Ice Removal","b":"PA","c":"Irvine","d":"2026-12-10","u":"https://sam.gov/opp/a4483c3d8b7745548197438aa046b6b3/view","sa":"SBA"},
-        {"n":"W51H7227QA001","s":"construction","t":"27th EN BN Airfield Damage Repair (ADR) Remediation","b":"SC","c":"Eastover","d":"2026-12-10","u":"https://sam.gov/opp/5afd0aae3c354bcf9480d554506f5793/view","sa":"SBA"},
-        {"n":"47QSSC27Q2017","s":"manufacturing","t":"TACTICAL POUCHES","b":"MO","c":"Kansas City","d":"2026-12-11","u":"https://sam.gov/opp/e8300cd1213a43afbede9fa194609fda/view","sa":"SBA"},
-        {"n":"70Z0L3227Q20190002","s":"professional","t":"U.S. Coast Guard Air Station Port Angeles Annual Fire Suppression & System Tests - Amendment 01","b":"WA","c":"Port Angeles","d":"2026-12-11","u":"https://sam.gov/opp/fd78c199c8bf46529f3d56920adf9dfa/view","sa":"SBA"},
-        {"n":"FA462527Q1011","s":"services","t":"Protestant Religious Education Coordinator - Whiteman AFB, MO","b":"MO","c":"Whiteman Air Force Base","d":"2026-12-11","u":"https://sam.gov/opp/e88bd7f988ea4a1a860afa06ae7c220a/view","sa":"SBA"},
-        {"n":"SP330027Q0054","s":"other","t":"DDAA Trailer Rentals","b":"AL","c":"Anniston","d":"2026-12-11","u":"https://sam.gov/opp/50312221138d453e84efd6e6dac5bdce/view","sa":"SBA"},
-        {"n":"37420PR270000011","s":"trade","t":"Air Station Humboldt Bay AC Power Converter Replacement","b":"CA","c":"McKinleyville","d":"2026-12-11","u":"https://sam.gov/opp/4fd2f09b2f2e4407b00eb8ea80f6bac5/view","sa":"SBA"},
-        {"n":"CORHQ-26-Q-0444","s":"it","t":"MicroFocus Software Subscriptions","b":"VA","c":"Arlington","d":"2026-12-11","u":"https://sam.gov/opp/2f1ebb0844f247b09def127aff651284/view","sa":"NONE"},
-        {"n":"27WA163966","s":"other","t":"21K Gal Oil Storage Tank Rental - Glen Canyon Substation","b":"AZ","c":"Page","d":"2026-12-14","u":"https://sam.gov/opp/b7c810a119974adab2769c5652ec48ef/view","sa":"SBA"},
-        {"n":"FA465926R0002","s":"construction","t":"Protective Coatings Requirements Contract","b":"ND","c":"Grand Forks AFB","d":"2026-12-15","u":"https://sam.gov/opp/d7f7218318854e02ba2b419378b6cd52/view","sa":"SBA"},
-        {"n":"N400857545551","s":"construction","t":"Replace Switchgears at FRCE, Phase 1","b":"NC","c":"Cherry Point","d":"2026-12-15","u":"https://sam.gov/opp/7fc33c01daa74c558323005f1be8eb27/view","sa":"SBA"},
-        {"n":"SP330027Q0014","s":"services","t":"DDWG Ice Machine PM and CM","b":"GA","c":"Warner Robins","d":"2026-12-15","u":"https://sam.gov/opp/81af794b05eb4e2681e8fbaa91efe6ad/view","sa":"SBA"},
-        {"n":"36C24527Q0061","s":"cleaning","t":"J065-- HVAC upgrades at VA Loch Raven location","b":"MD","c":"Baltimore","d":"2026-12-16","u":"https://sam.gov/opp/d2c8f758627d45168bc79a82f2a4cc05/view","sa":"SBA"},
-        {"n":"N0017327Q5206","s":"cleaning","t":"Landscaping NAS Key West","b":"FL","c":"Key West","d":"2026-12-16","u":"https://sam.gov/opp/b0826a76779b4a4699dfd624591e1cba/view","sa":"SBA"},
-        {"n":"1284LL27Q0007","s":"services","t":"Ammonia System Maintenance, Coeur d'Alene Nursery, Idaho Panhandle National Forests","b":"ID","c":"Coeur d Alene","d":"2026-12-16","u":"https://sam.gov/opp/e93c87be9ff84fd88e2cdd5d9727e90b/view","sa":"SBA"},
-        {"n":"12443927Q0023","s":"agriculture","t":"West Banks Timber Sale Preparation - Chippewa NF","b":"MN","c":"Deer River","d":"2026-12-16","u":"https://sam.gov/opp/5c0073f67af841ff91d1b3a049504cb1/view","sa":"SBA"},
-        {"n":"12443927Q0028","s":"agriculture","t":"Alice Lake Timber Sale Preparation, Chippewa NF","b":"MN","c":"Deer River","d":"2026-12-16","u":"https://sam.gov/opp/478bec00f64c4e2eb9a61cf2ecc28994/view","sa":"SBA"},
-        {"n":"140PP027Q0090","s":"other","t":"CRANE RENTAL W/ OPERATOR - SALEM MARITIME NHP","b":"MA","c":"Salem","d":"2026-12-17","u":"https://sam.gov/opp/8b61bf57f9394c09b4de007e0d684a24/view","sa":"SBA"},
-        {"n":"75H71027Q00004","s":"professional","t":"Pharmacy Patient Workflow Tracking System","b":"NM","c":"Gallup","d":"2026-12-18","u":"https://sam.gov/opp/575a28b1145049d28063ab7ed5d14456/view","sa":"SBA"},
-        {"n":"W911YN27QA004","s":"food","t":"Post-Deployment Yellow Ribbon for 2-124 IN","b":"FL","c":"Orlando","d":"2026-12-18","u":"https://sam.gov/opp/99f4fa905bc44390a9ef489c40467c0a/view","sa":"SBA"},
-        {"n":"FA252127QB028","s":"transport","t":"Cape Canaveral Moving Services","b":"FL","c":"Cape Canaveral","d":"2026-12-18","u":"https://sam.gov/opp/99397e81fd91477dbc5a993be7d462a5/view","sa":"SBA"},
-        {"n":"W91SMC27Q9000","s":"food","t":"Catered Meals Subsistence Support BPA (IL-ARNG)","b":"IL","c":"Springfield","d":"2026-12-21","u":"https://sam.gov/opp/a058c83f56014d18939b41ecf15f48cf/view","sa":"SBA"},
-        {"n":"36C24127Q0033","s":"health","t":"Q518--Home Sleep Study Program","b":"VT","c":"White River Junction","d":"2026-12-21","u":"https://sam.gov/opp/75841c6042694043b9029e8570689dbe/view","sa":null},
-        {"n":"SP800027Q0003","s":"it","t":"The Project Blue Market Subscription","b":"VA","c":"Fort Belvoir","d":"2026-12-22","u":"https://sam.gov/opp/ca019b4af19a43debdc7060f628b713a/view","sa":null},
-        {"n":"SSN_IKN_FY27_SAMGov","s":"professional","t":"Insure Kids Now","b":"MD","c":"Rockville","d":"2026-12-23","u":"https://sam.gov/opp/5586295e1662478fbd7f262e406efa8b/view","sa":"SBA"},
-        {"n":"W911YN27QA0005","s":"food","t":"Yellow Ribbon Event for 2-116 FA","b":"FL","c":"Plant City","d":"2027-01-07","u":"https://sam.gov/opp/89d945417109406b87c003b9d3a1c938/view","sa":"SBA"},
-        {"n":"W91QV127QA009","s":"transport","t":"MDW Drayage Contract","b":"VA","c":"Fort Myer","d":"2027-01-08","u":"https://sam.gov/opp/7e33ab76a2ec41509e259c466a6dacb4/view","sa":"SBA"},
-        {"n":"FA930427Q5001B","s":"transport","t":"Embraer A-29 Super Tucano aircraft On-Call Support","b":"CA","c":"Edwards","d":"2027-01-15","u":"https://sam.gov/opp/9d5ffa876ef248faa6069eb16aaa5fc3/view","sa":"NONE"},
-        {"n":"15BCMS27R50700001","s":"health","t":"Comprehensive Medical Services -FCI El Reno","b":"OK","c":"El Reno","d":"2027-03-11","u":"https://sam.gov/opp/967eae3b415340a18cda7dfe63f106e7/view","sa":null}
-      ];
-      var SECTOR_NAMES = {
-        construction: "Construction & building", health: "Health & medical supplies",
-        cleaning: "Cleaning, waste & maintenance", it: "IT & technology",
-        transport: "Transport & vehicles", energy: "Energy, water & environment",
-        professional: "Professional services & security", food: "Food & catering",
-        manufacturing: "Manufacturing & supplies", trade: "Wholesale & retail trade",
-        services: "Other services", education: "Education & training",
-        agriculture: "Agriculture & forestry", other: "Other sector — show me all"
-      };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
       function fmtDate(iso) {
@@ -1034,60 +1074,109 @@
         return '<span class="deadline-chip' + (d > 20 ? " ok" : "") + '">' + txt + "</span>";
       }
 
-      // Static tender-card chips: add the live countdown
-      (function () {
-        var chips = document.querySelectorAll(".deadline-chip[data-deadline]");
-        for (var i = 0; i < chips.length; i++) {
-          var iso = chips[i].getAttribute("data-deadline");
-          var d = daysLeft(iso);
-          if (d >= 0) {
-            chips[i].textContent = (d === 0 ? "Due today" : d === 1 ? "1 day left" : d + " days left") + " · " + fmtDate(iso);
-            if (d > 20) chips[i].classList.add("ok");
-          } else {
-            chips[i].textContent = "Deadline passed · " + fmtDate(iso);
-          }
-        }
-      })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
       function esc(s) {
         return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
 
-      document.getElementById("lookup-form").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var err = document.getElementById("form-error");
-        var box = document.getElementById("results");
-        var raw = document.getElementById("uei").value.replace(/\s+/g, " ").trim();
-        if (!raw || raw.length < 2) {
-          err.textContent = "Enter your company's UEI or name to see your contracts.";
-          err.classList.add("show");
-          box.classList.remove("show");
-          box.innerHTML = "";
-          return;
-        }
-        err.classList.remove("show");
-        var sector = document.getElementById("sector").value;
-        var list = TENDERS.filter(function (t) { return sector === "other" || t.s === sector; });
-        list.sort(function (a, b) {
-          if (!a.d && !b.d) return 0;
-          if (!a.d) return 1;
-          if (!b.d) return -1;
-          return a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
-        });
-        var shown = list.slice(0, 2);
-        var html = '<p class="results-head">For <b class="mono">' + esc(raw) + "</b> · sector <b>" +
-          esc(SECTOR_NAMES[sector]) + "</b>: <b>" + list.length + "</b> open contracts match your sector in the December 9, 2026 live SAM.gov sample. Your free sample, by nearest deadline:</p>";
-        for (var i = 0; i < shown.length; i++) {
-          var t = shown[i];
-          html += '<div class="result-item"><h3>' + esc(t.t) + '</h3><p class="meta">' + esc(t.c) + ", " + esc(t.b) +
-            " · SAM.gov " + esc(t.n) + '</p><div class="row">' + chipFor(t.d) +
-            (t.sa === "SBA" ? '<span class="setaside">Small Business Set-Aside</span>' : "") +
-            "</div></div>";
-        }
-        html += '<div class="locked"><p>This is the free sample, from a single day of publication. The full list for your sector, daily alerts, bid/no-bid analysis and award history are for subscribers.</p><a class="btn btn-navy" href="#planes">See the plan — from $49/mo</a></div>';
-        box.innerHTML = html;
-        box.classList.add("show");
-        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+const form=document.querySelector('#lookup-form'),zip=form.elements.zip,trade=form.elements.sector;
+const result=document.querySelector('#results'),err=document.querySelector('#form-error');
+const codes={auto:'8111',clean:'561720',hvac:'238220',yard:'561730',electrical:'238210',paint:'238320',plumb:'238220',waste:'562',roof:'238160',moving:'484',security:'561612',catering:'722320',construction:'23',health:'62|3391|3254',cleaning:'56',it:'51|5415|334',transport:'48|49',energy:'22|562',professional:'54|5616',food:'72|311',manufacturing:'31|32|33',trade:'42|44|45',services:'81',education:'61',agriculture:'11'};
+const words={auto:/auto(motive)? repair|trailer repair|vehicle (repair|maintenance)|fleet maintenance/i,clean:/janitorial|custodial|housekeeping/i,hvac:/hvac|refrigeration|air condition|chiller|boiler|heating|ventilation/i,plumb:/plumb|sewer|water line/i,yard:/landscap|grounds maintenance|mowing|snow removal/i,paint:/painting/i,electrical:/electrical/i,roof:/roofing|roof replacement/i,catering:/catering|catered meals/i,waste:/trash|refuse collection/i};
+function matches(t,key){
+ if(key==='other')return true;
+ if(words[key]?.test(t.title))return true;
+ if(['hvac','plumb'].includes(key))return false;
+ return codes[key] && new RegExp('(^|,)('+codes[key]+')').test(t.naics);
+}
+const getJSON=async url=>{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error('Unavailable');return r.json()};
+let rows=[],ranges=[];
+const render=t=>'<article class="result-item"><h3>'+esc(t.title)+'</h3><p class="meta">'+esc([t.city,t.state].filter(Boolean).join(', ')||'Location not listed')+' · '+esc(t.num)+'</p><div class="row">'+chipFor(t.date)+(t.small?' <span class="setaside">Small Business Set-Aside</span>':'')+'</div><a href="https://sam.gov/opp/'+t.id+'/view" target="_blank" rel="noopener">View on SAM.gov</a></article>';
+const asof=document.querySelector('#asof'),examples=document.querySelector('#examples');
+async function init(){
+ const zipData=getJSON('zip.json').catch(()=>[]);
+ const bundled=getJSON('preview.json').catch(()=>null);
+ const latest=await Promise.any([getJSON('https://bidradar-usa-app-wewin7.vercel.app/api/preview'),getJSON('https://raw.githubusercontent.com/johnrodri/newstodayhealth.online/main/bidradar-usa/preview.json')]).catch(()=>null);
+ const data=await bundled;
+ const source=latest?.rows&&(!data||latest.asOf>=data.asOf)?latest:data;
+ rows=Object.entries(source.rows).filter(([id,t])=>/^[a-f0-9]{32}$/.test(id)&&daysLeft(t[3])>=0).map(([id,[title,state,city,date,num,naics,small]])=>({id,title,state,city,date,num,naics,small})).sort((a,b)=>a.date.localeCompare(b.date));
+ asof.textContent='SAM.gov sample • '+fmtDate(source.asOf)+' • Verify closing times on SAM.gov.';
+ examples.innerHTML=rows.slice(0,6).map(render).join('')||'<p>No upcoming deadlines in this sample. <a href="https://sam.gov/">Search SAM.gov</a></p>';
+ ranges=await zipData;
+}
+let ready=init().catch(()=>{asof.textContent='Preview unavailable. Please reload or visit SAM.gov.'});
+form.oninput=()=>{result.classList.remove('show');err.classList.remove('show')};
+const query=new URLSearchParams(location.search);
+if(codes[query.get('trade')] && Object.hasOwn(codes,query.get('trade')))trade.value=query.get('trade');
+form.addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const fail=msg=>{err.textContent=msg;err.classList.add('show');result.classList.remove('show')};
+ if(!/^\d{5}(-\d{4})?$/.test(zip.value.trim()))return fail('Enter a 5-digit US ZIP code.');
+ if(!trade.value)return fail('Choose your trade to continue.');
+ const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Checking bids…';
+ await ready;btn.disabled=false;btn.textContent='Find my bids free';
+ if(!ranges.length)return fail('Could not load the preview. Reload the page to try again.');
+ const raw=zip.value.trim().slice(0,5);
+ const state=ranges.find(([a,b])=>a<=+raw&&+raw<=b)?.[2];
+ if(!state||!/^\d{5}$/.test(raw))return fail('We couldn’t find that US ZIP code. Check the digits.');
+ const list=rows.filter(t=>matches(t,trade.value)),local=list.filter(t=>t.state===state);
+ document.querySelector('.members').href='https://bidradar-usa-app-wewin7.vercel.app/?state='+encodeURIComponent(state)+'&trade='+encodeURIComponent(trade.value);
+ const title=esc(trade.selectedOptions[0].text);
+ let html='<p class="results-head"><b>'+title+' · '+state+'</b> &nbsp; ZIP '+raw+'</p>';
+ html+=local.length?'<p>'+local.length+' potential '+(local.length===1?'match':'matches')+' in your state</p>'+local.slice(0,3).map(render).join(''):'<p>No matching bids in '+state+' in this sample. This preview covers only part of SAM.gov.</p>';
+ if(!local.length && list.length)html+='<h3>Elsewhere in the U.S.</h3>'+list.slice(0,2).map(render).join('');
+ if(!list.length)html+='<a href="https://sam.gov/" target="_blank" rel="noopener">Search all of SAM.gov</a>';
+ result.innerHTML=html+'<div class="locked"><p>Save searches and track new opportunities in the member dashboard.</p><a class="btn btn-navy" href="#planes">See plans from $49/month</a></div>';
+ err.classList.remove('show');result.classList.add('show');result.scrollIntoView({block:'start',behavior:'smooth'});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       });
     </script>
 

@@ -1,0 +1,21 @@
+name: Refresh BidRadar public opportunities
+on:
+  schedule:
+    - cron: '23 5,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bidradar-usa
+      - run: python3 bidradar-usa/refresh.py
+      - run: |
+          git add bidradar-usa/preview.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh federal bid preview'
+          git push origin HEAD:main
