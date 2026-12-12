@@ -427,7 +427,7 @@
         <div class="hero-grid">
           <div>
 <p class="counter-line"><span class="live-dot"></span><span id="counter">Federal opportunities open now</span></p>
-<h1>Sell to the government without hunting for bids: <span class="hl">contracts in your trade arrive every day.</span></h1><p class="sub">Enter your ZIP code to see 90 days of federal bids, industry spending and upcoming deadlines for free. Then the radar reads SAM.gov, Grants.gov and USAspending every day and delivers only what fits your business, before the deadline. No bidding experience needed.</p>
+<h1>Who buys what you sell? <span class="hl">Start with your ZIP code.</span></h1><p class="sub">Enter your ZIP code to see 90 days of federal bids, industry spending and upcoming deadlines for free. Explore selected state, city, county and school notices. Get a shortlist of small business programs based on your answers. No bidding experience needed.</p>
 <form class="hero-form" id="lookup-form" novalidate>
 <label for="zip">Business ZIP code</label>
 <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required placeholder="Enter 5 digits" />
@@ -493,7 +493,7 @@
               <li><span class="ck">✓</span> No signup</li>
               <li><span class="ck">✓</span> Instant result</li>
             </ul>
-<p class="hero-note">Your ZIP selects your state. No card, account or UEI needed. No portal to search, no bulletin to read: your matches arrive in one daily digest and you decide in 30 seconds whether it's worth opening.</p><button type="button" id="demo">Try an example · Arizona HVAC →</button>
+<p class="hero-note">Your ZIP selects your state. No card, account or UEI needed. Local coverage varies by state.</p><button type="button" id="demo">Try an example · Arizona HVAC →</button>
 <p class="counter-note" id="asof"></p>
             
           </div>
@@ -655,6 +655,7 @@
       </div>
     </header>
 
+    <section class="block white"><div class="wrap"><div class="sec-head"><h2>Look beyond federal bids</h2><p>Check selected public notices from Illinois, Massachusetts, Nevada, New Jersey and Oregon, plus Chandler, Arizona and Montgomery County, Maryland. Explore school district E-Rate filings nationwide for connectivity and network services.</p><p>Need a bond, a subcontract or help with certification? Choose your business goals in the free report to see relevant SBA resources.</p><a class="btn btn-navy" href="#lookup">Check my business</a></div></div></section>
     <!-- ============ YOUR DELIVERY TODAY: REAL TENDERS ============ -->
     <section class="block white">
       <div class="wrap">
@@ -872,7 +873,7 @@
         <div class="price-grid">
           <div class="price-left">
             <h2>The radar for your trade: $1.09 a day on the annual plan.</h2>
-            <p class="sub">One plan, everything included. Annual $397/yr — more than 3 months free, save $191/yr — or monthly $49/mo. Cancel anytime.</p>
+            <p class="sub">Choose monthly or annual access. Annual $397/yr — more than 3 months free, save $191/yr — or monthly $49/mo. Cancel anytime.</p>
             <h3>Do the math with a single contract</h3>
             <div class="math-rows">
               <div class="mrow"><span>If you win a contract of</span><b class="mono">$20,000</b></div>
@@ -891,7 +892,7 @@
                 <li><span class="tick">✓</span><span>ZIP code and trade search</span></li>
                 <li><span class="tick">✓</span><span>Full radar: SAM.gov + Grants.gov</span></li>
                 <li><span class="tick">✓</span><span>Filters by sector and deadline</span></li>
-                <li><span class="tick">✓</span><span>Daily in-app alerts with your sector's new contracts</span></li>
+                <li><span class="tick">✓</span><span>Daily in-app federal digest</span></li>
                 <li><span class="tick">✓</span><span>Link to the official solicitation on every listing</span></li>
                 <li><span class="tick">✓</span><span>Award history: who won and for how much</span></li>
               </ul>
@@ -985,6 +986,7 @@
       </div>
     </footer>
 
+    <script src="regional.js"></script>
     <script>
 
 
@@ -1082,7 +1084,7 @@ function matches(t,key){
  return codes[key] && new RegExp('(^|,)('+codes[key]+')').test(t.naics);
 }
 const getJSON=async url=>{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error('Unavailable');return r.json()};
-let historyData;
+let historyData,regionalData;
 function report90(state,key){
  if(!historyData?.national)return '<h3>Upcoming deadlines</h3>';
  const {start,end,stats,national,money}=historyData;
@@ -1107,7 +1109,7 @@ function report90(state,key){
  <a class="track" href="#planes">Track new bids in my trade →</a>
  <details><summary>Could your small business qualify?</summary><p>The federal goal is at least <b>23% of eligible prime contract dollars</b> for small businesses. Individual notices specify who can bid. Check size standards and explore 8(a), HUBZone, women-owned and service-disabled veteran-owned business programs.</p><a href="https://www.sba.gov/Certifications/" target="_blank" rel="noopener">Check SBA programs ↗</a></details>
  <details><summary>Find state and local opportunities</summary><p>These sources are separate from the federal totals above.</p><a href="https://www.naspo.org/research-and-innovation/rosp-category/procurement-website/" target="_blank" rel="noopener">State procurement directory ↗</a>${state==='AZ'?'<p><a href="https://app.az.gov/" target="_blank" rel="noopener">Arizona Procurement Portal ↗</a> · <a href="https://procurement.opengov.com/portal/phoenix" target="_blank" rel="noopener">City of Phoenix ↗</a></p>':''}</details>
- <small>Sources · <a href="https://sam.gov/opportunities" target="_blank" rel="noopener">SAM.gov</a> &amp; <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">USAspending</a></small></section><h3>Upcoming deadlines</h3>`;
+ <small>Sources · <a href="https://sam.gov/opportunities" target="_blank" rel="noopener">SAM.gov</a> &amp; <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">USAspending</a></small></section><h3>Upcoming federal deadlines</h3>`;
 }
 async function awards(state,key){
  const el=document.getElementById('awards');if(!el)return;
@@ -1131,7 +1133,7 @@ async function init(){
  const zipData=getJSON('zip.json').catch(()=>[]);
  const bundled=getJSON('preview.json').catch(()=>null);
  const latest=await Promise.any([getJSON('https://bidradar-usa-app-wewin7.vercel.app/api/preview'),getJSON('https://raw.githubusercontent.com/johnrodri/newstodayhealth.online/main/bidradar-usa/preview.json')]).catch(()=>null);
- const data=await bundled;historyData=data?.history;
+ const data=await bundled;historyData=data?.history;regionalData=data?.local;
  const source=latest?.rows&&(!data||latest.asOf>=data.asOf)?latest:data;
  rows=Object.entries(source.rows).filter(([id,t])=>/^[a-f0-9]{32}$/.test(id)&&daysLeft(t[3])>=0).map(([id,[title,state,city,date,num,naics,small]])=>({id,title,state,city,date,num,naics,small})).sort((a,b)=>a.date.localeCompare(b.date));
  const counterEl=document.querySelector('#counter');if(counterEl&&rows.length)counterEl.textContent=rows.length.toLocaleString('en-US')+' federal opportunities open now';
@@ -1163,6 +1165,9 @@ form.addEventListener('submit',async ev=>{
  if(!local.length && list.length)html+='<h3>Elsewhere in the U.S.</h3>'+list.slice(0,2).map(render).join('');
  if(!list.length)html+='<p>Check SAM.gov for more listings.</p>';
  result.innerHTML=html+'<div class="locked"><p>Save searches and track new opportunities in the member dashboard.</p><a class="btn btn-navy" href="#planes">Track new bids · See plans</a></div>';
+ const region=document.createElement('div');result.querySelector('.locked')?.before(region);
+ if(!region.isConnected)result.append(region);
+ if(window.regionalRadar)window.regionalRadar(region,regionalData,state,trade.value);
  awards(state,trade.value);err.classList.remove('show');result.classList.add('show');result.scrollIntoView({block:'start',behavior:'smooth'});
 
 
