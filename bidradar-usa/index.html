@@ -405,7 +405,7 @@
 .result-item a,.tender a{display:inline-block;color:#134e86;font-weight:700;margin-top:12px}
 .results{scroll-margin-top:20px}.results-head{line-height:1.5}
 @media(max-width:600px){.brand{margin-bottom:18px}.hero h1{font-size:2.05rem}.hero .sub{font-size:1rem;margin-bottom:15px}.hero{padding-top:16px}.members{font-size:13px}.hero-form select{font-size:16px}.btn-form{font-size:1rem}.counter-line{font-size:.86rem;margin-bottom:10px}}
-</style>
+#demo{cursor:pointer;background:none;border:0;padding:12px 0;font:inherit;color:inherit;text-decoration:underline}.snap{padding:18px;background:#fff;color:#162d48;border-radius:16px;margin:16px 0;line-height:1.45}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0;font-size:12px}.counts div{background:#edf4fa;border-radius:9px;padding:8px}.counts b{display:block;font-size:24px}.snap a{color:#145290;text-decoration:underline}#awards{border-top:1px solid #dde4ea;margin-top:12px;padding-top:12px;font-size:14px}</style>
   </head>
   <body>
 
@@ -426,8 +426,7 @@
         <div class="hero-grid">
           <div>
 <p class="counter-line"><span class="live-dot"></span>Federal bids from SAM.gov</p>
-<h1>What’s the government <span class="hl">buying in your state?</span></h1>
-<p class="sub">Find federal bids for the work your business already does. Check deadlines and read the original notice for free.</p>
+<h1>The government buys <span class="hl">what you sell.</span></h1><p class="sub">Could your business be missing out? See what federal agencies requested in your state over 90 days and check upcoming deadlines. No bidding experience needed.</p>
 <form class="hero-form" id="lookup-form" novalidate>
 <label for="zip">Business ZIP code</label>
 <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required placeholder="Enter 5 digits" />
@@ -493,7 +492,7 @@
               <li><span class="ck">✓</span> No signup</li>
               <li><span class="ck">✓</span> Instant result</li>
             </ul>
-<p class="hero-note">Your ZIP code selects your state. No UEI needed to search.</p>
+<p class="hero-note">Your ZIP selects your state. No card, account or UEI needed.</p><button type="button" id="demo">Try an example · Arizona HVAC →</button>
 <p class="counter-note" id="asof"></p>
             <div class="results" id="results" aria-live="polite"></div>
           </div>
@@ -715,23 +714,12 @@
     <section class="block">
       <div class="wrap">
         <div class="sec-head">
-          <h2>They passed you by</h2>
-          <p>Every week, federal agencies award contracts to businesses that heard about them in time. Most small businesses in those trades never even knew the contract existed while the deadline was open.</p>
-        </div>
-        <ol class="status-steps">
-          <li class="done"><span class="st-mark">✓</span><span><b>Free lookup</b><small>Search by ZIP code and trade</small></span></li>
-          <li><span class="st-mark">2</span><span><b>Daily alerts</b><small>Every day, the new contracts in your sector, in your dashboard</small></span></li>
-          <li><span class="st-mark">3</span><span><b>Subscribe</b><small>Radar $49/mo or $397/yr, no lock-in</small></span></li>
-          <li><span class="st-mark">4</span><span><b>Radar on</b><small>The next ones won't pass you by</small></span></li>
-        </ol>
-        <p class="loss-line"><b>That already happened. The radar takes care of the next ones.</b></p>
-        <ul class="loss-points">
-          <li>New contracts every day, not only when you remember to look.</li>
-          <li>Every notice arrives with the reason: why it fits what your business sells.</li>
-          <li>The deadline always visible, with the official notice one click away.</li>
-        </ul>
-      </div>
-    </section>
+<h2>Never bid before? Start with one job.</h2><p>Imagine a federal office needs its air conditioning repaired. Before you spend time on a proposal, check four things.</p>
+        </div><ol class="status-steps">
+<li class="done"><span class="st-mark">1</span><span><b>Check the work</b><small>Could your crew do the job with the equipment you already have?</small></span></li>
+<li><span class="st-mark">2</span><span><b>Read the notice</b><small>Check eligibility, site visits, deadlines and delivery instructions.</small></span></li>
+<li><span class="st-mark">3</span><span><b>Price the job</b><small>Include labor, materials, insurance and travel.</small></span></li>
+<li><span class="st-mark">4</span><span><b>Decide whether to bid</b><small>Save the notice or keep looking for a better fit.</small></span></li></ol></div></section>
 
     <!-- ============ MEET THE RADAR ============ -->
     <section class="block white">
@@ -788,8 +776,7 @@
     <section class="block white">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Companies from out of state win contracts in your town</h2>
-          <p>Not theory: real awards published on USAspending. The process is public — whoever hears about it in time and submits a bid can win.</p>
+<h2>Who won the work?</h2><p>Explore past federal awards on USAspending. Each solicitation has its own requirements.</p>
         </div>
         <div class="case-grid">
           <article class="case">
@@ -882,7 +869,7 @@
       <div class="wrap">
         <div class="guarantee-card">
           <div class="seal"><b>14</b><span>days</span></div>
-          <p><b>Try it for 14 days. If it's not for you, we refund you.</b><br />
+          <p><b>Try the monthly plan for 14 days. If it's not for you, we refund you.</b><br />
           Money-back guarantee on the first month, no awkward questions and no lock-in on any plan.</p>
         </div>
       </div>
@@ -893,7 +880,7 @@
       <div class="wrap">
         <div class="price-grid">
           <div class="price-left">
-            <h2>One plan, no lock-in</h2>
+            <h2>Choose monthly or annual access</h2>
             <p class="sub">Radar — $49/mo or $397/yr. One plan, everything included. Cancel anytime.</p>
             <h3>Do the math with a single contract</h3>
             <div class="math-rows">
@@ -917,14 +904,14 @@
                 <li><span class="tick">✓</span><span>Link to the official solicitation on every listing</span></li>
                 <li><span class="tick">✓</span><span>Award history: who won and for how much</span></li>
               </ul>
-              <div style="display:grid;gap:10px;margin-top:auto">
+              <p class="who"><b>Coming to annual memberships · First Government Contract Kit</b><br>Registration guide, editable quote template, submission checklist and pricing calculator. In development.</p><div style="display:grid;gap:10px;margin-top:auto">
                 <a class="btn btn-navy" href="https://whop.com/bidradar-c62c/radar-b4/" target="_blank" rel="noopener">Subscribe monthly — $49/mo</a>
                 <a class="btn btn-amber" href="https://whop.com/bidradar-c62c/radar-annual/" target="_blank" rel="noopener">Subscribe annually — $397/yr</a>
               </div>
             </div>
           </div>
         </div>
-        <p class="plans-note">Secure checkout by Whop. 14-day money-back guarantee. The free lookup is live now — try your ZIP code.</p>
+        <p class="plans-note">Secure checkout by Whop. 14-day money-back guarantee on the first monthly payment only. The free lookup is live now — try your ZIP code.</p>
       </div>
     </section>
 
@@ -995,7 +982,7 @@
         <div class="final-actions">
           <a class="btn btn-amber" href="#lookup">Find my bids free</a>
         </div>
-        <p class="member-note">The free lookup takes less than a minute — no card, no signup. Subscriptions include a 14-day money-back guarantee.</p>
+        <p class="member-note">The free lookup takes less than a minute — no card, no signup. The monthly plan includes a 14-day money-back guarantee on the first monthly payment only.</p>
       </div>
     </section>
 
@@ -1104,6 +1091,28 @@ function matches(t,key){
  return codes[key] && new RegExp('(^|,)('+codes[key]+')').test(t.naics);
 }
 const getJSON=async url=>{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error('Unavailable');return r.json()};
+let historyData;
+function report90(state,key){
+ if(!historyData)return '';
+ const {start,end,stats}=historyData;
+ const a=stats[state+':'+key]||[0,0,0];
+ return `<section class="snap"><strong>90 days in ${state}</strong><br><small>${fmtDate(start)} – ${fmtDate(end)}</small><div class="counts">${a.map((v,i)=>'<div><b>'+v+'</b>'+['Solicitations','Past deadline','Small business set-asides'][i]+'</div>').join('')}</div><small>SAM.gov public extract · Posted during this period. Counts can overlap. Archived notices may be missing. Zero means no matches in this sample.</small><div id="awards">Checking federal award records…</div></section><h3>Upcoming deadlines</h3>`;
+}
+async function awards(state,key){
+ const el=document.getElementById('awards');if(!el)return;
+ el.innerHTML='<small>Checking USAspending…</small>';
+ try{
+ const filters={award_type_codes:['A','B','C','D'],time_period:[{start_date:historyData.start,end_date:historyData.end}],place_of_performance_locations:[{country:'USA',state}]};
+ if(codes[key])filters.naics_codes={require:codes[key].split('|')};
+ const r=await fetch('https://api.usaspending.gov/api/v2/search/spending_by_award/',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(9000),body:JSON.stringify({filters,fields:['Award ID','Recipient Name','Award Amount','recipient_state_code','Description','naics_code','pop_state_code','Last Modified Date','generated_internal_id'],limit:100,sort:'Last Modified Date',order:'desc'})});
+ const data=(await r.json()).results.filter(x=>x.pop_state_code===state&&matches({title:x.Description||'',naics:x.naics_code||''},key)&&Number.isFinite(x['Award Amount']));
+ if(!data.length)throw Error();
+ const known=data.filter(x=>/^[A-Z]{2}$/.test(x.recipient_state_code));
+ el.innerHTML='<strong>'+data.reduce((a,x)=>a+x['Award Amount'],0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})+'</strong> across '+data.length+' matching award record(s).<br><small>Full contract values for awards with activity in this period. Includes earlier funding. Sample of up to 100 recent records. '+(known.length?known.filter(x=>x.recipient_state_code!==state).length+' out-of-state recipients among '+known.length+' records with known state.':'Recipient states unavailable.')+'</small>'+data.slice(0,2).map(x=>'<br><a target="_blank" rel="noopener" href="https://www.usaspending.gov/award/'+encodeURIComponent(x.generated_internal_id)+'/">'+esc(x['Recipient Name']||x['Award ID'])+' ↗</a>').join('');
+ }catch{el.innerHTML='<small>No award figures available here. <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">Check USAspending ↗</a></small>'}
+}
+document.querySelector('#demo').onclick=()=>{zip.value='85606';trade.value='hvac';form.requestSubmit()};
+
 let rows=[],ranges=[];
 const render=t=>'<article class="result-item"><h3>'+esc(t.title)+'</h3><p class="meta">'+esc([t.city,t.state].filter(Boolean).join(', ')||'Location not listed')+' · '+esc(t.num)+'</p><div class="row">'+chipFor(t.date)+(t.small?' <span class="setaside">Small Business Set-Aside</span>':'')+'</div><a href="https://sam.gov/opp/'+t.id+'/view" target="_blank" rel="noopener">View on SAM.gov</a></article>';
 const asof=document.querySelector('#asof'),examples=document.querySelector('#examples');
@@ -1111,7 +1120,7 @@ async function init(){
  const zipData=getJSON('zip.json').catch(()=>[]);
  const bundled=getJSON('preview.json').catch(()=>null);
  const latest=await Promise.any([getJSON('https://bidradar-usa-app-wewin7.vercel.app/api/preview'),getJSON('https://raw.githubusercontent.com/johnrodri/newstodayhealth.online/main/bidradar-usa/preview.json')]).catch(()=>null);
- const data=await bundled;
+ const data=await bundled;historyData=data?.history;
  const source=latest?.rows&&(!data||latest.asOf>=data.asOf)?latest:data;
  rows=Object.entries(source.rows).filter(([id,t])=>/^[a-f0-9]{32}$/.test(id)&&daysLeft(t[3])>=0).map(([id,[title,state,city,date,num,naics,small]])=>({id,title,state,city,date,num,naics,small})).sort((a,b)=>a.date.localeCompare(b.date));
  asof.textContent='SAM.gov sample • '+fmtDate(source.asOf)+' • Verify closing times on SAM.gov.';
@@ -1137,11 +1146,12 @@ form.addEventListener('submit',async ev=>{
 
  const title=esc(trade.selectedOptions[0].text);
  let html='<p class="results-head"><b>'+title+' · '+state+'</b> &nbsp; ZIP '+raw+'</p>';
+ html+=report90(state,trade.value);
  html+=local.length?'<p>'+local.length+' potential '+(local.length===1?'match':'matches')+' in your state</p>'+local.slice(0,3).map(render).join(''):'<p>No matching bids in '+state+' in this sample. This preview covers only part of SAM.gov.</p>';
  if(!local.length && list.length)html+='<h3>Elsewhere in the U.S.</h3>'+list.slice(0,2).map(render).join('');
  if(!list.length)html+='<a href="https://sam.gov/" target="_blank" rel="noopener">Search all of SAM.gov</a>';
- result.innerHTML=html+'<div class="locked"><p>Save searches and track new opportunities in the member dashboard.</p><a class="btn btn-navy" href="#planes">See plans from $49/month</a></div>';
- err.classList.remove('show');result.classList.add('show');result.scrollIntoView({block:'start',behavior:'smooth'});
+ result.innerHTML=html+'<div class="locked"><p>Save searches and track new opportunities in the member dashboard.</p><a class="btn btn-navy" href="#planes">Track new bids · See plans</a></div>';
+ awards(state,trade.value);err.classList.remove('show');result.classList.add('show');result.scrollIntoView({block:'start',behavior:'smooth'});
 
 
 

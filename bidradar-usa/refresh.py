@@ -12,4 +12,9 @@ for n,t in data['rows'].items():
     if not all(isinstance(x,str) for x in t[:6]) or not isinstance(t[6],bool):continue
     if re.fullmatch(r'\d{4}-\d\d-\d\d',t[3]) and t[3]>=today.isoformat(): rows[n]=t
 if len(rows)<10: raise ValueError('Incomplete public sample')
-pathlib.Path(__file__).with_name('preview.json').write_text(json.dumps({'asOf':stamp.isoformat(),'rows':rows},separators=(',',':'),ensure_ascii=False)+'\n')
+from history import report
+try: history=report()
+except Exception:
+    print('SAM report unavailable, keeping dated snapshot')
+    history=json.loads(pathlib.Path(__file__).with_name('preview.json').read_text()).get('history')
+pathlib.Path(__file__).with_name('preview.json').write_text(json.dumps({'asOf':stamp.isoformat(),'rows':rows,'history':history},separators=(',',':'),ensure_ascii=False)+'\n')
