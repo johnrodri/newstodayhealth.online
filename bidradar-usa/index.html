@@ -405,7 +405,8 @@
 .result-item a,.tender a{display:inline-block;color:#134e86;font-weight:700;margin-top:12px}
 .results{scroll-margin-top:20px}.results-head{line-height:1.5}
 @media(max-width:600px){.brand{margin-bottom:18px}.hero h1{font-size:2.05rem}.hero .sub{font-size:1rem;margin-bottom:15px}.hero{padding-top:16px}.members{font-size:13px}.hero-form select{font-size:16px}.btn-form{font-size:1rem}.counter-line{font-size:.86rem;margin-bottom:10px}}
-#demo{cursor:pointer;background:none;border:0;padding:12px 0;font:inherit;color:inherit;text-decoration:underline}.snap{padding:18px;background:#fff;color:#162d48;border-radius:16px;margin:16px 0;line-height:1.45}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0;font-size:12px}.counts div{background:#edf4fa;border-radius:9px;padding:8px}.counts b{display:block;font-size:24px}.snap a{color:#145290;text-decoration:underline}#awards{border-top:1px solid #dde4ea;margin-top:12px;padding-top:12px;font-size:14px}</style>
+#demo{cursor:pointer;background:none;border:0;padding:12px 0;font:inherit;color:inherit;text-decoration:underline}.snap{padding:18px;background:#fff;color:#162d48;border-radius:16px;margin:16px 0;line-height:1.45}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:14px 0;font-size:12px}.counts div{background:#edf4fa;border-radius:9px;padding:8px}.counts b{display:block;font-size:24px}.snap a{color:#145290;text-decoration:underline}#awards{border-top:1px solid #dde4ea;margin-top:12px;padding-top:12px;font-size:14px}#results{max-width:930px;margin:30px auto 0}.market{padding:clamp(16px,4vw,42px);box-shadow:0 12px 36px #142a4317;border:1px solid #d8e2ec;border-top:6px solid #102944;text-align:left}.market .period{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:700 13px/1.5 monospace;letter-spacing:.04em;color:#546578;padding-bottom:16px;border-bottom:1px dashed #bbc7d3}.market .scope{margin-top:18px;font-weight:700}.market h2{font-size:clamp(25px,4vw,43px);line-height:1.08;letter-spacing:-.035em;margin:10px 0 20px;color:#0b2036}.market em{font-style:normal;color:#b32a20}.market .money b{display:block;color:#086344;letter-spacing:-.04em;font-size:clamp(19px,6.7vw,54px);line-height:1.22}.money,.statline{border-top:1px solid #dce4eb;padding:12px 0}.market small{display:block;color:#536174;line-height:1.55}.market .green{background:#e2f5eb;color:#075a40;padding:18px;border-radius:12px;margin:20px 0}.statline{display:flex;align-items:center;justify-content:space-between;gap:14px}.statline b{font-size:23px}.market .track{display:block;text-align:center;color:white;background:#ac3018;border-radius:10px;font-weight:800;padding:17px;margin:22px 0}.market details{padding:12px 0;border-top:1px solid #dce4eb}.market summary{cursor:pointer;font-weight:700}.market details p{color:#243f52}.market h3{color:#11263c}.market #awards{color:#334d68}
+</style>
   </head>
   <body>
 
@@ -426,7 +427,7 @@
         <div class="hero-grid">
           <div>
 <p class="counter-line"><span class="live-dot"></span><span id="counter">Federal opportunities open now</span></p>
-<h1>Sell to the government without hunting for bids: <span class="hl">contracts in your trade arrive every day.</span></h1><p class="sub">Type your ZIP code and see what's open for your trade right now, free. Then the radar reads SAM.gov, Grants.gov and USAspending every day and delivers only what fits your business, before the deadline. No bidding experience needed.</p>
+<h1>Sell to the government without hunting for bids: <span class="hl">contracts in your trade arrive every day.</span></h1><p class="sub">Enter your ZIP code to see 90 days of federal bids, industry spending and upcoming deadlines for free. Then the radar reads SAM.gov, Grants.gov and USAspending every day and delivers only what fits your business, before the deadline. No bidding experience needed.</p>
 <form class="hero-form" id="lookup-form" novalidate>
 <label for="zip">Business ZIP code</label>
 <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required placeholder="Enter 5 digits" />
@@ -494,7 +495,7 @@
             </ul>
 <p class="hero-note">Your ZIP selects your state. No card, account or UEI needed. No portal to search, no bulletin to read: your matches arrive in one daily digest and you decide in 30 seconds whether it's worth opening.</p><button type="button" id="demo">Try an example · Arizona HVAC →</button>
 <p class="counter-note" id="asof"></p>
-            <div class="results" id="results" aria-live="polite"></div>
+            
           </div>
 
           <div class="email-col">
@@ -650,6 +651,7 @@
             <p class="email-caption">Historical examples • availability and deadlines change</p>
           </div>
         </div>
+<div class="results" id="results" aria-live="polite"></div>
       </div>
     </header>
 
@@ -1082,10 +1084,30 @@ function matches(t,key){
 const getJSON=async url=>{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error('Unavailable');return r.json()};
 let historyData;
 function report90(state,key){
- if(!historyData)return '';
- const {start,end,stats}=historyData;
- const a=stats[state+':'+key]||[0,0,0];
- return `<section class="snap"><strong>90 days in ${state}</strong><br><small>${fmtDate(start)} – ${fmtDate(end)}</small><div class="counts">${a.map((v,i)=>'<div><b>'+v+'</b>'+['Solicitations','Past deadline','Small business set-asides'][i]+'</div>').join('')}</div><small>SAM.gov public extract · Posted during this period. Counts can overlap. Archived notices may be missing. Zero means no matches in this sample.</small><div id="awards">Checking federal award records…</div></section><h3>Upcoming deadlines</h3>`;
+ if(!historyData?.national)return '<h3>Upcoming deadlines</h3>';
+ const {start,end,stats,national,money}=historyData;
+ const [count,expired,sba]=stats[state+':'+key]||[0,0,0];
+ const [total,future]=national[key]||[0,0];
+ const amount=money?.totals?.[key],num=n=>n.toLocaleString('en-US');
+ const category=({hvac:'Plumbing, heating & air conditioning',plumb:'Plumbing, heating & air conditioning',auto:'Automotive repair & maintenance',moving:'Truck transportation',cleaning:'Administrative, support & waste services',other:'All coded industries'})[key]||esc(trade.selectedOptions[0].text);
+ const label=codes[key]?' · NAICS '+codes[key].replaceAll('|',', '):'';
+ return `<section class="snap market">
+ <div class="period">FEDERAL MARKET REPORT &nbsp; / &nbsp; 90 DAYS <span>${fmtDate(start)} – ${fmtDate(end)}</span></div>
+ <div class="scope">U.S. federal market · ${category}${label}</div>
+ <h2><em>${num(total)}</em> federal solicitations in this industry</h2>
+ ${Number.isFinite(amount)&&amount!==0?`<div class="money"><b>${amount.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})}</b>Net federal contract obligations in this industry · ${fmtDate(money.start)} – ${fmtDate(money.end)}</div>`:''}
+ <small>USAspending tracks funds committed across contracts, including changes to older awards. This figure is separate from the value of the bids above.</small>
+ <div class="green"><b>${num(future)} nationwide</b> with deadlines after ${fmtDate(end)} in the SAM.gov sample. Check for amendments before bidding.</div>
+ <h3>Your state · ${state}</h3>
+ <div class="statline">Trade matches in the 90-day sample <b>${num(count)}</b></div>
+ <div class="statline">Past deadline <b>${num(expired)}</b></div>
+ <div class="statline">Small business set-asides (SBA code) <b>${num(sba)}</b></div>
+ <small>State matches use trade keywords or industry codes. Categories can overlap. The SAM.gov extract may omit archived notices. Zero means no matches in this sample.</small>
+ <div id="awards"></div>
+ <a class="track" href="#planes">Track new bids in my trade →</a>
+ <details><summary>Could your small business qualify?</summary><p>The federal goal is at least <b>23% of eligible prime contract dollars</b> for small businesses. Individual notices specify who can bid. Check size standards and explore 8(a), HUBZone, women-owned and service-disabled veteran-owned business programs.</p><a href="https://www.sba.gov/Certifications/" target="_blank" rel="noopener">Check SBA programs ↗</a></details>
+ <details><summary>Find state and local opportunities</summary><p>These sources are separate from the federal totals above.</p><a href="https://www.naspo.org/research-and-innovation/rosp-category/procurement-website/" target="_blank" rel="noopener">State procurement directory ↗</a>${state==='AZ'?'<p><a href="https://app.az.gov/" target="_blank" rel="noopener">Arizona Procurement Portal ↗</a> · <a href="https://procurement.opengov.com/portal/phoenix" target="_blank" rel="noopener">City of Phoenix ↗</a></p>':''}</details>
+ <small>Sources · <a href="https://sam.gov/opportunities" target="_blank" rel="noopener">SAM.gov</a> &amp; <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">USAspending</a></small></section><h3>Upcoming deadlines</h3>`;
 }
 async function awards(state,key){
  const el=document.getElementById('awards');if(!el)return;
@@ -1097,8 +1119,8 @@ async function awards(state,key){
  const data=(await r.json()).results.filter(x=>x.pop_state_code===state&&matches({title:x.Description||'',naics:x.naics_code||''},key)&&Number.isFinite(x['Award Amount']));
  if(!data.length)throw Error();
  const known=data.filter(x=>/^[A-Z]{2}$/.test(x.recipient_state_code));
- el.innerHTML='<strong>'+data.reduce((a,x)=>a+x['Award Amount'],0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})+'</strong> across '+data.length+' matching award record(s).<br><small>Full contract values for awards with activity in this period. Includes earlier funding. Sample of up to 100 recent records. '+(known.length?known.filter(x=>x.recipient_state_code!==state).length+' out-of-state recipients among '+known.length+' records with known state.':'Recipient states unavailable.')+'</small>'+data.slice(0,2).map(x=>'<br><a target="_blank" rel="noopener" href="https://www.usaspending.gov/award/'+encodeURIComponent(x.generated_internal_id)+'/">'+esc(x['Recipient Name']||x['Award ID'])+' ↗</a>').join('');
- }catch{el.innerHTML='<small>No award figures available here. <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">Check USAspending ↗</a></small>'}
+ el.innerHTML='<strong>'+state+' award sample · '+data.reduce((a,x)=>a+x['Award Amount'],0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})+'</strong> across '+data.length+' matching award record(s).<br><small>Full contract values for awards with activity in this period. Includes earlier funding. Sample of up to 100 recent records. '+(known.length?known.filter(x=>x.recipient_state_code!==state).length+' out-of-state recipients among '+known.length+' records with known state.':'Recipient states unavailable.')+'</small>'+data.slice(0,2).map(x=>'<br><a target="_blank" rel="noopener" href="https://www.usaspending.gov/award/'+encodeURIComponent(x.generated_internal_id)+'/">'+esc(x['Recipient Name']||x['Award ID'])+' ↗</a>').join('');
+ }catch{el.innerHTML='<small>State award figures unavailable. <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">Check USAspending ↗</a></small>'}
 }
 document.querySelector('#demo').onclick=()=>{zip.value='85606';trade.value='hvac';form.requestSubmit()};
 
@@ -1139,7 +1161,7 @@ form.addEventListener('submit',async ev=>{
  html+=report90(state,trade.value);
  html+=local.length?'<p>'+local.length+' potential '+(local.length===1?'match':'matches')+' in your state</p>'+local.slice(0,3).map(render).join(''):'<p>No matching bids in '+state+' in this sample. This preview covers only part of SAM.gov.</p>';
  if(!local.length && list.length)html+='<h3>Elsewhere in the U.S.</h3>'+list.slice(0,2).map(render).join('');
- if(!list.length)html+='<p>New contracts in your trade arrive in the radar every day.</p>';
+ if(!list.length)html+='<p>Check SAM.gov for more listings.</p>';
  result.innerHTML=html+'<div class="locked"><p>Save searches and track new opportunities in the member dashboard.</p><a class="btn btn-navy" href="#planes">Track new bids · See plans</a></div>';
  awards(state,trade.value);err.classList.remove('show');result.classList.add('show');result.scrollIntoView({block:'start',behavior:'smooth'});
 
