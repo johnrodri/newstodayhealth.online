@@ -422,7 +422,7 @@
     <!-- ============ HERO + FREE LOOKUP ============ -->
     <header class="hero" id="lookup">
       <div class="wrap">
-        <p class="brand"><span class="brand-dot"></span>Bid<span class="brand-amber">Radar</span><a class="members" href="https://bidradar-usa-app-wewin7.vercel.app/">Member area</a></p>
+        <p class="brand"><span class="brand-dot"></span>Bid<span class="brand-amber">Radar</span><a class="members" href="#planes">View plans</a></p>
         <div class="hero-grid">
           <div>
 <p class="counter-line"><span class="live-dot"></span>Federal bids from SAM.gov</p>
@@ -1134,7 +1134,7 @@ form.addEventListener('submit',async ev=>{
  const state=ranges.find(([a,b])=>a<=+raw&&+raw<=b)?.[2];
  if(!state||!/^\d{5}$/.test(raw))return fail('We couldn’t find that US ZIP code. Check the digits.');
  const list=rows.filter(t=>matches(t,trade.value)),local=list.filter(t=>t.state===state);
- document.querySelector('.members').href='https://bidradar-usa-app-wewin7.vercel.app/?state='+encodeURIComponent(state)+'&trade='+encodeURIComponent(trade.value);
+
  const title=esc(trade.selectedOptions[0].text);
  let html='<p class="results-head"><b>'+title+' · '+state+'</b> &nbsp; ZIP '+raw+'</p>';
  html+=local.length?'<p>'+local.length+' potential '+(local.length===1?'match':'matches')+' in your state</p>'+local.slice(0,3).map(render).join(''):'<p>No matching bids in '+state+' in this sample. This preview covers only part of SAM.gov.</p>';
