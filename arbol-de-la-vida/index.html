@@ -7,6 +7,23 @@
 <meta name="description" content="Descubre tu árbol y tu error de cuidado en menos de 1 minuto. No eres tú: es el cuidado."/>
 <link rel="icon" href="data:,"/>
 <title>Árbol de la Vida — Descubre tu árbol y tu error de cuidado</title>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1999163840712253');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1999163840712253&ev=PageView&noscript=1"
+alt=""/></noscript>
+<!-- End Meta Pixel -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -335,7 +352,7 @@ body.restoring .screen.active{animation:none}
         <p class="eyebrow" style="color:#15803d;margin-bottom:8px">Árbol de la Vida — Protocolo Reset de 1 Día</p>
         <p class="price">US$ 17,90 · pago único</p>
         <p class="price-note">Sin mensualidad. Acceso de por vida. En el checkout seguro, el valor final aparece convertido a tu moneda local.</p>
-        <a class="btn" href="https://pay.cakto.com.br/75qc8vh_1452178" target="_blank" rel="noopener">Quiero replantar mi árbol →</a>
+        <a class="btn" data-checkout href="https://pay.cakto.com.br/75qc8vh_1452178" target="_blank" rel="noopener">Quiero replantar mi árbol →</a>
         <p class="secure-note">🔒 Pago seguro · tarjeta, PayPal y métodos locales según tu país</p>
         <div class="assurance">
           <div><span aria-hidden="true">📱</span><p><b>Acceso inmediato, en tu celular</b> Apenas se confirma el pago, recibes el acceso por e-mail a la guía interactiva y al PDF imprimible. Sin esperar envío.</p></div>
@@ -366,7 +383,7 @@ body.restoring .screen.active{animation:none}
       <details><summary>¿Cómo empiezo?</summary><p style="color:var(--muted)">Toca el botón «Quiero replantar mi árbol», completa el pago seguro y tu acceso llega de inmediato a tu e-mail. Después elige tu mañana de replante, prepara tus alarmas de poda y empieza cavando la raíz.</p></details>
       <p class="fine-print">Reset de 1 Día · Árbol de la Vida — contenido educativo; no es asesoramiento médico, psicológico ni financiero.</p>
       <div class="big-cta">
-        <a class="btn" href="https://pay.cakto.com.br/75qc8vh_1452178" target="_blank" rel="noopener">Quiero replantar mi árbol →</a>
+        <a class="btn" data-checkout href="https://pay.cakto.com.br/75qc8vh_1452178" target="_blank" rel="noopener">Quiero replantar mi árbol →</a>
         <p class="cta-note">US$ 17,90 · pago único · acceso inmediato · garantía de 7 días</p>
       </div>
     </div>
@@ -435,6 +452,30 @@ var gatedScreens={resultado:1,video:1,completo:1,oferta:1};
 var screenSteps={arbol:1,nombre:2,fecha:3,revelado:4,pregunta:5,resultado:11,video:12,completo:13,oferta:14};
 var TOTAL_STEPS=14, currentScreen='arbol';
 
+/* Meta Pixel — Lead uma vez por sessão ao concluir o quiz (resultado/vídeo);
+   InitiateCheckout ao clicar para o checkout da Cakto. */
+var leadSent=false;
+function trackLeadOnce(){
+  if(leadSent) return;
+  try{
+    if(sessionStorage.getItem('arbol-de-la-vida-lead')==='1'){leadSent=true;return;}
+  }catch(e){}
+  leadSent=true;
+  try{sessionStorage.setItem('arbol-de-la-vida-lead','1');}catch(e){}
+  if(typeof fbq==='function'){fbq('track','Lead');}
+}
+document.querySelectorAll('[data-checkout]').forEach(function(a){
+  a.addEventListener('click',function(){
+    if(typeof fbq==='function'){
+      fbq('track','InitiateCheckout',{
+        value:17.90,
+        currency:'USD',
+        content_name:'Árbol de la Vida — Protocolo Reset de 1 Día'
+      });
+    }
+  });
+});
+
 /* El avance se guarda solo en esta pestaña: si la página se recarga en el
    medio, la persona vuelve al mismo paso con su nombre, árbol y respuestas. */
 var STORE_KEY='arbol-de-la-vida-avance';
@@ -470,6 +511,7 @@ function showScreen(key,dir){
   currentScreen=key;
   setProgress(key);
   saveState();
+  if((key==='resultado'||key==='video')&&quizDone) trackLeadOnce();
   if(key==='video'){loadVideoPlayer();showVideoOverlay();}
   if(key==='completo'){updatePersonalization();}
 }
