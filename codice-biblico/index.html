@@ -73,6 +73,19 @@ footer{background:var(--vino);color:#e9dcc0;text-align:center;padding:30px 20px;
 .sticky .p{font-family:system-ui,sans-serif;font-weight:800;color:var(--vino);white-space:nowrap}
 .sticky a{background:var(--vino);color:#fff;font-family:system-ui,sans-serif;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:11px;white-space:nowrap}
 body{padding-bottom:76px}
+
+.bonos{background:linear-gradient(180deg,#efe3c8,#f7efdd);border-top:1px solid #e3d3ae;border-bottom:1px solid #e3d3ae}
+.bonos-grid{display:grid;gap:16px;margin-top:26px}
+.bono{background:var(--perg2);border:1px solid #e3d3ae;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(60,35,10,.12)}
+.bono-top{display:flex;align-items:center;gap:14px;padding:18px 20px;color:#fff}
+.bono-top .bico{flex:0 0 52px;height:52px;border-radius:50%;background:rgba(255,250,240,.16);border:2px solid var(--oro2);display:flex;align-items:center;justify-content:center;font-size:1.45rem}
+.bono-top small{display:block;font-family:system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:var(--oro2);font-weight:800}
+.bono-top h3{font-size:1.28rem;line-height:1.2}
+.b1{background:linear-gradient(135deg,#5e1f24,#8a343c)}.b2{background:linear-gradient(135deg,#6b4a1f,#a07c2c)}.b3{background:linear-gradient(135deg,#274156,#3d637f)}.b4{background:linear-gradient(135deg,#33482e,#57724c)}
+.bono-body{padding:18px 20px 20px}
+.bono-body p{font-size:1rem}
+.incluido{display:inline-block;margin-top:12px;background:#efe3c8;color:var(--vino);border:1px solid var(--oro);border-radius:99px;padding:5px 13px;font-family:system-ui,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media(min-width:640px){.bonos-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:640px){.split{grid-template-columns:1fr 1fr}.mapas{grid-template-columns:1fr 1fr}.numeros{grid-template-columns:repeat(4,1fr)}.upsell{grid-template-columns:220px 1fr}h1{font-size:2.8rem}}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1999163840712253');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&(a.href.includes('#precio')||a.href.includes('cakto'))){fbq('track','InitiateCheckout',{value:9.90,currency:'USD'})}});</script></head>
@@ -169,6 +182,19 @@ body{padding-bottom:76px}
 </div>
 </div></section>
 
+
+<section class="bonos" id="bonos"><div class="wrap">
+<p class="eyebrow" style="text-align:center">Y además, sin pagar extra</p>
+<h2>4 bonos <span class="oro">incluidos hoy</span></h2>
+<p class="lead">No son relleno: son las herramientas que hacen que la guía se use todos los días, no solo el primer fin de semana.</p>
+<div class="bonos-grid">
+<article class="bono"><div class="bono-top b1"><div class="bico">🗺</div><div><small>Bono 1</small><h3>Atlas de Imperios y Gran Línea de Tiempo</h3></div></div><div class="bono-body"><p>Ubica cada libro en su imperio y en su siglo de un vistazo: Egipto, Asiria, Babilonia, Persia, Grecia y Roma.</p><span class="incluido">✓ Incluido hoy</span></div></article>
+<article class="bono"><div class="bono-top b2"><div class="bico">🔑</div><div><small>Bono 2</small><h3>Decodificador de 60 costumbres antiguas</h3></div></div><div class="bono-body"><p>El pacto de sal, la segunda milla, el ojo de una aguja… el significado que se pierde al leer en español moderno.</p><span class="incluido">✓ Incluido hoy</span></div></article>
+<article class="bono"><div class="bono-top b3"><div class="bico">🧭</div><div><small>Bono 3</small><h3>4 Mapas de Diagnóstico</h3></div></div><div class="bono-body"><p>Salomón para decidir, David para la noche difícil, Ester para el hogar y Daniel para los valores en familia.</p><span class="incluido">✓ Incluido hoy</span></div></article>
+<article class="bono"><div class="bono-top b4"><div class="bico">🎧</div><div><small>Bono 4</small><h3>14 audios MP3 para escuchar donde sea</h3></div></div><div class="bono-body"><p>Las 14 lecciones en audio, sin internet: en el auto, caminando, cocinando o antes de dormir.</p><span class="incluido">✓ Incluido hoy</span></div></article>
+</div>
+</div></section>
+
 <section id="precio" style="padding-top:0"><div class="wrap">
 <div class="garantia">
 <div class="sello"><b>30</b><span>días</span></div>
@@ -178,7 +204,7 @@ body{padding-bottom:76px}
 <div class="precio-final" style="margin-top:36px">
 <p class="eyebrow">Pago único · Sin mensualidades</p>
 <p class="grande">US$ 9,90</p>
-<p>Guía completa de 73 páginas en PDF, letra grande, + 14 videoaulas (65 minutos) + 14 audios (64 minutos).</p>
+<p>Guía completa de 73 páginas en PDF, letra grande, + 14 videoaulas (65 minutos) + 14 audios (64 minutos) + los 4 bonos incluidos.</p>
 <a class="cta" href="https://pay.cakto.com.br/dkoxuab_1500870">Quiero mi acceso completo →</a>
 <p class="micro">Garantía de 30 días · Para católicos y evangélicos</p>
 </div>
