@@ -20,9 +20,9 @@
  .wheel-wrap{position:relative;width:min(78vw,340px);height:min(78vw,340px);margin:18px auto}
  .pointer{position:absolute;z-index:3;top:-6px;left:50%;transform:translateX(-50%);border-left:22px solid transparent;border-right:22px solid transparent;border-top:38px solid #b42318;width:0;height:0}
  .wheel{width:100%;height:100%;border:10px solid #fff;border-radius:50%;box-sizing:border-box;position:relative;overflow:hidden;background:conic-gradient(#14532d 0 45deg,#f4b942 45deg 90deg,#fff 90deg 135deg,#7fb069 135deg 180deg,#14532d 180deg 225deg,#f4b942 225deg 270deg,#fff 270deg 315deg,#7fb069 315deg 360deg);transition:transform 5.2s cubic-bezier(.12,.72,.08,1);box-shadow:0 14px 30px rgba(0,0,0,.25)}
- .segment{position:absolute;left:50%;top:50%;width:46%;transform-origin:0 0;padding-left:13%;font-weight:900;font-size:clamp(16px,4.5vw,22px);text-align:left;color:#102018}
+ .segment{position:absolute;left:50%;top:50%;width:46%;transform-origin:0 0;padding-left:17%;font-weight:900;font-size:clamp(15px,4vw,19px);text-align:left;color:#102018}
  .segment:nth-child(1){transform:rotate(-67.5deg) translateY(-50%)}.segment:nth-child(2){transform:rotate(-22.5deg) translateY(-50%)}.segment:nth-child(3){transform:rotate(22.5deg) translateY(-50%)}.segment:nth-child(4){transform:rotate(67.5deg) translateY(-50%)}.segment:nth-child(5){transform:rotate(112.5deg) translateY(-50%)}.segment:nth-child(6){transform:rotate(157.5deg) translateY(-50%)}.segment:nth-child(7){transform:rotate(202.5deg) translateY(-50%)}.segment:nth-child(8){transform:rotate(247.5deg) translateY(-50%)}
- .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid #f4b942;display:grid;place-items:center;font-weight:900;color:#14532d;font-size:24px;z-index:2}
+ .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid #f4b942;display:grid;place-items:center;font-weight:900;color:#14532d;font-size:24px;z-index:2}
  .big-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:72px;border:0;border-radius:18px;background:#1b7a43;color:#fff;font:inherit;font-size:clamp(24px,6.5vw,32px);font-weight:900;cursor:pointer;text-decoration:none;box-sizing:border-box;padding:16px}
  .big-btn:disabled{opacity:.6}
  #exit-result{display:none;margin-top:20px}
@@ -37,7 +37,7 @@
 <body>
 <div class="wrap">
   <!-- Player B: VSL ritual ES corrigida, pitch 33:56 configurado na VTurb -->
-  <vturb-smartplayer id="vid-6b25597125b9426b49a75111" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/67c8b30f-90fe-4f57-8b55-6d3abf0e8f3a/players/6b25597125b9426b49a75111/v4/player.js"; s.async=!0,document.head.appendChild(s); </script>
+  <vturb-smartplayer id="vid-6b25597125b9426b49a75111" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/9f0596ae-2df4-4d35-b169-78bb42ca8fab/players/6b25597125b9426b49a75111/v4/player.js"; s.async=!0,document.head.appendChild(s); </script>
   <div class="conteudo-oculto-vsl smartplayer-scroll-event">
     <a href="https://pay.cakto.com.br/ef4mk3p_1433841" target="_blank" rel="noopener">haz clic aquí para revertir el párkinson ahora &gt;&gt;&gt;</a>
   </div>
@@ -70,18 +70,31 @@
 
 <script>
 (function(){
- var shown=false, spinning=false, rotation=0, armedAt=Date.now()+8000;
+ var shown=false, spinning=false, rotation=0, pitchRevealed=false;
  var overlay=document.getElementById('exit-overlay');
+ // Correção 2026-12-19: roleta só arma depois que a VTurb revela o conteúdo
+ // oculto no pitch (33:56). Antes disso, sair da página não mostra desconto
+ // (preço ainda nem apareceu) e o botão voltar não é interceptado.
+ function checkPitch(){
+   var el=document.querySelector('.conteudo-oculto-vsl');
+   if(el && getComputedStyle(el).display!=='none'){
+     if(!pitchRevealed){ pitchRevealed=true; try{ history.pushState({ritualExit:1},'',location.href); }catch(e){} }
+     return true;
+   }
+   return false;
+ }
+ var pitchTimer=setInterval(function(){ if(checkPitch()) clearInterval(pitchTimer); },1000);
  function show(){
-   if(shown || Date.now()<armedAt) return;
+   if(shown || !(pitchRevealed || checkPitch())) return;
    try{ if(sessionStorage.getItem('ritual20-exit-shown')) return; sessionStorage.setItem('ritual20-exit-shown','1'); }catch(e){}
    shown=true; overlay.classList.add('show');
  }
  // Desktop exit intent: mouse leaves toward top of window
  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=8) show(); });
  document.addEventListener('mouseleave',function(e){ if(e.clientY<=8) show(); });
- // Mobile/desktop back-button exit intent (once)
- try{ history.pushState({ritualExit:1},'',location.href); window.addEventListener('popstate',function(){ show(); }); }catch(e){}
+ // Mobile/desktop back-button exit intent (once, só depois do pitch:
+ // o pushState acontece em checkPitch quando o conteúdo oculto aparece)
+ window.addEventListener('popstate',function(){ show(); });
  document.getElementById('exit-close').addEventListener('click',function(){ overlay.classList.remove('show'); });
  document.getElementById('exit-spin').addEventListener('click',function(){
    if(spinning) return; spinning=true;
@@ -89,7 +102,7 @@
    var segment=Math.floor(Math.random()*8), center=segment*45+22.5;
    rotation=(Math.ceil(rotation/360)*360)+(360*6)+(360-center);
    document.getElementById('exit-wheel').style.transform='rotate('+rotation+'deg)';
-   setTimeout(function(){ spinning=false; btn.disabled=false; btn.textContent='GIRAR OTRA VEZ'; document.getElementById('exit-result').classList.add('show'); },5300);
+   setTimeout(function(){ spinning=false; btn.style.display='none'; document.getElementById('exit-result').classList.add('show'); },5300);
  });
  document.getElementById('exit-copy').addEventListener('click',function(){
    var btn=this;
@@ -97,7 +110,7 @@
    else btn.textContent='RITUAL20';
  });
  // Test hook: ?roleta=1 opens immediately for verification
- if(location.search.indexOf('roleta=1')>-1){ armedAt=0; try{sessionStorage.removeItem('ritual20-exit-shown');}catch(e){} show(); }
+ if(location.search.indexOf('roleta=1')>-1){ pitchRevealed=true; try{sessionStorage.removeItem('ritual20-exit-shown');}catch(e){} show(); }
 })();
 </script>
 </body>
