@@ -217,6 +217,8 @@
     .player-outer.vertical-mode .player-slot {
       aspect-ratio: 9 / 16;
     }
+    #vturbPlayerSlot { padding: 0; }
+    #vturbPlayerSlot vturb-smartplayer { width: 100%; height: 100%; }
 
     .play-icon-pulse {
       width: 72px;
@@ -936,7 +938,7 @@
         <div class="sound-alert">🔊 Asegúrese de que el sonido esté activado · Esta presentación puede salir del aire pronto</div>
         <div class="player-slot" id="vturbPlayerSlot">
           <!-- ===============================================================
-               VTURB: PEGAR AQUÍ EL CÓDIGO EMBED DEL PLAYER (pendiente del login)
+               VTURB: PLAYER 6b2615b8822baf9c57eb996d (embed abajo)
                1) En VTurb, configure la call action "Mostrar contenido oculto"
                   con la clase conteudo-oculto-vsl a los 10:42 hasta el fin:
                   esa es la revelación principal, sincronizada con la voz
@@ -948,13 +950,8 @@
                   Reserva: cronómetro de 642 s de permanencia activa.
                   Manual: window.revelarOfertaVsl() · Prueba: ?unlock=1
                =============================================================== -->
-          <div class="play-icon-pulse" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <strong style="font-size:17px;">Presentación en video · 13 minutos</strong>
-          <span style="font-size:13px;color:#94a3b8;max-width:470px;margin-top:6px;">
-            El reproductor se está cargando. Mire la presentación completa: al llegar al momento indicado se destrabarán el botón verde y las 6 fichas reales aquí abajo.
-          </span>
+          <vturb-smartplayer id="vid-6b2615b8822baf9c57eb996d" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>
+          <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/9f0596ae-2df4-4d35-b169-78bb42ca8fab/players/6b2615b8822baf9c57eb996d/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
         </div>
       </div>
 
@@ -1260,7 +1257,7 @@
       rememberUnlock: true,          // Si es true, quien ya desbloqueó la oferta la verá abierta si recarga la página
       videoAspect: "9:16",           // Usa "16:9" (horizontal clásico) o "9:16" (VSL vertical para tráfico móvil)
       enableGeoCurrency: true,       // Muestra país y moneda local automáticamente en LATAM
-      metaPixelId: "",               // Opcional: ID numérico de tu Pixel de Meta
+      metaPixelId: "1999163840712253", // Pixel Meta (PageView, pitch, InitiateCheckout)
       defaultHeadline: 1             // 1 a 5 (o pasa ?hl=1 ... ?hl=5 desde cada anuncio en Meta Ads)
     };
 
