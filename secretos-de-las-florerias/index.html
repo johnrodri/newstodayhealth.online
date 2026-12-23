@@ -505,14 +505,15 @@ footer{padding:30px 0 10px;text-align:center;color:var(--muted);font-size:.98rem
   [pots,price,cost].forEach(function(el){el.addEventListener('input',calc);});
   calc();
 
-  // Headlines dinámicas por ángulo (?hl=1..6); sin parámetro, titular original
+  // Headlines dinámicas por ángulo (?hl=1..7); sin parámetro, titular original
   var headlines={
     '1':'La cuenta de los <span class="hl">$0,50</span>',
     '2':'¿Tu esqueje <span class="hl">se pudre</span>?',
     '3':'Enraizante <span class="hl">de cocina</span>',
     '4':'La Campana <span class="hl">de Botella</span>',
     '5':'<span class="hl">1 planta madre</span>, 15 macetas',
-    '6':'Regala sin gastar <span class="hl">$30</span>'
+    '6':'Regala sin gastar <span class="hl">$30</span>',
+    '7':'Antes de comprar otra planta en la florería, mira lo que puedes hacer con <span class="hl">una simple ramita y una botella de plástico</span>'
   };
   var hl=new URLSearchParams(window.location.search).get('hl');
   if(hl&&headlines[hl]){
