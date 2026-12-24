@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistente Parkinson 24 ore</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#f4f1e6;color:#24352a;font-size:20px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:26px 10px 10px}
+header .leaf{font-size:44px}
+h1{font-size:32px;color:#2e5d3f;line-height:1.2}
+.sub{color:#5a6b5e;font-size:19px;margin-top:6px}
+.card{background:#fffdf6;border:2px solid #d8e2d2;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 2px 10px rgba(46,93,63,.08)}
+h2{font-size:25px;color:#2e5d3f;margin-bottom:10px}
+label{display:block;font-size:20px;margin:14px 0 6px;font-weight:bold}
+input[type=text]{width:100%;font-size:22px;padding:14px;border:2px solid #b9cbb2;border-radius:12px;background:#fff;font-family:inherit}
+button{font-family:inherit;cursor:pointer}
+.big{display:block;width:100%;font-size:23px;font-weight:bold;padding:18px;border:none;border-radius:14px;background:#2e7d4f;color:#fff;margin-top:16px}
+.big:active{background:#256b42}
+.big.secondary{background:#eef3e8;color:#2e5d3f;border:2px solid #b9cbb2}
+.err{color:#b03a2e;font-size:19px;margin-top:10px;min-height:26px;text-align:center}
+.hidden{display:none}
+.scale{display:flex;gap:8px;margin:8px 0 16px}
+.scale button{flex:1;font-size:24px;padding:16px 0;border-radius:12px;border:2px solid #b9cbb2;background:#fff;color:#24352a}
+.scale button.sel{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
+.q{font-size:21px;font-weight:bold;margin-top:14px}
+.scale-labels{display:flex;justify-content:space-between;font-size:16px;color:#5a6b5e}
+.timer{font-size:64px;text-align:center;font-weight:bold;color:#2e5d3f;margin:10px 0;font-variant-numeric:tabular-nums}
+.step{font-size:23px;text-align:center;min-height:72px;padding:0 6px}
+.progress{height:16px;background:#e3ead9;border-radius:8px;overflow:hidden;margin:14px 0}
+.progress>div{height:100%;background:#2e7d4f;width:0%;transition:width 1s linear}
+.today{font-size:22px}
+.today b{color:#2e5d3f}
+.chart{display:flex;align-items:flex-end;gap:4px;height:120px;margin:14px 0 4px;border-bottom:2px solid #b9cbb2;padding:0 2px}
+.bar{flex:1;background:#7fb08c;border-radius:4px 4px 0 0;min-height:4px;position:relative}
+.bar.empty{background:#e3ead9}
+.hist{font-size:18px}
+.hist div{padding:8px 0;border-bottom:1px solid #e3ead9}
+.faqbtn{display:block;width:100%;text-align:left;font-size:21px;padding:16px;border-radius:12px;border:2px solid #b9cbb2;background:#fff;margin:10px 0;color:#24352a}
+.answer{background:#eef3e8;border-radius:12px;padding:16px;font-size:20px;margin:6px 0 14px}
+.warn{background:#fdf3e3;border:2px solid #e6cf9f;border-radius:14px;padding:16px;font-size:19px;margin:18px 0}
+.hello{font-size:24px;text-align:center;margin:8px 0}
+.saved{color:#2e7d4f;font-weight:bold;text-align:center;margin-top:10px;min-height:28px}
+footer{text-align:center;color:#5a6b5e;font-size:17px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="leaf">🌿</div>
+<h1>Assistente Parkinson 24 ore</h1>
+<p class="sub">Il compagno quotidiano del rituale di 3 minuti</p>
+</header>
+
+<!-- ACCESSO -->
+<section id="login" class="card">
+<h2>Benvenuto</h2>
+<p>Scrivi il tuo nome e il codice di accesso che hai ricevuto con il programma.</p>
+<label for="nome">Il tuo nome</label>
+<input type="text" id="nome" autocomplete="name" placeholder="Esempio: Ernesto">
+<label for="codice">Codice di accesso</label>
+<input type="text" id="codice" autocomplete="off" placeholder="Codice">
+<button class="big" id="btnEntra">Entra</button>
+<p class="err" id="err"></p>
+</section>
+
+<!-- APP -->
+<main id="app" class="hidden">
+<p class="hello" id="hello"></p>
+
+<section class="card">
+<h2>☀️ Come è andata la notte?</h2>
+<p>Tocca un numero da 1 a 5 per ogni domanda.</p>
+<div id="checkin"></div>
+<button class="big" id="btnSalva">Salva il check-in di oggi</button>
+<p class="saved" id="savedMsg"></p>
+</section>
+
+<section class="card">
+<h2>🌙 Rituale di 3 minuti</h2>
+<p class="step" id="ritualStep">Quando sei pronto, premi Inizia. Siediti comodo, con i piedi ben appoggiati.</p>
+<div class="timer" id="timer">3:00</div>
+<div class="progress"><div id="bar"></div></div>
+<button class="big" id="btnRitual">Inizia il rituale</button>
+<button class="big secondary hidden" id="btnStop">Ferma</button>
+</section>
+
+<section class="card">
+<h2>🚶 Esercizio dolce di oggi</h2>
+<p class="today" id="exercise"></p>
+<p style="margin-top:10px">Fallo lentamente, vicino a una sedia o a un tavolo per appoggiarti. Se senti dolore o giramento di testa, fermati.</p>
+</section>
+
+<section class="card">
+<h2>🌱 Micro-abitudine di oggi</h2>
+<p class="today" id="habit"></p>
+</section>
+
+<section class="card">
+<h2>📔 Il tuo diario</h2>
+<p>Benessere medio degli ultimi 30 giorni (da 1 a 5):</p>
+<div class="chart" id="chart"></div>
+<div class="hist" id="hist"></div>
+</section>
+
+<section class="card">
+<h2>💬 Domande frequenti</h2>
+<p>Tocca una domanda:</p>
+<div id="faq"></div>
+</section>
+
+<section class="card">
+<h2>🤲 Per chi assiste (moglie, marito, figli)</h2>
+<p>Assistere ogni giorno stanca, anche quando si ama. Tre cose che aiutano:</p>
+<p style="margin-top:10px"><b>1. Osserva senza correggere.</b> Nota sonno, rigidità del mattino e umore: il diario qui sopra li registra per te.</p>
+<p style="margin-top:10px"><b>2. Un momento tuo al giorno.</b> Anche 15 minuti di passeggiata o di silenzio: chi assiste deve ricaricarsi.</p>
+<p style="margin-top:10px"><b>3. Parla con calma, una cosa alla volta.</b> Frasi brevi e un compito per volta riducono la frustrazione di entrambi.</p>
+<p style="margin-top:14px"><b>Quando chiamare il medico:</b> cadute ripetute, confusione improvvisa, febbre, difficoltà a deglutire, tristezza profonda che dura settimane, o qualsiasi cambiamento brusco. In emergenza chiama il 112.</p>
+</section>
+
+<div class="warn"><b>Importante:</b> questo assistente accompagna la tua routine quotidiana. Non sostituisce il medico, non fa diagnosi e non parla di farmaci: per le medicine segui sempre e solo le indicazioni del tuo medico.</div>
+</main>
+
+<footer>Assistente Parkinson 24 ore · Supporto: grupojc2.10@gmail.com</footer>
+</div>
+
+<script>
+"use strict";
+var ACCESS_CODE = "SERRATURA2";
+var LS_USER = "ap24_user", LS_DIARY = "ap24_diary";
+
+var QUESTIONS = [
+  {id:"sonno",    text:"Come hai dormito stanotte?", low:"Molto male", high:"Molto bene"},
+  {id:"rigidita", text:"Rigidità al risveglio?", low:"Molto rigido", high:"Sciolto"},
+  {id:"tremore",  text:"Tremore oggi?", low:"Forte", high:"Quasi assente"},
+  {id:"umore",    text:"Umore e voglia di fare?", low:"Giù", high:"Bene"}
+];
+
+var RITUAL = [
+  {until:30,  text:"1. Respira lento: inspira contando fino a 4, espira contando fino a 6. Ripeti con calma."},
+  {until:75,  text:"2. Ruota le spalle indietro, lentamente, 5 volte. Poi lascia cadere le braccia e scuoti le mani piano."},
+  {until:120, text:"3. Apri e chiudi le mani, dito per dito, come per suonare il piano. Poi tocca ogni dito con il pollice."},
+  {until:155, text:"4. Da seduto, solleva i talloni e poi le punte dei piedi, alternando, come una marcia lenta."},
+  {until:180, text:"5. Mani sulle ginocchia, occhi chiusi. Ripeti piano: «Il mio corpo si scioglie, la mia mente è calma.»"}
+];
+
+var EXERCISES = [
+  "Marcia da seduto: solleva le ginocchia alternando, 1 minuto, riposa, ripeti.",
+  "Rotazioni del collo lente: guarda a destra, poi a sinistra, 5 volte per lato.",
+  "Alzati e siediti dalla sedia 5 volte, usando le mani se serve.",
+  "Cammina in casa 3 minuti, passi ampi e braccia che oscillano.",
+  "Cerchi con le spalle: 10 indietro, 10 in avanti.",
+  "Tocca le punte dei piedi da seduto, una gamba alla volta, senza forzare.",
+  "Equilibrio appoggiato: tieni una sedia e solleva un piede per 10 secondi, poi l'altro.",
+  "Apri e chiudi le braccia come ali, 10 volte, respirando lento.",
+  "Rotazioni dei polsi e delle caviglie, 10 per senso.",
+  "Cammina all'indietro piano vicino a un muro, 10 passi, con qualcuno vicino.",
+  "Allunga i fianchi: mano in alto e inclinati di lato, 5 per lato.",
+  "Solleva i talloni in piedi appoggiato al tavolo, 10 volte.",
+  "Gira il busto da seduto a destra e a sinistra, 8 volte.",
+  "Marcia sul posto in piedi appoggiato, 1 minuto.",
+  "Stringi una pallina morbida o un asciugamano, 10 volte per mano.",
+  "Passi laterali lungo il tavolo, andata e ritorno, 4 volte.",
+  "Allunga il petto: mani dietro la schiena, apri le spalle, respira 5 volte.",
+  "Solleva le punte dei piedi da seduto, 15 volte.",
+  "Cammina contando i passi ad alta voce fino a 50, poi torna indietro.",
+  "Inclina la testa verso la spalla, 5 per lato, molto lentamente.",
+  "Alzati in piedi e resta fermo 30 secondi respirando, appoggiato se serve.",
+  "Disegna cerchi grandi con le braccia, 6 per senso.",
+  "Da seduto, stendi una gamba e piega la punta verso di te, 5 per lato.",
+  "Cammina con passi lunghi in corridoio, 4 andata e ritorno.",
+  "Muovi le dita come per scrivere a macchina, 1 minuto.",
+  "Equilibrio: piedi uniti vicino al tavolo, 20 secondi, poi riposa.",
+  "Rotazioni del bacino da seduto, come un hula hoop lento, 8 per senso.",
+  "Solleva le ginocchia in piedi appoggiato, 8 per lato.",
+  "Allunga i polpacci contro il muro, 20 secondi per lato.",
+  "Respirazione e postura: schiena dritta, spalle giù, 10 respiri profondi."
+];
+
+var HABITS = [
+  "Bevi un bicchiere d'acqua appena sveglio, prima del caffè.",
+  "Luce del mattino: 10 minuti vicino alla finestra o fuori casa.",
+  "Cena leggera e presto: finisci di mangiare 2-3 ore prima di dormire.",
+  "Telefono e televisione spenti 30 minuti prima di dormire.",
+  "Stessa ora per andare a letto e per alzarti, anche nel fine settimana.",
+  "Camera fresca, buia e silenziosa: prepara il letto come un nido.",
+  "Niente caffè dopo le 14:00.",
+  "Passeggiata breve dopo pranzo, anche solo 10 minuti.",
+  "Scrivi su un foglio le 3 cose di domani, poi chiudi il foglio.",
+  "Bagno o doccia tiepida la sera, per sciogliere i muscoli.",
+  "Bevi acqua durante il giorno, a piccoli sorsi, senza aspettare la sete.",
+  "Prima di dormire, ripeti il rituale di 3 minuti qui sopra."
+];
+
+var FAQ = [
+  {q:"La mattina sono molto rigido, cosa faccio?",
+   a:"È il momento più difficile per molti. Prima di alzarti: muovi caviglie e mani nel letto per un minuto, siediti sul bordo e aspetta, poi alzati tenendoti a qualcosa di stabile. Il rituale di 3 minuti fatto da seduto aiuta a sciogliere il corpo. Se la rigidità peggiora di colpo, parlane con il medico."},
+  {q:"Mi sveglio tante volte di notte",
+   a:"Succede spesso. Aiuta: cena leggera e presto, niente caffè dopo le 14:00, camera fresca e buia, e il rituale serale sempre alla stessa ora. Se ti svegli, non guardare l'orologio: respira lento e resta al buio. Se il problema dura settimane, dillo al medico."},
+  {q:"Ho paura di cadere",
+   a:"La paura è un segnale da ascoltare, non da ignorare. Togli i tappeti che scivolano, lascia una luce accesa di notte nel corridoio, usa scarpe chiuse con suola di gomma e appoggiati sempre quando ti alzi. Gli esercizi di equilibrio qui sono da fare vicino a un tavolo. Se cadi, anche senza farti male, raccontalo al medico."},
+  {q:"Mi sento triste e senza voglia",
+   a:"La tristezza fa parte di questa strada per molte persone, e non è debolezza. Luce del mattino, una piccola passeggiata, una telefonata a qualcuno caro e il check-in quotidiano aiutano a vedere i giorni migliori. Se la tristezza è profonda e dura più di due settimane, parlane con il medico: meriti aiuto anche per questo."},
+  {q:"Dimentico di fare il rituale",
+   a:"Legalo a un momento fisso: subito dopo colazione o prima di dormire, sempre uguale. Metti un biglietto sul comodino o sulla macchinetta del caffè. E se un giorno salta, non recuperare il doppio: ricomincia il giorno dopo, senza sensi di colpa. La costanza dolce vince la perfezione."}
+];
+
+function todayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dayOfMonth(d){ d=d||new Date(); return d.getDate(); }
+function exerciseFor(d){ return EXERCISES[(dayOfMonth(d)-1)%EXERCISES.length]; }
+function habitFor(d){ return HABITS[(dayOfMonth(d)-1)%HABITS.length]; }
+function ritualStepAt(sec){ for(var i=0;i<RITUAL.length;i++){ if(sec<RITUAL[i].until) return RITUAL[i].text; } return "Fatto. Resta seduto ancora un momento, con calma. 🌿"; }
+function fmt(sec){ sec=Math.max(0,sec); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+function loadDiary(){ try{ return JSON.parse(localStorage.getItem(LS_DIARY)||"{}"); }catch(e){ return {}; } }
+function saveDiary(d){ localStorage.setItem(LS_DIARY, JSON.stringify(d)); }
+function avg(entry){ var s=0,n=0; QUESTIONS.forEach(function(q){ if(entry[q.id]){s+=entry[q.id];n++;} }); return n? s/n : 0; }
+
+var answers = {};
+
+function buildCheckin(){
+  var box=document.getElementById("checkin"); box.innerHTML="";
+  QUESTIONS.forEach(function(q){
+    var p=document.createElement("p"); p.className="q"; p.textContent=q.text; box.appendChild(p);
+    var row=document.createElement("div"); row.className="scale";
+    for(var v=1;v<=5;v++){
+      (function(v){
+        var b=document.createElement("button"); b.type="button"; b.textContent=v;
+        b.setAttribute("aria-label", q.text+" "+v);
+        b.onclick=function(){
+          answers[q.id]=v;
+          var btns=row.querySelectorAll("button");
+          btns.forEach(function(x){x.classList.remove("sel");});
+          b.classList.add("sel");
+        };
+        row.appendChild(b);
+      })(v);
+    }
+    box.appendChild(row);
+    var lab=document.createElement("div"); lab.className="scale-labels";
+    lab.innerHTML="<span>"+q.low+"</span><span>"+q.high+"</span>"; box.appendChild(lab);
+  });
+}
+
+function renderDiary(){
+  var diary=loadDiary(), chart=document.getElementById("chart"), hist=document.getElementById("hist");
+  chart.innerHTML=""; hist.innerHTML="";
+  var today=new Date(), rows=[];
+  for(var i=29;i>=0;i--){
+    var d=new Date(today.getFullYear(),today.getMonth(),today.getDate()-i);
+    var e=diary[todayKey(d)], a=e?avg(e):0;
+    var bar=document.createElement("div");
+    bar.className="bar"+(a?"":" empty");
+    bar.style.height=(a? (a/5*100):4)+"%";
+    bar.title=todayKey(d)+(a? " · "+a.toFixed(1):"");
+    chart.appendChild(bar);
+    if(e) rows.push({d:d,e:e,a:a});
+  }
+  rows.slice(-7).reverse().forEach(function(r){
+    var div=document.createElement("div");
+    div.textContent=r.d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+
+      " · Sonno "+(r.e.sonno||"–")+" · Rigidità "+(r.e.rigidita||"–")+
+      " · Tremore "+(r.e.tremore||"–")+" · Umore "+(r.e.umore||"–")+
+      " · Media "+r.a.toFixed(1);
+    hist.appendChild(div);
+  });
+  if(!rows.length) hist.innerHTML="<div>Ancora nessun check-in. Il primo è oggi: ci vogliono 20 secondi. 🌿</div>";
+}
+
+function buildFaq(){
+  var box=document.getElementById("faq"); box.innerHTML="";
+  FAQ.forEach(function(f){
+    var b=document.createElement("button"); b.className="faqbtn"; b.type="button"; b.textContent=f.q;
+    var a=document.createElement("div"); a.className="answer hidden"; a.textContent=f.a;
+    b.onclick=function(){ a.classList.toggle("hidden"); };
+    box.appendChild(b); box.appendChild(a);
+  });
+}
+
+var timerId=null, elapsed=0;
+function stopRitual(done){
+  if(timerId){ clearInterval(timerId); timerId=null; }
+  document.getElementById("btnStop").classList.add("hidden");
+  var btn=document.getElementById("btnRitual");
+  btn.classList.remove("hidden"); btn.textContent=done?"Ripeti il rituale":"Inizia il rituale";
+  if(done){
+    document.getElementById("timer").textContent="0:00";
+    document.getElementById("bar").style.width="100%";
+    document.getElementById("ritualStep").textContent=ritualStepAt(180);
+  }
+}
+function startRitual(){
+  elapsed=0;
+  document.getElementById("btnRitual").classList.add("hidden");
+  document.getElementById("btnStop").classList.remove("hidden");
+  function tick(){
+    document.getElementById("timer").textContent=fmt(180-elapsed);
+    document.getElementById("bar").style.width=(elapsed/180*100)+"%";
+    document.getElementById("ritualStep").textContent=ritualStepAt(elapsed);
+    if(elapsed>=180){ stopRitual(true); return; }
+    elapsed++;
+  }
+  tick(); timerId=setInterval(tick,1000);
+}
+
+function enter(name){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("hello").textContent="Buongiorno, "+name+" 🌿";
+  document.getElementById("exercise").innerHTML="<b>Giorno "+dayOfMonth()+":</b> "+exerciseFor();
+  document.getElementById("habit").innerHTML="<b>Oggi:</b> "+habitFor();
+  buildCheckin(); buildFaq(); renderDiary();
+}
+
+document.getElementById("btnEntra").onclick=function(){
+  var name=document.getElementById("nome").value.trim();
+  var code=document.getElementById("codice").value.trim().toUpperCase();
+  var err=document.getElementById("err");
+  if(!name){ err.textContent="Scrivi il tuo nome per continuare."; return; }
+  if(code!==ACCESS_CODE){ err.textContent="Codice non corretto. Controlla il codice ricevuto con il programma."; return; }
+  err.textContent="";
+  try{ localStorage.setItem(LS_USER, JSON.stringify({name:name})); }catch(e){}
+  enter(name);
+};
+
+document.getElementById("btnSalva").onclick=function(){
+  var diary=loadDiary();
+  diary[todayKey()]=Object.assign({}, diary[todayKey()]||{}, answers);
+  saveDiary(diary); renderDiary();
+  document.getElementById("savedMsg").textContent="Salvato. Grazie, a domani. 🌿";
+};
+document.getElementById("btnRitual").onclick=startRitual;
+document.getElementById("btnStop").onclick=function(){ stopRitual(false); };
+
+try{
+  var saved=JSON.parse(localStorage.getItem(LS_USER)||"null");
+  if(saved && saved.name) enter(saved.name);
+}catch(e){}
+</script>
+</body>
+</html>
