@@ -231,8 +231,8 @@ function closeModal(){overlay.classList.remove('open');document.body.style.overf
 function checkoutUrl(base){var p=new URLSearchParams(window.location.search),keep=['fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'],qs=[];keep.forEach(function(k){if(p.get(k))qs.push(k+'='+encodeURIComponent(p.get(k)));});return qs.length?base+(base.indexOf('?')>-1?'&':'?')+qs.join('&'):base;}
 function go(base,value){if(window.fbq)fbq('track','InitiateCheckout',{value:value,currency:'EUR'});window.location.href=checkoutUrl(base);}
 document.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',openModal);});
-document.getElementById('btnClub').addEventListener('click',function(){go('CHECKOUT_CLUB',99);});
-document.getElementById('btnBase').addEventListener('click',function(){go('CHECKOUT_FRENTE',47);});
+document.getElementById('btnClub').addEventListener('click',function(){go('https://pay.cakto.com.br/ro2725t_1545977',99);});
+document.getElementById('btnBase').addEventListener('click',function(){go('https://pay.cakto.com.br/rqfwvcq_1545966',47);});
 document.getElementById('modalClose').addEventListener('click',closeModal);
 overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeModal();});
