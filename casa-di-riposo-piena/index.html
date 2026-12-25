@@ -100,6 +100,17 @@ footer{padding:30px 0 110px;color:var(--muted);font-size:.88rem;text-align:cente
 .total s{color:var(--muted)}
 .guarantee{display:flex;gap:20px;align-items:center;max-width:680px;margin:34px auto 0;background:var(--mint);border-radius:20px;padding:26px;text-align:left}
 .guarantee .shield{font-size:3rem}
+.traffico{background:linear-gradient(180deg,#e3f5ec,#f4f8f6)}
+.traffico h2{max-width:820px}
+.pipe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 8px}
+.pipe .step{background:#fff;border:2px solid var(--green);color:var(--ink);font-weight:800;border-radius:999px;padding:10px 18px}
+.pipe .step.first{background:var(--ink);color:#fde68a;border-color:var(--ink)}
+.pipe .arr{color:var(--green-d);font-weight:800;font-size:1.2rem}
+.traffico .cols{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center;margin-top:26px}
+.traffico ul{list-style:none;display:grid;gap:14px;font-weight:600;color:var(--ink2)}
+.traffico ul li::before{content:"✓ ";color:var(--green-d);font-weight:800}
+.traffico .note{margin-top:18px;color:var(--muted);font-weight:600}
+@media(max-width:760px){.traffico .cols{grid-template-columns:1fr}}
 @media(max-width:760px){.hero-visual{grid-template-columns:1fr 1fr}.hero-visual .phonewrap{grid-column:1/-1;order:-1}}
 @media(max-width:680px){.sys{grid-template-columns:1fr}.sys:nth-child(even) figure{order:0}.duo{grid-template-columns:1fr 1fr;gap:10px}section{padding:42px 0}}
 </style>
@@ -172,6 +183,26 @@ fbq('init','1999163840712253');fbq('track','PageView');
 </div>
 </div></section>
 
+
+<section class="traffico"><div class="wrap">
+<p class="eyebrow">Sistema extra incluso · sbloccato subito</p>
+<h2>Clienti gratis da Google e dai social, <span class="hl">senza spendere in pubblicità</span></h2>
+<p class="sub">La pubblicità si spegne quando smetti di pagare. Google e i contenuti no. La famiglia che cerca un posto per la mamma o il papà cerca su Google e guarda i social della struttura prima di chiamare: questo sistema prepara tutto in automatico, da <strong>un solo tema a settimana</strong>, e tu approvi con un tocco.</p>
+<div class="pipe"><span class="step first">1 tema a settimana</span><span class="arr">→</span><span class="step">Google</span><span class="step">Facebook</span><span class="step">Instagram</span><span class="step">TikTok</span><span class="step">YouTube Shorts</span><span class="step">SEO «casa di riposo [città]»</span></div>
+<div class="cols"><div>
+<ul>
+<li><strong>Profilo Google ottimizzato</strong> per la tua città, con post settimanale e recensioni chieste e risposte per te</li>
+<li><strong>Un contenuto diventa sei:</strong> post Google, Facebook, caption Instagram, script video di 30 secondi per TikTok e Shorts e testo SEO locale per il sito</li>
+<li><strong>Calendario di 30 giorni già pronto:</strong> le domande vere delle famiglie — come scegliere, quanto costa la retta, una giornata tipo, le visite</li>
+<li><strong>Ogni contenuto invita alla visita:</strong> chi ti trova da solo arriva già convinto a metà, ed è la visita che si chiude più in fretta</li>
+<li><strong>15 minuti a settimana:</strong> loro preparano tutto, tu approvi e pubblichi. Niente parte senza il tuo OK</li>
+</ul>
+<p class="note">Onestà prima di tutto: nessuno può garantirti il primo posto su Google, e il traffico gratuito si costruisce in <strong>30–90 giorni</strong> di pubblicazione regolare. La pubblicità compra il primo cliente in fretta; questo sistema costruisce il flusso che continua a costo zero.</p>
+</div>
+<div><div class="phone"><img src="img/app-5-traffico.svg" alt="Schermata esempio: tema della settimana trasformato in post per Google, Facebook, Instagram, TikTok, Shorts e SEO" loading="lazy"></div><p class="phone-cap">Il lunedì, tutto già pronto<small>Schermata di esempio · approvi e pubblichi</small></p></div>
+</div>
+</div></section>
+
 <section><div class="wrap">
 <p class="eyebrow">Il confronto onesto</p>
 <h2>Quanto ti costa oggi coprire questi ruoli?</h2>
@@ -210,8 +241,9 @@ fbq('init','1999163840712253');fbq('track','PageView');
 <li><strong>Bonus 1:</strong> Pack messaggi per le famiglie (valore €37)</li>
 <li><strong>Bonus 2:</strong> Guida Google per case di riposo (valore €29)</li>
 <li><strong>Bonus 3:</strong> Modello controllo letti e visite (valore €27)</li>
+<li><strong>Sistema extra Traffico Gratuito:</strong> clienti da Google e dai social senza pubblicità, calendario 30 giorni incluso (valore €47)</li>
 </ul>
-<p class="total">Valore totale <s>€190</s> → oggi <span style="color:var(--green-d)">€47</span></p>
+<p class="total">Valore totale <s>€237</s> → oggi <span style="color:var(--green-d)">€47</span></p>
 <p class="micro">Un giorno di letto occupato vale più dell'intero percorso.</p>
 <button class="cta" data-buy type="button" style="margin-top:18px">Voglio i 7 dipendenti →</button>
 <p class="micro">Ricevi subito l'accesso e il Giorno 0. Il primo sistema è attivo oggi.</p>
@@ -230,6 +262,7 @@ fbq('init','1999163840712253');fbq('track','PageView');
 <details><summary>Ho già una reception / una persona che segue le famiglie.</summary><p>Perfetto: i dipendenti IA le preparano il lavoro — bozze, follow-up, aggiornamenti — e lei approva e accoglie. Non sostituiscono le persone, tolgono loro il lavoro ripetitivo e coprono notte e festivi.</p></details>
 <details><summary>Quanto tempo mi porta via ogni giorno?</summary><p>Circa 15 minuti per approvare ciò che è stato preparato. L'installazione è un sistema al giorno, con prompt pronti da copiare: se sai usare WhatsApp, sai farlo.</p></details>
 <details><summary>E se non funziona per la mia casa?</summary><p>Hai 14 giorni di garanzia con rimborso completo. E il conto è semplice: un giorno di letto occupato vale già più dei €47 dell'intero percorso.</p></details>
+<details><summary>Il traffico gratuito funziona subito?</summary><p>No, e chi te lo promette mente. Google e i contenuti si costruiscono: con pubblicazione regolare ogni settimana, le prime richieste gratuite arrivano in genere in 30–90 giorni, poi il flusso continua a costo zero. Intanto i 7 dipendenti lavorano da oggi su risposte, visite e famiglie sparite. Nessuno può garantirti il primo posto su Google: il sistema fa tutto ciò che dipende da te — scheda completa, recensioni recenti, contenuti locali costanti.</p></details>
 <details><summary>È un prodotto ufficiale Meta?</summary><p>No. È un percorso indipendente che ti insegna a usare Muse, l'agente IA di Meta, per la tua struttura. Non siamo affiliati a Meta.</p></details>
 </div></section>
 
