@@ -170,6 +170,20 @@ footer p{max-width:820px;margin:0 auto 10px}
 fbq('init','1999163840712253');fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1999163840712253&ev=PageView&noscript=1"></noscript>
+
+<style>
+.conta-hero{max-width:760px;margin:22px auto 0;background:#fff;border:2px solid #1f6f43;border-radius:16px;padding:18px;text-align:left}
+.conta-hero h3{margin:0 0 10px;font-size:1.15rem}
+.conta-riga{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed #cfd8cf}
+.conta-riga:last-of-type{border-bottom:0}
+.confronto{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.confronto th,.confronto td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #e2e8e2}
+.confronto th{background:#173d29;color:#fff}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kit-card{background:#fff;border:1px solid #d8e2d8;border-radius:14px;padding:18px;text-align:left}
+.riepilogo{background:#f2f7f2;border:1px solid #bcd2bc;border-radius:14px;padding:16px;margin:18px 0;text-align:left}
+@media(max-width:640px){.confronto th,.confronto td{padding:9px;font-size:.92rem}.conta-riga{font-size:.95rem}}
+</style>
 </head>
 <body>
 
@@ -195,6 +209,14 @@ fbq('init','1999163840712253');fbq('track','PageView');
     <div class="fiducia">
       <span>✓ Pagamento unico €47</span><span>✓ Garanzia 14 giorni</span><span>✓ 9 video-guide incluse</span><span>✓ Accesso immediato</span>
     </div>
+    <div class="conta-hero">
+      <h3>La conta, senza giri di parole</h3>
+      <div class="conta-riga"><span>Un letto vuoto, con retta di esempio €2.000/mese</span><strong>−€2.000 ogni mese</strong></div>
+      <div class="conta-riga"><span>Lo stesso letto vuoto per 3 mesi</span><strong>−€6.000</strong></div>
+      <div class="conta-riga"><span>Casa di Riposo Piena, pagamento unico</span><strong>€47</strong></div>
+      <p class="micro">Scenario dichiarato con retta di esempio: non è una promessa di occupazione. Dice solo quanto pesa un letto vuoto rispetto al prezzo del sistema. Garanzia di 14 giorni.</p>
+    </div>
+
   </div>
 </section>
 
@@ -378,6 +400,34 @@ fbq('init','1999163840712253');fbq('track','PageView');
   </div>
 </section>
 
+
+<!-- CONFRONTO + KIT (architettura Fabricator) -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow centro">Contro il modo di prima</div>
+    <h2>Chi fa questo lavoro oggi, nella tua casa?</h2>
+    <div style="height:20px"></div>
+    <table class="confronto">
+      <tr><th></th><th>Come va di solito</th><th>Con i 7 dipendenti IA</th></tr>
+      <tr><td><strong>Agenzia</strong></td><td>Centinaia di euro al mese, testi generici, non conosce la tua casa</td><td>Sistemi già scritti sulla scheda della tua casa, €47 una volta sola</td></tr>
+      <tr><td><strong>Passaparola</strong></td><td>Arriva quando arriva; intanto il letto resta vuoto</td><td>Google, recensioni e social preparati ogni settimana, tu approvi</td></tr>
+      <tr><td><strong>Tu, da sola al telefono</strong></td><td>Rispondi la sera, le famiglie hanno già scelto un'altra casa</td><td>Risposta preparata in 2 minuti, visita proposta, follow-up pronto</td></tr>
+    </table>
+    <p class="micro centro">Loro preparano, tu approvi: nessun messaggio parte senza il tuo ok. Garanzia di 14 giorni.</p>
+    <div style="height:34px"></div>
+    <div class="eyebrow centro">Il kit pratico, incluso</div>
+    <h2>Non solo sistemi: gli strumenti da usare lunedì mattina</h2>
+    <div style="height:20px"></div>
+    <div class="kit-grid">
+      <div class="kit-card"><h3>Calcolatore dei letti</h3><p>Il modello di controllo letti e visite incluso nel pacchetto: sai sempre quanti letti sono vuoti, quanto costano e quali visite sono in arrivo.</p></div>
+      <div class="kit-card"><h3>Copione della visita</h3><p>Il sistema Visita e follow-up con i messaggi del pack famiglie: come accogliere, cosa mostrare e come ricontattare chi ha visitato senza decidere.</p></div>
+      <div class="kit-card"><h3>Catalogo per WhatsApp</h3><p>I 16 messaggi pronti del pack famiglie, da adattare con i servizi della tua casa e inviare quando una famiglia chiede informazioni.</p></div>
+    </div>
+    <div class="centro" style="margin-top:22px"><button class="btn" data-cta>Voglio il sistema — €47</button>
+    <p class="micro">Pagamento unico · Garanzia di 14 giorni · Accesso immediato</p></div>
+  </div>
+</section>
+
 <!-- 8. STACK -->
 <section class="stack" id="offerta">
   <div class="wrap">
@@ -399,7 +449,15 @@ fbq('init','1999163840712253');fbq('track','PageView');
       <div class="stack-riga bonus"><span><strong>Bonus 3</strong> — Controllo letti e visite (modello pronto da usare)</span><span class="val">€19</span></div>
       <div class="stack-riga"><span><strong>9 video-guide passo passo</strong> in italiano (Giorno 0, i 7 sistemi e il Sistema delle Case Piene)</span><span class="val">€47</span></div>
       <div class="stack-riga"><span>Area membri con login, accesso immediato e materiale da scaricare</span><span class="val">€20</span></div>
-      <div class="prezzo">
+      
+      <div class="riepilogo">
+        <strong>Riepilogo dell'ordine</strong>
+        <div class="conta-riga"><span>Casa di Riposo Piena — base</span><strong>€47</strong></div>
+        <div class="conta-riga"><span>Club (facoltativo, lo scegli al passo dopo)</span><strong>+€52</strong></div>
+        <div class="conta-riga"><span>Totale con il Club</span><strong>€99</strong></div>
+        <p class="micro">Pagamento unico, nessun abbonamento per la base. Garanzia di rimborso di 14 giorni su entrambe le scelte.</p>
+      </div>
+<div class="prezzo">
         <div class="vecchio">Valore totale €284</div>
         <div class="nuovo">€47</div>
         <p class="micro">Pagamento unico. Nessun abbonamento per la base.</p>
