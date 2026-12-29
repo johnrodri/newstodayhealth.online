@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figlia di Fiducia — Il kit per diventare l'accompagnatrice di fiducia della tua città</title>
+<meta name="description" content="Figlia di Fiducia: il kit per organizzare nella tua città un servizio di compagnia e accompagnamento per signore anziane indipendenti, con prezzi chiari, modelli pronti, primi contatti in 7 giorni e report per la famiglia.">
+<style>
+:root{
+  --vino:#641627; --vino2:#8a2438; --vino-scuro:#43101c;
+  --crema:#fbf2e7; --sabbia:#f0ddc6; --oro:#c9976e; --oro-chiaro:#e8c9a8;
+  --testo:#38241f; --tenue:#7a5c50; --bianco:#fffaf3;
+  --verde:#2e6b4f; --verde-chiaro:#dcf2e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--testo);background:var(--crema);line-height:1.55;overflow-x:hidden}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+.topbar{background:var(--vino-scuro);color:var(--oro-chiaro);text-align:center;padding:10px 16px;font-size:.9rem;font-weight:600}
+header{background:linear-gradient(155deg,var(--vino) 0%,var(--vino2) 82%);color:var(--bianco);padding:40px 0 48px}
+.hero{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+.eyebrow{letter-spacing:.16em;font-size:.76rem;text-transform:uppercase;color:var(--oro-chiaro);font-weight:700}
+h1{font-size:2.15rem;line-height:1.12;margin:14px 0 16px}
+h1 em{color:var(--oro-chiaro);font-style:normal}
+.nome{font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;color:var(--oro-chiaro);margin-bottom:8px}
+.sub{font-size:1.1rem;color:#f6e3d3;max-width:620px}
+.hero-points{list-style:none;margin-top:20px}
+.hero-points li{padding:5px 0 5px 28px;position:relative;color:#f6e3d3}
+.hero-points li::before{content:"✓";position:absolute;left:2px;color:#9fd8b4;font-weight:800}
+.cta{display:inline-block;background:var(--oro);color:#2c1503;font-weight:800;padding:16px 30px;border-radius:999px;border:none;font-size:1.05rem;cursor:not-allowed;margin-top:24px;box-shadow:0 8px 22px rgba(0,0,0,.22);font-family:inherit}
+.cta-note{font-size:.84rem;color:var(--oro-chiaro);margin-top:10px}
+.cta-scuro-note{font-size:.84rem;color:var(--tenue);margin-top:10px}
+/* Telefono */
+.phone{background:#1d1d1f;border-radius:38px;padding:11px;max-width:305px;margin:0 auto;box-shadow:0 24px 50px rgba(0,0,0,.32);width:100%}
+.hero .phone{transform:rotate(2deg)}
+.screen{background:#ece5dd;border-radius:29px;overflow:hidden;min-height:470px;display:flex;flex-direction:column}
+.esempio{background:#fff3cd;color:#6b5310;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:6px;text-transform:uppercase}
+.screen-head{background:#075e54;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#e8a0a8,var(--oro));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none;color:#641627}
+.screen-head b{display:block;font-size:.97rem;line-height:1.2}
+.screen-head span{font-size:.78rem;color:#cde8dd}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.bubble{max-width:87%;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.42;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.bubble.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.bubble.out{background:var(--verde-chiaro);align-self:flex-end;border-top-right-radius:2px}
+.bubble small{display:block;text-align:right;color:#7a8a80;font-size:.68rem;margin-top:3px}
+section{padding:42px 0}
+section.alt{background:var(--bianco)}
+h2{font-size:1.8rem;color:var(--vino);line-height:1.22;margin-bottom:14px}
+h3{font-size:1.16rem;color:var(--vino);margin:22px 0 8px}
+p{margin-bottom:14px;font-size:1.04rem}
+.lead{font-size:1.13rem}
+ul.check{list-style:none;margin:10px 0 18px}
+ul.check li{padding:7px 0 7px 30px;position:relative;font-size:1.03rem}
+ul.check li::before{content:"✓";position:absolute;left:2px;color:var(--verde);font-weight:800}
+ul.no li::before{content:"✕";color:var(--vino2)}
+.stats{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0 12px}
+.stat{background:var(--bianco);border:1px solid var(--sabbia);border-radius:16px;padding:20px 16px;text-align:center}
+section.alt .stat{background:var(--crema)}
+.stat b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;color:var(--vino);line-height:1.12}
+.stat span{font-size:.91rem;color:var(--tenue)}
+.nota-piccola{font-size:.82rem;color:var(--tenue)}
+.phones{display:grid;grid-template-columns:1fr;gap:26px;margin:26px 0 8px}
+.phones .phone{max-width:272px}
+.phones .screen{min-height:398px}
+.phone-cap{text-align:center;font-weight:700;color:var(--vino);margin-top:12px;font-size:.98rem}
+.agenda{padding:14px}
+.agenda h4{color:var(--vino);font-size:.96rem;margin-bottom:10px}
+.slot{background:#fff;border-left:4px solid var(--oro);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:.88rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.slot b{color:var(--vino)}
+.report{background:#fff;margin:12px;border-radius:14px;padding:14px;font-size:.9rem;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.report h4{color:var(--verde);margin-bottom:8px;font-size:.96rem}
+.report li{margin:0 0 6px 18px}
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:16px;border:1px solid var(--sabbia);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:580px;font-size:.99rem}
+th{background:var(--vino);color:#fff;text-align:left;padding:13px 14px;font-size:.93rem}
+td{padding:12px 14px;border-top:1px solid var(--sabbia);vertical-align:top}
+tr:nth-child(even) td{background:#fdf7ee}
+td b{color:var(--vino)}
+.nota{background:#fff8ee;border:1.5px dashed var(--oro);border-radius:14px;padding:16px 18px;font-size:.97rem;margin:16px 0}
+.calc{background:var(--vino);color:var(--bianco);border-radius:20px;padding:28px 22px;margin:28px 0}
+.calc h3{color:var(--oro-chiaro);margin-top:0;font-size:1.35rem}
+.calc p{color:#f6e3d3}
+.calc label{display:block;font-weight:700;margin:18px 0 8px;font-size:.98rem}
+.calc input[type=range]{width:100%;accent-color:var(--oro);height:34px}
+.tariffa{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:6px 14px;max-width:240px}
+.tariffa span{color:var(--vino);font-weight:800;font-size:1.15rem}
+.tariffa input{border:none;outline:none;font-size:1.15rem;font-weight:700;color:var(--testo);width:90px;padding:9px 0;font-family:inherit}
+.tariffa small{color:var(--tenue);font-weight:700}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.calc-out div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:15px}
+.calc-out b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;color:var(--oro-chiaro);line-height:1.15}
+.calc-out span{font-size:.87rem;color:#f6e3d3}
+.calc .avviso{color:var(--oro-chiaro);font-size:.85rem;margin:14px 0 0}
+.steps{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0}
+.step{background:var(--crema);border:1px solid var(--sabbia);border-radius:16px;padding:22px 18px}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--vino);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:12px}
+.step h3{margin:0 0 8px}
+.due-colonne{display:grid;grid-template-columns:1fr;gap:8px}
+.stack{margin:20px 0}
+.stack-item{display:flex;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--sabbia);border-radius:14px;padding:17px 19px;margin-bottom:11px}
+.stack-item h3{margin:0 0 5px;font-size:1.07rem}
+.stack-item p{margin:0;font-size:.97rem}
+.valore{flex:none;text-align:right;color:var(--tenue);font-size:.92rem}
+.valore s{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;color:var(--vino2)}
+.oferta{background:linear-gradient(155deg,var(--vino),var(--vino2));color:var(--bianco);border-radius:22px;padding:32px 22px;text-align:center;margin:26px 0}
+.oferta h3{color:var(--oro-chiaro);font-size:1.38rem;margin-top:0}
+.scala{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;margin:22px 0;text-align:left}
+.scala .gradino{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:19px}
+.scala .piu{align-self:center;text-align:center;font-size:1.7rem;font-weight:800;color:var(--oro-chiaro)}
+.scala b.prezzo{display:block;font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;line-height:1.1;color:#fff}
+.scala .etichetta{color:var(--oro-chiaro);font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase}
+.scala p{color:#f6e3d3;font-size:.95rem;margin:7px 0 0}
+.totale{font-size:1.18rem}
+.totale b{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;color:var(--oro-chiaro)}
+.garanzia{border:2px dashed var(--oro);border-radius:16px;padding:24px;text-align:center;background:#fff8ee;margin:22px 0}
+details{border-bottom:1px solid var(--sabbia);padding:15px 0}
+summary{cursor:pointer;font-weight:700;color:var(--vino);font-size:1.05rem}
+details p{margin-top:10px}
+.final{text-align:center}
+footer{background:var(--vino-scuro);color:var(--oro-chiaro);text-align:center;padding:30px 20px;font-size:.9rem}
+footer p{margin-bottom:7px}
+@media(min-width:640px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .due-colonne{grid-template-columns:1fr 1fr;gap:28px}
+  .scala{grid-template-columns:1fr auto 1fr}
+  section{padding:50px 0}
+}
+@media(min-width:820px){
+  .hero{grid-template-columns:1.12fr .88fr}
+  h1{font-size:2.6rem}
+  h2{font-size:1.98rem}
+  .phones{grid-template-columns:repeat(3,1fr);gap:18px}
+  header{padding:52px 0 56px}
+}
+@media(max-width:420px){
+  .calc-out{grid-template-columns:1fr}
+  h1{font-size:1.92rem}
+  .stack-item{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">Kit per accompagnatrici in Italia · prezzi chiari · garanzia di 14 giorni</div>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Compagnia e accompagnamento per signore anziane</p>
+      <h1>Nella tua città c'è una figlia lontana che cerca una <em>presenza di fiducia</em> per sua madre.</h1>
+      <p class="nome">Figlia di Fiducia</p>
+      <p class="sub">Il kit per diventare l'accompagnatrice di fiducia della tua città: nome, prezzi, scheda della famiglia, messaggi pronti, primi contatti nel quartiere e il report che fa tornare la famiglia ogni mese.</p>
+      <ul class="hero-points">
+        <li>Visite mediche, esami, spesa, farmacia, chiesa e compagnia</li>
+        <li>Prezzo chiuso per uscita e pacchetto mensile per le famiglie fisse</li>
+        <li>Non sei un'infermiera: confini chiari, scritti fin dal primo giorno</li>
+      </ul>
+      <button class="cta" type="button" disabled>Voglio il kit — €47</button>
+      <p class="cta-note">Pagina di presentazione: il checkout è in preparazione, qui non si acquista ancora.</p>
+    </div>
+    <div>
+      <div class="phone" aria-label="Esempio di conversazione sul telefono dell'accompagnatrice">
+        <div class="screen">
+          <div class="esempio">Schermata di esempio</div>
+          <div class="screen-head"><div class="avatar">♥</div><div><b>Giulia · figlia che vive lontano</b><span>online ora</span></div></div>
+          <div class="chat">
+            <div class="bubble in">Buongiorno, accompagna mia mamma alla visita di giovedì? Io vivo in un'altra città e lei non vuole andare da sola.<small>09:12</small></div>
+            <div class="bubble out">Certo. La passo a prendere a casa, resto con lei durante la visita, segno le indicazioni del medico e al ritorno le mando il report con una foto. Sono 2 ore, prezzo chiuso.<small>09:15 ✓✓</small></div>
+            <div class="bubble in">Perfetto. E se diventasse un appuntamento ogni settimana?<small>09:16</small></div>
+            <div class="bubble out">Allora preparo il pacchetto mensile da 8 ore, con giorno fisso in agenda.<small>09:17 ✓✓</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Chi paga non è la signora. È la figlia che vive lontano.</h2>
+    <p class="lead">Non cerca «una badante» e non cerca un favore improvvisato. Cerca una persona di fiducia che sia presente quando lei non può esserci — e che poi le racconti, con foto e report, com'è andata la visita, l'esame o la spesa.</p>
+    <p>Molte signore anziane vivono sole e sono ancora indipendenti, ma una visita medica, un esame presto la mattina o la spesa pesante diventano un pensiero per tutta la famiglia. È lì che entri tu: presenza, puntualità e notizie chiare a chi sta lontano.</p>
+    <p>Il servizio esiste già, con prezzi diversi a seconda di come è organizzato. Chi lavora in modo informale viene pagata poco e scelta per caso; chi si presenta con nome, prezzo chiuso, scheda, accordo semplice e report viene scelta per fiducia — e richiamata.</p>
+    <div class="stats">
+      <div class="stat"><b>€10–15/h</b><span>fascia informale, senza organizzazione né report</span></div>
+      <div class="stat"><b>€20–23/h</b><span>fascia del servizio organizzato e professionale</span></div>
+      <div class="stat"><b>€265–455</b><span>pacchetti mensili di accompagnamento già presenti sul mercato</span></div>
+    </div>
+    <p class="nota-piccola">Riferimenti di mercato per orientarti sui prezzi in Italia: variano da città a città e in base a orari, spostamenti e tipo di accompagnamento. Il kit ti aiuta a costruire la tua tariffa, il minimo per uscita e i pacchetti mensili senza copiare un prezzo a caso.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Ecco come il servizio vive sul tuo telefono</h2>
+    <p>La richiesta su WhatsApp, l'agenda della settimana e il report alla famiglia. È questo giro semplice — non l'uscita occasionale — che trasforma una singola richiesta in una famiglia fissa che prenota ogni mese.</p>
+    <div class="phones">
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="esempio">Esempio</div>
+          <div class="screen-head"><div class="avatar">♥</div><div><b>Nuova richiesta</b><span>WhatsApp</span></div></div>
+          <div class="chat">
+            <div class="bubble in">Mia mamma ha un esame martedì alle 8. Può accompagnarla e restare con lei?<small>18:40</small></div>
+            <div class="bubble out">Certo. Le mando due domande veloci per la scheda e le tengo il posto in agenda.<small>18:44 ✓✓</small></div>
+            <div class="bubble in">Grazie davvero. Nessuno di noi abita vicino.<small>18:45</small></div>
+          </div>
+        </div></div>
+        <p class="phone-cap">1 · Arriva la richiesta</p>
+      </div>
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="esempio">Esempio</div>
+          <div class="agenda">
+            <h4>Agenda della settimana</h4>
+            <div class="slot"><b>Mar 8:00</b> · Esame — Signora Anna<br>2 ore + spostamento</div>
+            <div class="slot"><b>Mer 10:00</b> · Spesa e farmacia<br>famiglia fissa · pacchetto 8 h/mese</div>
+            <div class="slot"><b>Gio 14:00</b> · Visita medica — Signora Rosa<br>report alla figlia</div>
+            <div class="slot"><b>Sab 9:00</b> · Messa e passeggiata<br>famiglia fissa · pacchetto 12 h/mese</div>
+          </div>
+        </div></div>
+        <p class="phone-cap">2 · La settimana si organizza</p>
+      </div>
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="esempio">Esempio</div>
+          <div class="report">
+            <h4>Report alla famiglia</h4>
+            <ul>
+              <li>Visita fatta, controllo tra 30 giorni</li>
+              <li>Nuova ricetta fotografata e inviata</li>
+              <li>Prossimo esame: martedì, ore 8</li>
+              <li>Foto al rientro a casa ✓</li>
+            </ul>
+          </div>
+          <div class="chat">
+            <div class="bubble in">Ricevuto, grazie. È come se ci fosse una di famiglia vicino a lei. Ci vediamo la prossima settimana?<small>16:02</small></div>
+          </div>
+        </div></div>
+        <p class="phone-cap">3 · La famiglia ritorna</p>
+      </div>
+    </div>
+    <p class="nota-piccola" style="text-align:center;margin-top:14px">Schermate illustrative del modello di lavoro insegnato nel kit. Non sono testimonianze né clienti reali di questa offerta.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Quante famiglie e quante uscite entrano davvero nella tua settimana?</h2>
+    <p class="lead">Conto semplice e onesto, senza riempire l'agenda sulla carta: un'uscita tipica si fa pagare <strong>2 ore</strong> e occupa circa <strong>3 ore</strong> della tua giornata tra spostamento, attesa e report. La famiglia fissa è quella che sceglie un pacchetto mensile da <strong>8 o 12 ore</strong>.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ore libere a settimana</th><th>Uscite a settimana</th><th>Famiglie fisse da 8 h/mese</th><th>Famiglie fisse da 12 h/mese</th></tr></thead>
+        <tbody>
+          <tr><td><b>6 h</b> — iniziare con calma</td><td>2 uscite</td><td>fino a 3 famiglie</td><td>fino a 2 famiglie</td></tr>
+          <tr><td><b>10 h</b> — un'entrata in più</td><td>3 uscite</td><td>fino a 5 famiglie</td><td>fino a 3 famiglie</td></tr>
+          <tr><td><b>20 h</b> — part-time pieno</td><td>6 uscite</td><td>fino a 10 famiglie</td><td>fino a 7 famiglie</td></tr>
+          <tr><td><b>30 h</b> — agenda piena</td><td>10 uscite</td><td>fino a 16 famiglie</td><td>fino a 10 famiglie</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><strong>Leggi la tabella nel modo giusto:</strong> è il tetto di capacità, non una promessa di clienti. In pratica il kit consiglia di iniziare con <strong>2–4 famiglie fisse</strong> e qualche uscita singola, lasciare respiro per gli imprevisti e crescere solo quando arrivano le raccomandazioni. Puntualità e report in giornata valgono più di un'agenda strapiena.</div>
+
+    <h3>E in soldi? Uno scenario italiano, senza esagerare</h3>
+    <p>Con una tariffa di <strong>€20/h</strong> — la parte bassa della fascia organizzata — e con il <strong>60% dell'agenda occupata</strong>, che è un inizio realistico, lo scenario lordo mensile è questo:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ore libere a settimana</th><th>Scenario lordo al mese</th><th>Come si legge</th></tr></thead>
+        <tbody>
+          <tr><td><b>6 h</b></td><td><b>€312/mese</b></td><td>iniziare con calma, poche famiglie</td></tr>
+          <tr><td><b>10 h</b></td><td><b>€520/mese</b></td><td>un'entrata in più, senza lasciare altro</td></tr>
+          <tr><td><b>20 h</b></td><td><b>€1.039/mese</b></td><td>part-time pieno e organizzato</td></tr>
+          <tr><td><b>30 h</b></td><td><b>€1.559/mese</b></td><td>agenda piena, da costruire nel tempo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-piccola">Scenario lordo mensile: ore a settimana × 4,33 settimane × €20 × 60% di occupazione, prima di spostamenti, costi e tasse. Dipende dalla tua città, dalla tua tariffa e da quanto riesci a farti conoscere. Non è una garanzia di guadagno né di clienti: è il conto per decidere se vale la pena organizzarti.</p>
+
+    <div class="calc">
+      <h3>Fai il tuo conto</h3>
+      <p>Muovi le ore e cambia la tariffa se nella tua città si lavora a un prezzo diverso. Il conto avviene qui, in questa pagina: non viene inviato nessun dato.</p>
+      <label for="ore">Ore libere a settimana: <span id="oreVal">10 h</span></label>
+      <input type="range" id="ore" min="4" max="30" step="1" value="10">
+      <label for="tariffa">La tua tariffa oraria</label>
+      <div class="tariffa"><span>€</span><input type="number" id="tariffa" min="5" max="60" step="1" value="20" inputmode="decimal"><small>/ ora</small></div>
+      <div class="calc-out">
+        <div><b id="outUscite">3</b><span>uscite a settimana (blocco di circa 3 ore)</span></div>
+        <div><b id="outFamiglie8">5</b><span>famiglie fisse da 8 h/mese, al tetto</span></div>
+        <div><b id="outFamiglie12">3</b><span>famiglie fisse da 12 h/mese, al tetto</span></div>
+        <div><b id="outScenario">€520</b><span>scenario lordo/mese con il 60% dell'agenda occupata</span></div>
+      </div>
+      <p class="avviso">Scenario illustrativo, prima di costi e tasse. Il tuo risultato dipende da città, tariffa, occupazione reale e costanza nel farti conoscere. Nessuna promessa di guadagno.</p>
+    </div>
+
+    <p style="text-align:center">
+      <button class="cta" type="button" disabled>Voglio organizzarmi così — €47</button>
+    </p>
+    <p class="cta-scuro-note" style="text-align:center">Checkout in preparazione: nessuna vendita avviene in questa pagina.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Come funziona</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Ti organizzi in 7 giorni</h3><p>Nome del servizio, presentazione, prezzo per uscita e pacchetti mensili, scheda della famiglia e accordo semplice: tutto con modelli pronti da adattare alla tua città.</p></div>
+      <div class="step"><div class="num">2</div><h3>Ti fai conoscere nel quartiere</h3><p>Google, gruppi locali, Instagram e contatti con farmacia, studio medico, parrocchia e parrucchiera, con obiettivo giornaliero di contatti e messaggi WhatsApp già scritti.</p></div>
+      <div class="step"><div class="num">3</div><h3>Accompagni e fai tornare la famiglia</h3><p>Checklist dell'uscita, report con foto alla famiglia e richiesta gentile di recensione e passaparola. Così l'uscita singola diventa appuntamento fisso.</p></div>
+    </div>
+
+    <div class="due-colonne">
+      <div>
+        <h3>Per chi è</h3>
+        <ul class="check">
+          <li>Per te, tra i 35 e i 60 anni, che vuoi un lavoro locale e umano, con orari scelti da te</li>
+          <li>Per chi già aiuta una madre, una zia o una vicina anziana e vuole farlo in modo professionale</li>
+          <li>Per chi è conosciuta nel quartiere come persona paziente, puntuale e di fiducia</li>
+          <li>Per chi vuole iniziare con poche famiglie e crescere con il passaparola</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Per chi non è</h3>
+        <ul class="check no">
+          <li>Non è un servizio da infermiera: niente farmaci, bagno, medicazioni o manovre sanitarie</li>
+          <li>Non è assistenza a persone non autosufficienti: si accompagna chi è indipendente</li>
+          <li>Non promette clienti né guadagni: il kit organizza il servizio, i contatti li fai tu, ogni settimana</li>
+          <li>Non è per chi cerca un'entrata senza uscire di casa e senza parlare con le persone</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nota"><strong>Il confine che ti protegge:</strong> compagnia e accompagnamento a visite mediche, esami, spesa, farmacia, chiesa e momenti di compagnia. Se una famiglia chiede farmaci, igiene personale, medicazioni o assistenza sanitaria, il kit ti insegna a dire di no con garbo e a indirizzarla a una professionista della salute.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cosa trovi nel kit Figlia di Fiducia</h2>
+    <div class="stack">
+      <div class="stack-item"><div><h3>Manuale principale dell'accompagnatrice</h3><p>Posizionamento, famiglia ideale e richieste da rifiutare, confini del servizio, pacchetti e prezzi, spostamenti, agenda, sicurezza e modo di far tornare la famiglia ogni mese.</p></div><div class="valore">valore<s>€97</s></div></div>
+      <div class="stack-item"><div><h3>Modelli pronti da copiare</h3><p>Presentazione, 7 contenuti locali, messaggi WhatsApp, scheda della famiglia, checklist dell'uscita, report dopo l'accompagnamento e richiesta di passaparola.</p></div><div class="valore">valore<s>€67</s></div></div>
+      <div class="stack-item"><div><h3>Primi contatti in 7 giorni</h3><p>Giorno per giorno: Google, gruppi del quartiere, Instagram, contatti locali, volantino e obiettivo di conversazioni da aprire.</p></div><div class="valore">valore<s>€47</s></div></div>
+      <div class="stack-item"><div><h3>Documenti modello</h3><p>Accordo semplice, consenso per report e foto, registro delle note importanti e ricevuta, con l'avviso di farli controllare secondo le regole locali.</p></div><div class="valore">valore<s>€47</s></div></div>
+      <div class="stack-item"><div><h3>Modulo Italia: prezzi e organizzazione</h3><p>Fasce di prezzo italiane, pacchetti mensili, come presentarti come servizio organizzato e punti da verificare su partita IVA, ricevute e assicurazione prima di partire.</p></div><div class="valore">valore<s>€67</s></div></div>
+    </div>
+    <p style="text-align:center;font-size:1.1rem">Valore complessivo del kit: <s>€325</s></p>
+
+    <div class="oferta">
+      <h3>Inizia dal kit. Aggiungi il Club solo se vuoi essere seguita.</h3>
+      <div class="scala">
+        <div class="gradino">
+          <span class="etichetta">Kit completo</span>
+          <b class="prezzo">€47</b>
+          <p>Pagamento unico. Manuale, modelli, primi contatti in 7 giorni, documenti e modulo Italia. È tutto ciò che serve per iniziare.</p>
+        </div>
+        <div class="piu">+</div>
+        <div class="gradino">
+          <span class="etichetta">Club · facoltativo</span>
+          <b class="prezzo">+€52</b>
+          <p>Per chi sta già accompagnando: aggiornamenti dei modelli, messaggi avanzati per pacchetti mensili e passaparola, revisione del tuo posizionamento locale.</p>
+        </div>
+      </div>
+      <p class="totale">Kit + Club: <b>€99</b> in totale — oppure solo il kit a <b>€47</b>, senza obblighi.</p>
+      <button class="cta" type="button" disabled>Voglio il kit — €47</button>
+      <p class="cta-note">Pagina di presentazione: checkout in preparazione. Nessun acquisto viene fatto qui.</p>
+    </div>
+
+    <div class="garanzia">
+      <h3 style="margin-top:0">Garanzia di 14 giorni</h3>
+      <p style="margin:0">Leggi il manuale, prepara la tua presentazione e apri le prime conversazioni. Se entro 14 giorni capisci che il kit non fa per te, potrai chiedere il rimborso secondo le condizioni indicate al checkout.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Domande frequenti</h2>
+    <details><summary>Devo essere infermiera o avere un titolo da assistente?</summary><p>No. Il servizio è compagnia e accompagnamento per signore anziane indipendenti: visite mediche, esami, spesa, farmacia, chiesa e compagnia, con report alla famiglia. Il manuale mette i confini per iscritto e ti insegna quando rifiutare e indirizzare la famiglia a una professionista della salute.</p></details>
+    <details><summary>Cosa non devo fare mai?</summary><p>Niente farmaci, niente bagno o igiene personale, niente medicazioni e niente manovre sanitarie. Se la signora non è più indipendente o la famiglia chiede assistenza sanitaria, quel lavoro non è il tuo: il kit ti dà le parole per dirlo con chiarezza e gentilezza.</p></details>
+    <details><summary>Con quante famiglie conviene iniziare?</summary><p>Con 2–4 famiglie fisse con pacchetto da 8 ore al mese, completando con qualche uscita singola. Con 10 ore libere a settimana il tetto è di circa 5 famiglie da 8 h/mese, ma all'inizio contano qualità, puntualità e un po' di respiro in agenda.</p></details>
+    <details><summary>Devo avere l'auto?</summary><p>Non necessariamente. Molte accompagnatrici iniziano a piedi, con i mezzi pubblici o con taxi pagato dalla famiglia. Se trasporti la signora con la tua auto, il kit ti ricorda di verificare prima patente, assicurazione per quel tipo di uso e regole locali.</p></details>
+    <details><summary>Quanto devo chiedere?</summary><p>Il kit parte dai riferimenti italiani: circa €10–15/h nel lavoro informale e €20–23/h nel servizio organizzato, con pacchetti mensili di mercato tra €265 e €455. Tu costruisci tariffa, minimo per uscita, spostamenti e pacchetti da 8 o 12 ore in base alla tua città.</p></details>
+    <details><summary>Serve la partita IVA?</summary><p>Dipende da come e quanto lavori: il modulo Italia ti aiuta a capire cosa verificare con un commercialista prima di partire, insieme a ricevute, tasse e assicurazione. Il kit è materiale di organizzazione, non consulenza fiscale o legale.</p></details>
+    <details><summary>In quanto tempo arriva la prima famiglia?</summary><p>Il piano prepara la tua presenza locale in 7 giorni e organizza i contatti. Il tempo per la prima famiglia dipende dalla città, dalle tue conoscenze e dalla costanza: per questo non promettiamo tempi né guadagni.</p></details>
+    <details><summary>Il Club è obbligatorio?</summary><p>No. Il kit da €47 è completo per iniziare. Il Club (+€52, totale €99) è un accompagnamento facoltativo per chi sta già lavorando e vuole aggiornare modelli, messaggi per i pacchetti mensili e posizionamento.</p></details>
+    <details><summary>I documenti sono contratti definitivi?</summary><p>Sono modelli di organizzazione da adattare, con il consiglio di farli controllare localmente prima di usarli su larga scala. Regole su consumatori, trasporti, privacy e attività professionale cambiano da luogo a luogo.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap final">
+    <h2>La presenza è il servizio. L'organizzazione è il prezzo.</h2>
+    <p class="lead">Sai già stare vicino alle persone. Figlia di Fiducia trasforma questa qualità in un servizio locale con nome, prezzo, scheda, report e contatti nel quartiere — così la famiglia si fida, prenota ogni mese e parla di te ad altre famiglie.</p>
+    <button class="cta" type="button" disabled>Voglio organizzare il mio servizio — €47</button>
+    <p class="nota-piccola" style="margin-top:12px">Checkout in preparazione · garanzia di 14 giorni · Club facoltativo +€52 · nessuna promessa di guadagno</p>
+  </div>
+</section>
+
+<footer>
+  <p>Figlia di Fiducia — il kit per diventare l'accompagnatrice di fiducia della tua città</p>
+  <p>Materiale educativo per organizzare un servizio di compagnia e accompagnamento. Non sostituisce consulenza legale, medica o fiscale locale.</p>
+</footer>
+
+<script>
+(function () {
+  var ore = document.getElementById('ore');
+  var tariffa = document.getElementById('tariffa');
+  var occupazione = 0.6;
+  var settimane = 4.33;
+
+  function formatoEuro(valore) {
+    return '€' + Math.round(valore).toLocaleString('it-IT');
+  }
+
+  function aggiorna() {
+    var h = parseInt(ore.value, 10);
+    var t = parseFloat(String(tariffa.value).replace(',', '.'));
+    if (!isFinite(h)) { h = 10; }
+    if (!isFinite(t) || t < 0) { t = 20; }
+
+    var uscite = Math.floor(h / 3);
+    var famiglie8 = Math.floor(h * settimane / 8);
+    var famiglie12 = Math.floor(h * settimane / 12);
+    var scenario = h * settimane * occupazione * t;
+
+    document.getElementById('oreVal').textContent = h + ' h';
+    document.getElementById('outUscite').textContent = uscite;
+    document.getElementById('outFamiglie8').textContent = famiglie8;
+    document.getElementById('outFamiglie12').textContent = famiglie12;
+    document.getElementById('outScenario').textContent = formatoEuro(scenario);
+  }
+
+  ore.addEventListener('input', aggiorna);
+  tariffa.addEventListener('input', aggiorna);
+  aggiorna();
+})();
+</script>
+</body>
+</html>
