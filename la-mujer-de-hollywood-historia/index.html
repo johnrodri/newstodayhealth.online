@@ -173,7 +173,7 @@
     <span style="font-size:15px;color:#555;">pago único · 28 días guiados</span>
   </div>
 
-  <a class="cta" href="#" data-placeholder>Quiero empezar hoy →</a>
+  <a class="cta" href="https://pay.cakto.com.br/3efpti7_1593180" data-checkout>Quiero empezar hoy →</a>
   <p class="nota-boton">Botón de prueba — el enlace de pago se conecta antes de anunciar.</p>
 
   <div class="garantia">
@@ -196,7 +196,7 @@
 
   <p>Y una cosa importante, porque no quiero venderte humo: <b>esto no es terapia y no promete salvar ningún matrimonio ni hacer que nadie vuelva.</b> Es una herramienta para volver a mirarse, un gesto pequeño por día, sin jueguitos y sin cambiar quién eres. Lo demás lo hacen ustedes dos.</p>
 
-  <a class="cta" href="#" data-placeholder>Sí, quiero mi señal de hoy →</a>
+  <a class="cta" href="https://pay.cakto.com.br/3efpti7_1593180" data-checkout>Sí, quiero mi señal de hoy →</a>
   <p class="nota-boton">€19 una sola vez · garantía de 14 días · botón de prueba, pago pendiente de conectar</p>
 
   <div class="faq">
@@ -228,7 +228,7 @@
   <div class="precio">
     <span class="antes">€49</span> &nbsp;→&nbsp; <span class="ahora">€19</span>
   </div>
-  <a class="cta" href="#" data-placeholder>Empezar ahora por €19 →</a>
+  <a class="cta" href="https://pay.cakto.com.br/3efpti7_1593180" data-checkout>Empezar ahora por €19 →</a>
   <p class="nota-boton">Pago único · garantía de 14 días · botón de prueba, pago pendiente de conectar</p>
 
   <hr>
@@ -242,7 +242,7 @@
   (function () {
     var toast = document.getElementById('toast');
     var timer = null;
-    document.querySelectorAll('[data-placeholder]').forEach(function (a) {
+    document.querySelectorAll('[data-checkout]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         toast.style.display = 'block';
@@ -265,13 +265,13 @@
   })();
 </script>
 
-<!-- La Mujer de Hollywood: pixel + checkout (trocar CHECKOUT_URL pelo link Cakto real) -->
+<!-- La Mujer de Hollywood: pixel + checkout Cakto -->
 <script>
-window.CHECKOUT_URL = ""; /* TODO: pay.cakto.com.br/... frente €19 */
+window.CHECKOUT_URL = "https://pay.cakto.com.br/3efpti7_1593180";
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1999163840712253');fbq('track','PageView');
 fbq('track','ViewContent',{content_name:'La Mujer de Hollywood',content_type:'product',value:19.00,currency:'EUR'});
-document.addEventListener('click',function(e){var a=e.target.closest('[data-checkout-placeholder],a[href="#checkout"],.btn-checkout');if(!a)return;fbq('track','InitiateCheckout',{content_name:'La Mujer de Hollywood',value:19.00,currency:'EUR',num_items:1});if(window.CHECKOUT_URL){e.preventDefault();var u=new URL(window.CHECKOUT_URL);new URLSearchParams(location.search).forEach(function(v,k){u.searchParams.set(k,v)});location.href=u.toString();}});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-checkout],a[href*="pay.cakto.com.br"]');if(!a)return;fbq('track','InitiateCheckout',{content_name:'La Mujer de Hollywood',value:19.00,currency:'EUR',num_items:1});if(window.CHECKOUT_URL){e.preventDefault();var u=new URL(window.CHECKOUT_URL);new URLSearchParams(location.search).forEach(function(v,k){u.searchParams.set(k,v)});location.href=u.toString();}});
 </script>
 </body>
 </html>
